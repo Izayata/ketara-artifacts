@@ -1,9 +1,9 @@
-# Ketara — PRD v1.5
+# Ketara — PRD v1.6
 
 *Élő dokumentum. Helyben frissül, ahogy a döntések megszületnek.*
 *Kísérőanyag: `ketara-folyamatok-kepernyok.md` — folyamatok, képernyők, szövegek.*
 *Tech terv: `ketara-tech-terv.md`.*
-*Utolsó frissítés: 2026-11-21 (4/15, 6.6, 6.8, 7., 9.12: interaktív bevezető — vezetett első tányér és helyi tippek)*
+*Utolsó frissítés: 2026-11-28 (6.1, 6.4: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; a kalória „nem kötelező” jelölése — alfa-visszajelzés). Előtte 2026-11-21 (4/15, 6.6, 6.8, 7., 9.12: interaktív bevezető — vezetett első tányér és helyi tippek)*
 
 ---
 
@@ -115,7 +115,13 @@ zsír–fehérje arányt.
   értékkel számol.
 - Minden makróhoz alsó és felső határ tartozik — a szénhidráthoz is: a papíron a CH
   is tartományként szerepel, így az alullövés is ⚠.
-- A kcal-sáv **opcionális**: a felhasználó tudja, szerepel-e a papíron. Ha megadja, **puha
+- **Sorrend:** a Keret sávjai és a makrók mindenhol, ahol felsorolva látszanak (Keret, az
+  étkezésenkénti blokk, a Tányér cél-sávja és makrósora, a Saját alapanyag mezői, a szövegek),
+  ebben a sorrendben jönnek: **kalória** (ahol van), **zsír, szénhidrát, fehérje**. Ez a
+  felhasználó papírjának és megszokásának sorrendje (alfa-visszajelzés, 2026-11-28). A
+  megoldó belső sorrendje (pl. egyenlő kilógásnál melyik makró az ok, 6.4) ettől független.
+- A kcal-sáv **opcionális**, és a Keret ezt a sor nevében mondja: „Kalória (nem kötelező)"
+  (UX 8.1); a felhasználó tudja, szerepel-e a papíron. Ha megadja, **puha
   feltétel** (fehérje és CH 4 kcal/g, zsír 9 kcal/g): a megoldó a sávon belüli megoldások
   közül azt keresi, amelyik kcal-ban is belefér. Ha ilyen nincs, a makrók szerinti legjobb
   megoldást adja; az eredmény **✓ marad**, alatta egy sor kcal-megjegyzéssel. Ha nem adja
@@ -236,13 +242,13 @@ látszik „0,0 g"-nak: a legkisebb kiírt kilógás 0,1 g.
 ### 6.4 A két kimenet
 
 Példa (illusztratív számok, nem a valós keret). Keret egy étkezésre:
-**CH 5–10 g · fehérje 20–25 g · zsír 45–70 g · zsír ≥ 2 × fehérje.**
-Tápértékek 100 g-ban, nyersen: tojás CH 0,7 · Fe 12,6 · Zs 10 · brokkoli CH 7 · Fe 2,8 ·
-Zs 0,4 · olaj Zs 100. Alapanyagok: tojás (fehérjeforrás), brokkoli (zöldség), olaj
+**zsír 45–70 g · CH 5–10 g · fehérje 20–25 g · zsír ≥ 2 × fehérje.**
+Tápértékek 100 g-ban, nyersen: tojás Zs 10 · CH 0,7 · Fe 12,6 · brokkoli Zs 0,4 · CH 7 ·
+Fe 2,8 · olaj Zs 100. Alapanyagok: tojás (fehérjeforrás), brokkoli (zöldség), olaj
 (zsiradék). Nincs előzmény, a referencia a kategória-alapérték: **100 g tojás · 100 g
 brokkoli · 30 g olaj**.
 
-**Sávon belül** (CH 8,0 · Fe 20,1 · Zs 45,1 · arány 2,2 : 1). Csak a tojás mozdul
+**Sávon belül** (Zs 45,1 · CH 8,0 · Fe 20,1 · arány 2,2 : 1). Csak a tojás mozdul
 érdemben (+37 %), a brokkoli marad, az olaj +1 g:
 ```
 ✓  137 g tojás · 100 g brokkoli · 31 g olaj (nyersen)
@@ -251,7 +257,7 @@ brokkoli · 30 g olaj**.
 ```
 
 **Legközelebbi elérhető** — a felhasználó rögzítette a tojást 240 g-ra. Eredmény:
-CH 5,0 · Fe 31,6 · Zs 63,2 · arány 2,0 : 1. A megoldó először a kilógást csökkenti: a
+Zs 63,2 · CH 5,0 · Fe 31,6 · arány 2,0 : 1. A megoldó először a kilógást csökkenti: a
 brokkolit addig viszi le, amíg a CH-sáv alja engedi (48 g), az olajat annyira emeli, amennyit
 az arány kér (39 g):
 ```
@@ -699,8 +705,13 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 | 2026-11-13 | **Szénhidrát rosttal együtt**; a Saját alapanyag lapon egy emlékeztető sor, hogy a csomagoláson külön álló rostot hozzá kell adni (nincs külön Rost mező) | az orvos a rosttal együtti CH-t nézi; a magyar csomagolás rost nélkül adja meg |
 | 2026-11-15 | **Az iOS-tipp minden iOS-böngészőben** (az alkalmazásba építettek kivételével), **és az első Kereten is** | iOS 16.4 óta minden böngésző a kezdőképernyőre tud tenni; a kezdőképernyőre tett app üres adatokkal indul |
 | 2026-11-21 | **Interaktív bevezető (6.8):** vezetett első tányér mintatányéron a saját Kerettel, hat lépés, amit a felhasználó csinál meg; `Kihagyom`, újraindítás a Keretről; meglévő felhasználóknál egyszer magától indul; hat egyszeri helyi tipp; a túrán kiemelés, a tippek nem takarnak | a felhasználó döntései (interjú, backlog E14); az app eddig semmit nem magyarázott el, a külső tesztelők nem ismerik |
+| 2026-11-28 | **A makrók sorrendje mindenhol: kalória, zsír, szénhidrát, fehérje**; a Keret kalóriasora „Kalória (nem kötelező)" | alfa-visszajelzés: a felhasználó papírja és megszokása ezt a sorrendet követi; elöl álló kalóriánál a puszta súgó nem elég, hogy üresen hagyható |
 
 ## Javítások
+
+- **v1.6 (2026-11-28):** 6.1: a makrók megjelenítési sorrendje kalória, zsír, szénhidrát,
+  fehérje, és a kalóriasor neve „Kalória (nem kötelező)"; 6.4: a példa értékei ebben a
+  sorrendben; döntésnapló-sor.
 
 - **v1.5 (2026-11-21):** új 4/15 és 6.8 (interaktív bevezető); 6.6 és 7.: az első indítás
   sorrendjében a túra; hat új peremeset; 9.12 feltételezés; döntésnapló-sor.
