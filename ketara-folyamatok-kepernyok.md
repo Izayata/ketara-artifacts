@@ -633,7 +633,7 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Túra 1. (Tányér) | Rakjunk össze egy mintatányért. Koppints a + Alapanyag gombra. |
 | Túra 1. (választó) | Pipáld ki ezt a hármat: {a}, {b}, {c}. Aztán koppints a Hozzáadás gombra. |
 | Túra 1., a választó sorának címe | Bevezető |
-| Túra 2. | Kiszámoltam az adagokat a te sávjaidhoz. A ✓ azt jelenti: a szénhidrát, a fehérje és a zsír a sávodon belül van, és a zsír–fehérje arány is megvan. Minden gramm nyers súly. Alul a makrók: szénhidrát, fehérje, zsír és az arány. — Tovább |
+| Túra 2. | Kiszámoltam az adagokat a te sávjaidhoz. A ✓ azt jelenti: a szénhidrát, a fehérje és a zsír a sávodon belül van, és a zsír–fehérje arány is eléri a minimumot. Minden gramm nyers súly. Alul a makrók: szénhidrát, fehérje, zsír és az arány. — Tovább |
 | Túra 2., rövid túra, ⚠ esetén | Kiszámoltam a legközelebbi tányért a te sávjaidhoz. A ⚠ megmondja, mi lóg ki, és mi segít. Minden gramm nyers súly. — Tovább |
 | Túra 3. | Ha egy alapanyagból pontosan annyit akarsz, amennyit te mondasz, írd be a grammját. {Alapanyag}: koppints a grammjára, és írd be: {n} g (nyersen). |
 | Túra 3., ha még ✓ | Ez még belefér. Írj be többet: {n} g (nyersen). |

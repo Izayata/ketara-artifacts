@@ -374,7 +374,9 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
   - **A mintatányéron futók:** `addRows`, `removeRow`, `pin` (a gramm beírása is ez),
     `unpin`, `unpinAll`, `swap`. Ezek úgy futnak le a meglévő `appReducer`-en, hogy a bemenetben a
     `data.currentPlate` helyén a `tour.plate` áll. Az eredmény `currentPlate`-je lesz az új
-    `tour.plate`, a `refs` visszakerül rá (a `withRows` eldobná), a kimenő `data` pedig a
+    `tour.plate`, a `refs` visszakerül rá (a `withRows` eldobná), az `addRows` után a sorai
+    a jelölt (`config.json`) sorrendjébe rendeződnek, hogy a képernyő ugyanazt a sorrendet
+    számolja, amelyet a választás ellenőrzött (a pipálás sorrendje nem számít), a kimenő `data` pedig a
     bemenő marad: a felhasználó `currentPlate`-je, a „legutóbb használt" értékek és a tányérok
     nem változnak, tárolói írás nincs. A belső eredmény `notice`-a (és benne a visszavonás
     pillanatképe, amely a mintatányért tartalmazná) eldobódik; a burkoló a bemenő `notice`-t
@@ -398,7 +400,10 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
     túra alatt nem látszik; a túra után ugyanúgy ott van.
 - **Számolás:** a Tányér a nézetét ugyanúgy a `computePlateView`-val, a workerben kapja, csak a
   bemenetben a `currentPlate` helyén a `tour.plate` áll, amíg a túra fut. Egyszerre egy tányér
-  látszik, ezért a worker „csak a legutolsó kérés" sora (`plateComputer.ts`) itt elég.
+  látszik, ezért a worker „csak a legutolsó kérés" sora (`plateComputer.ts`) itt elég. A túra
+  kezdete és vége **tányérváltás**: a `continues` ilyenkor `false` (a bemenet egy `tour`
+  jelzőt is hordoz), így a régi válasz nem marad a képernyőn, és a felhasználó soraira nem
+  kerülnek egy pillanatra a minta grammjai (és fordítva).
 - **Referenciák rögzítése:** a túra induláskor **minden jelölt** alapanyagához kiszámolja a
   referenciákat (`refFor`, a „legutóbb használt" értékekkel), mert a jelölt ekkor még nincs
   kiválasztva; ezekkel fut a választás, és a választott jelölt soraié kerül a
@@ -406,15 +411,21 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
   A burkoló (fent) minden művelet után visszateszi őket, mert a reducer minden tányér-változásnál
   `refs` nélkül építi újra a tányért. Így egy másik fülről érkező „legutóbb használt"-változás
   nem mozdítja el a grammokat a túra közben.
-- **Indulás:** `keret !== null && !ui.tourDone && !notice?.undo` → a Tányéron indul, és **az
-  indulással egy írásban** `tourDone: true` kerül a tárolóba. A Keret első mentése után ez
+- **Indulás:** `keret !== null && !ui.tourDone && !notice?.undo`, és nincs nyitott lap
+  (`openLayerCount() === 0`) → a Tányéron indul, és **az indulással egy írásban** `tourDone: true` kerül a tárolóba. A Keret első mentése után ez
   magától teljesül; a v1 → v2 migráció miatt a meglévő felhasználóknál is egyszer. Ha az app
   másik útvonalon nyílik (pl. `#/tanyerjaim`, `#/keret`), a túra akkor indul, amikor a
   felhasználó először a Tányérra ér. **Nyitott visszavonás-sáv alatt nem indul** (pl. a
   Tányérjaimban törölt tányér után, az ~5 mp-es ablakban): a halasztott írás miatt a
   `tourDone: true` ilyenkor nem kerülne ki, a visszavonás visszahozná a `false`-t, és a sáv a
   fátyol alá kerülne. A túra akkor indul, amikor a sáv lezárult (`commitNotice` vagy `undo`),
-  és a felhasználó még a Tányéron van. A `Bevezető újra` csak memóriában indítja újra (a
+  és a felhasználó még a Tányéron van. **Nyitott lap fölött sem indul:** ha a sáv
+  lezárulásakor lap van nyitva (a választó, egy sor csere- vagy törlés-lapja, a mentés lapja),
+  a túra a lap bezárása után indul, ha a felhasználó még a Tányéron van. Különben a túra
+  rétege a lapé fölé kerülne (a vissza a túrát zárná, nem a lapot), a `+ Alapanyag` a lap
+  alatt `inert` lenne, és a választó pipái a mintatányérra mennének. Ha az induló
+  `tourDone: true` írása nem sikerül (betelt tárhely), a túra a következő megnyitáskor újra
+  indulhat; ez vállalt, a `Kihagyom` mindig működik, és a mentés-hiba sáv a túra után látszik. A `Bevezető újra` csak memóriában indítja újra (a
   `tourDone` már `true`); nyitott visszavonás-sáv alatt a gomb halvány és nem koppintható
   (UX 8.1), így nincs függőben lévő újraindítás.
 - **Vége** (`Kezdjük`, `Kihagyom`, vissza-gomb): a `tour` `null` lesz, a Tányér a felhasználó
@@ -431,6 +442,9 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
 - **Két fül (7.3):** a másik fül a `storage` eseményből vagy betöltéskor `tourDone: true`-t
   lát, ezért nem indít második túrát, és a felhasználó tányérját mutatja. A túra fülén a másik
   fül tányér-változásai a túra után látszanak (a `currentPlate` újratöltése a szokásos módon).
+  Ha a frissítéskor két fül már nyitva van, vagy a böngésző egyszerre állít vissza kettőt,
+  mindkettő a v1-es adatból migrál, és mindkettőn elindulhat a túra; ez vállalt (csak
+  memóriában fut, semmit nem ír a `tourDone: true`-n túl).
 - **A Keret a túra közben megváltozik** (másik fülről, `storage` esemény): a túra véget ér,
   mint a `Kihagyom`, mert a mintatányér, a jelölt és a beírandó gramm a régi Kerethez készült.
 - **Mintatányér-választás:** `src/domain/tour.ts`, tiszta, szinkron függvény a Keretből, a
@@ -654,4 +668,4 @@ listájával is tesztelhető, amíg az nincs kész.
 | 2026-11-13 | Modulonkénti egységtesztek kötelezők (6.4/2) | a felhasználó kérése a ketara-app PR #3 átnézése után |
 | 2026-11-13 | Saját hash-router és külön `src/state/` réteg | ketara-app PR #7; kevesebb függőség, a reducer Node-ban tesztelhető |
 | 2026-11-13 | Időbélyeg a „legutóbb használt" értékeken és a tányérokon; újabb verziójú adatot régi app nem ír felül | a felhasználó jóváhagyta (ketara-app PR #5) |
-| 2026-11-21 | Interaktív bevezető: séma v2 (`tourDone`, `tipsSeen`), a mintatányér és a futó túra csak memóriában, `tourDone: true` már induláskor, jelöltek a `config.json`-ban | a felhasználó döntései (backlog E14); a meglévő felhasználóknál a migráció indítja egyszer a túrát; az induláskori írás miatt a megszakított túra nem jön vissza, és két fül sem indít kettőt (review 1. kör) |
+| 2026-11-21 | Interaktív bevezető: séma v2 (`tourDone`, `tipsSeen`), a mintatányér és a futó túra csak memóriában, `tourDone: true` már induláskor, jelöltek a `config.json`-ban | a felhasználó döntései (backlog E14); a meglévő felhasználóknál a migráció indítja egyszer a túrát; az induláskori írás miatt a megszakított túra nem jön vissza, és egy később megnyitott fül nem indít másodikat (review 1. kör) |

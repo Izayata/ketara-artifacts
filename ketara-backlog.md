@@ -671,17 +671,23 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     megnyitáskor a Tányéron. Ha az app másik útvonalon nyílik (`#/tanyerjaim`, `#/keret`),
     a túra akkor indul, amikor a felhasználó először a Tányérra ér. A Keret nélküli állapot
     (első indítás) nem indít túrát. Az induláskor egy írásban `tourDone: true` kerül a
-    tárolóba (Tech 7.6). Nyitott visszavonás-sáv alatt nem indul; a sáv lezárulása után indul,
+    tárolóba (Tech 7.6). Nyitott visszavonás-sáv alatt és nyitott lap fölött
+    (`openLayerCount() > 0`) nem indul; a sáv lezárulása, illetve a lap bezárása után indul,
     ha a felhasználó a Tányéron van. Tesztek: első mentés után; v1-es adattal a Tányéron;
     v1-es adattal `#/tanyerjaim`-on nyitva (nincs túra, amíg a Tányérra nem lép); v1-es
     adattal a Tányérjaimban tányér törlése, majd 5 mp-en belül a Tányérra lépés → a túra csak
     a sáv lezárulása után indul el, egyszer; a `Visszavonás`-sal lezárt sáv után is (a
     visszavonás visszahozza a `tourDone: false`-t, ezért ilyenkor is egyszer el kell indulnia);
-    egyszer elindult túra után a visszavonás már nem indítja újra.
+    egyszer elindult túra után a visszavonás már nem indítja újra; v1-es adat, törlés a
+    Tányérjaimban, a Tányéron 5 mp-en belül nyitott választó → a sáv lezárulásakor nincs túra,
+    a lap bezárása után egyszer elindul.
   - [ ] T14.1.3 A mintatányér csak memóriában (Tech 7.6): új, nem tárolt `tour` mező az
     app-állapotban és egy `tourReducer` burkoló kimerítő, három csoportos listával: a
     tányér-műveleteket (`addRows`, `removeRow`, `pin`, `unpin`, `unpinAll`, `swap`) a
-    `tour.plate`-en futtatja, a `refs`-et visszateszi, a belső `notice`-t eldobja; az
+    `tour.plate`-en futtatja, a `refs`-et visszateszi, az `addRows` után a sorokat a jelölt
+    sorrendjébe rendezi (teszt: fordított pipálási sorrend → ugyanaz a sorrend és ugyanazok a
+    grammok), a belső `notice`-t eldobja; a túra kezdete és vége tányérváltás a worker
+    `continues` szabályának (teszt); az
     `external`, `commitNotice`, `dismissIosHint`, `saveKeret` és a túra saját műveletei
     átmennek (az `external` Keret-változással és a `saveKeret` a túrát zárja); a többit (Kész,
     mentés, Tányérjaim-műveletek, saját alapanyag, `undo`) nem hajtja végre. A `tour` mezőt
@@ -699,8 +705,8 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     felhasználó tányérját mutatja (teszt). Ha a Keret a túra közben a másik fülön megváltozik, a
     túra véget ér, mint a `Kihagyom`.
 - [ ] **S14.2 — A mintatányér** · *Kész, ha:* bármely érvényes Kerethez és „legutóbb
-  használt" értékekhez determinisztikusan kiválasztható a mintatányér és a rögzítendő gramm, vagy tudható, hogy a rövid túra jön;
-  egység- és tulajdonság-alapú tesztekkel.
+  használt" értékekhez determinisztikusan kiválasztható a mintatányér és a rögzítendő gramm,
+  vagy tudható, hogy a rövid túra jön; egység- és tulajdonság-alapú tesztekkel.
   - [ ] T14.2.1 `config.json`: `tour.candidates` — mintatányér-jelöltek sorrendben (az első:
     `tojas`, `brokkoli`, `olaj`), mindegyikben egy rögzítendő fehérjeforrással. A
     `pnpm validate-data` ellenőrzi: minden id létezik és nincs kivezetve; egy jelölt három id-ja
@@ -723,11 +729,12 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     Fe 20–25, Zs 45–52), amelynél a zsír vezetne → következő jelölt vagy rövid túra; 0 g-hoz
     közeli CH-alsó határ, amelynél a rögzítés „0 g-ra szorult" sort adna → elutasítva; kcal-sáv,
     amelynél a ⚠-ban kcal-sor is van → elfogadva. Fast-check véletlen érvényes Keretekkel és
-    véletlen „legutóbb használt" értékekkel a jelöltek alapanyagaira, a választótól független ellenőrzésekkel: a választás determinisztikus (kétszer futtatva
-    ugyanaz); elfogadott jelöltnél a rögzítendő gramm 10-zel osztható, és a fehérjeforrás
-    fehérjéje egyedül legalább 3 g-mal a sáv teteje fölött van, 10 g-mal kevesebbel viszont
-    nem, és legfeljebb `MAX_TYPED_GRAMS`; rövid túránál a tányér az első jelölt. A fő szálas tartalék (worker nélkül,
-    worker-hibánál) ugyanazt választja, mint a worker.
+    véletlen „legutóbb használt" értékekkel a jelöltek alapanyagaira, a választótól független
+    ellenőrzésekkel: a választás determinisztikus (kétszer futtatva ugyanaz); elfogadott
+    jelöltnél a rögzítendő gramm 10-zel osztható, legfeljebb `MAX_TYPED_GRAMS`, és a
+    fehérjeforrás fehérjéje egyedül legalább 3 g-mal a sáv teteje fölött van, 10 g-mal
+    kevesebbel viszont nem; rövid túránál a tányér az első jelölt. A fő szálas tartalék
+    (worker nélkül, worker-hibánál) ugyanazt választja, mint a worker.
 - [ ] **S14.3 — Kiemelés és buborék** · *Kész, ha:* a túra kiemelése és a tippek buboréka
   320 px-en 200%-os betűvel, képernyőolvasóval és rendszer-visszalépéssel is használható.
   - [ ] T14.3.1 Kiemelés (UX 8.3, Tech 7.6 UI-réteg): a képernyő elsötétül, csak a következő
@@ -736,7 +743,7 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     helye (billentyűzet, 320 px 200%-kal), a látható terület tetejére dokkol, és a célelem
     a látható részbe gördül. A túra a saját `inert`-jeit maga tartja nyilván, és lapnyitás,
     -zárás és lépésváltás után újraszámolja; teszt: a választó bezárása után a 2. lépés
-    célelme koppintható.
+    céleleme koppintható.
   - [ ] T14.3.2 Fókusz és felolvasás: lépésváltáskor a fókusz a buborék szövegére kerül; a
     buborék neve „Bevezető, {n}. lépés a {m}-ból" (rövid túrán m = 3). `Kihagyom` minden
     lépésen elérhető, a záró lépés kivételével.
@@ -761,7 +768,7 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     (`Hozzáadás (3)`) válik élővé. Amíg a mintatányér-választás fut, a sor nem látszik (Tech 7.6).
   - [ ] T14.4.2 2. lépés: grammok, ✓, makrósor; buborék `Tovább` gombbal.
   - [ ] T14.4.3 3. lépés: a fehérjeforrás grammjába a kiszámolt érték beírása (rögzít). A túra
-    célelem csak a gramm-mező; a rögzítő ikon a túra alatt nem koppintható. A túra
+    céleleme csak a gramm-mező; a rögzítő ikon a túra alatt nem koppintható. A túra
     akkor lép tovább, ha bármely beírt értékkel olyan ⚠ jön, amely a T14.2.2 (b) feltételét
     teljesíti. ✓ esetén a buborék többet kér; más ⚠ esetén (pl. a zsír vezet) a megadott
     számot kéri újra (F 7.).
@@ -802,7 +809,8 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
   - [ ] T14.5.7 Tipp 6 — több rögzítés: az első ⚠-nál legalább két rögzítéssel, az
     elsődleges feloldó gombon (`{Alapanyag} feloldása`), amely mindig a panel alján látszik.
   - [ ] T14.5.8 Tesztek: egység a motorra (sorrend, egyszer, túra alatt nem, a 2. tipp
-    feltétele, az 5. tipp elsődleges gomb nélkül); e2e mind a hat tippre (a seedek a `tipsSeen`-nel olcsóvá teszik).
+    feltétele, az 5. tipp elsődleges gomb nélkül); e2e mind a hat tippre (a seedek a
+    `tipsSeen`-nel olcsóvá teszik).
 - [ ] **S14.6 — Szövegek** · *Kész, ha:* a túra és a tippek szövegei a `src/texts/hu.ts`-ben
   vannak, a Folyamatok 7. táblázatával egyezően.
   - [ ] T14.6.1 A túra, a rövid túra, a `Bevezető újra` és a hat tipp szövegei (F 7.).

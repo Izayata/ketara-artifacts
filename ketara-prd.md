@@ -449,7 +449,7 @@ A „Bevezető újra" csak a túrát indítja újra; a már látott tippeket nem
 | Első indítás | Keret → vezetett első tányér (6.8) → üres Tányér, a `+ Alapanyag` és a `Tányérjaim` gombbal. Nincs tányér, nincs előzmény. |
 | Meglévő felhasználó a bevezető megjelenése után | A következő megnyitáskor egyszer elindul a túra, kihagyható; a félbehagyott tányér a túra alatt nem látszik, utána ugyanúgy ott van (6.8). |
 | Az app a túra közben bezárul | Újranyitáskor a felhasználó saját tányérja nyílik, a túra kihagyottnak számít; a Keretről újraindítható. |
-| Két nyitott fül, az egyikben fut a túra | A másik fül nem indít túrát, a felhasználó tányérját mutatja. |
+| Két nyitott fül, az egyikben fut a túra | Az utána megnyitott fül nem indít túrát, a felhasználó tányérját mutatja. Ha a frissítéskor mindkettő már nyitva volt, mindkettőn elindulhat; ez ártalmatlan. |
 | A Keret a túra közben megváltozik (másik fülről) | A túra véget ér, kihagyottnak számít; a Keretről újraindítható. |
 | `Bevezető újra` nem mentett Keret-módosítással vagy nyitott visszavonás-sávval | A gomb csak mentett Kerettel és visszavonás-sáv nélkül aktív; addig halvány. |
 | A mintatányér a felhasználó Keretével nem mutatja meg a ✓-t és a ⚠-t | A következő jelölt jön; ha egyik sem jó, rövid túra az első jelölttel, a rögzítés és a feloldás bemutatása nélkül (6.8). |
