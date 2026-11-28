@@ -443,7 +443,7 @@ születik.
 **Rost.** A szénhidrát rosttal együtt értendő (PRD 4.2), a magyar csomagolás viszont rost
 nélkül adja meg. Ezért a szénhidrát mező alatt mindig ott áll egy másodlagos sor: *„Ha a csomagoláson külön sorban van a rost, add hozzá a szénhidráthoz."* Külön Rost mező nincs.
 
-**Ellenőrzés:** CH + fehérje + zsír ≤ 100 g. Ha nem, a szöveg: *„100 grammban ennyi nem
+**Ellenőrzés:** zsír + CH + fehérje ≤ 100 g. Ha nem, a szöveg: *„100 grammban ennyi nem
 fér el. Nézd meg a csomagolást."* Nem „érvénytelen bevitel".
 
 **Szerkesztés és törlés.** A saját alapanyag a választóban a „…" menüből szerkeszthető
@@ -610,7 +610,7 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Felolvasva: sor | {Alapanyag}, {n} gramm, nyersen{, rögzítve} |
 | Felolvasva: ◯ / 🔒 (lenyomott állapottal) | {Alapanyag} rögzítése |
 | Felolvasva: gramm-mező | {Alapanyag}, gramm, nyersen |
-| Felolvasva: makrósor | Makrók ezen a tányéron — {érték}{, a sáv fölött / alatt} · Zsír–fehérje arány {x,x} az 1-hez{, a minimum alatt} · Zsír–fehérje arány: nincs fehérje |
+| Felolvasva: makrósor | Makrók ezen a tányéron — {n} kilokalória{, a sáv fölött / alatt} · {Makró} {érték} gramm{, a sáv fölött / alatt} · Zsír–fehérje arány {x,x} az 1-hez{, a minimum alatt} · Zsír–fehérje arány: nincs fehérje |
 | Felolvasva: választó, tányéron lévő | {Alapanyag}, már a tányéron |
 | Keret, bevezető (első indítás) | Írd be a dietetikusod számait. Csak egyszer kell. |
 | Keret, kcal-sáv fölött | Ha a papíron van. |

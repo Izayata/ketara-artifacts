@@ -11,7 +11,7 @@
 
 Egy ember dietetikustól kapott, írásos szabály szerint étkezik — **ketogén étrendet**.
 A papír megadja a napi
-szénhidrát-, fehérje- és zsírsávot (esetenként kcal-sávot is), az étkezések számát,
+kcal-sávot (ha van), zsír-, szénhidrát- és fehérjesávot, az étkezések számát,
 valamint az étkezésenkénti zsír–fehérje arányt. A szabály **négy éve változatlan**.
 
 A papír azonban nem mondja meg, **hány grammot vegyen abból, ami éppen előtte van.**
@@ -259,7 +259,7 @@ brokkoli · 30 g olaj**.
 ```
 
 **Legközelebbi elérhető** — a felhasználó rögzítette a tojást 240 g-ra. Eredmény:
-Zs 63,2 · CH 5,0 · Fe 31,6 · arány 2,0 : 1. A megoldó először a kilógást csökkenti: a
+715 kcal · Zs 63,2 · CH 5,0 · Fe 31,6 · arány 2,0 : 1. A megoldó először a kilógást csökkenti: a
 brokkolit addig viszi le, amíg a CH-sáv alja engedi (48 g), az olajat annyira emeli, amennyit
 az arány kér (39 g):
 ```
@@ -713,7 +713,7 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 
 - **v1.6 (2026-11-28):** 6.1: a makrók megjelenítési sorrendje kalória, zsír, szénhidrát,
   fehérje, és a kalóriasor neve „Kalória (nem kötelező)"; a makrósor elején a tányér
-  kalóriája; 6.4: a példa értékei ebben a sorrendben; döntésnapló-sor.
+  kalóriája; 1.: a papír leírása; 6.4: a példa értékei ebben a sorrendben; döntésnapló-sor.
 
 - **v1.5 (2026-11-21):** új 4/15 és 6.8 (interaktív bevezető); 6.6 és 7.: az első indítás
   sorrendjében a túra; hat új peremeset; 9.12 feltételezés; döntésnapló-sor.

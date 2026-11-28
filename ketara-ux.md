@@ -156,7 +156,9 @@ ha a sorokkal együtt nem fér ki, a panel belső része görög, a gombsor alul
 Folyamatok 5.3-as ✓ vázlata ezt még nem mutatja; ez a terv felülírja. A felhasználó négy
 éve papíron látja a számait.
 
-Egy tömör sor minden állapotban, a panel fölött:
+Egy tömör sor minden állapotban, a panel fölött; a legkeskenyebb telefonon (320 px) két
+sorba tördelődhet, csak a cellák között (200%-os betűvel hármat is), vízszintes görgetés
+nincs:
 
 ```
 518 kcal · Zs 45,1 · CH 8,0 · Fe 20,1 · 2,2 : 1
@@ -164,8 +166,9 @@ Egy tömör sor minden állapotban, a panel fölött:
 
 Elöl a tányér kalóriája (4/4/9, egész kcal), **mindig**, akkor is, ha a Keretben nincs
 kcal-sáv (a felhasználó kérése, 2026-11-28); felolvasva „518 kilokalória". Sávon kívüli érték
-borostyán színű, mellette ↑ vagy ↓; a kalória csak akkor, ha van kcal-sáv, és a tányér kilóg
-belőle (a ✓ alatti kcal-sor mondja meg, mennyivel). Sávjelző csík (pl. hol áll a
+borostyán színű, mellette ↑ vagy ↓; a kalória csak akkor, ha van kcal-sáv, és a tányér legalább
+1 kcal-lal kilóg belőle (a ✓ alatti kcal-sor mondja meg, mennyivel; 1 kcal alatt egyik sem
+jelez, hogy ne álljon „600 kcal ↑" egy 600-as tető mellett). Sávjelző csík (pl. hol áll a
 sávon belül) v1-ben nincs: több helyet venne el, mint amennyit hoz.
 
 ### 4.5 Eredménypanel — ✓
