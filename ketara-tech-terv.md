@@ -371,18 +371,18 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
   - **Egy burkoló a reducer előtt** (`tourReducer`): amíg a `tour` nem `null`, a
     műveleteket három csoportba sorolja (új művelet felvételekor a csoportját is meg kell adni;
     egy kimerítő `switch` a típusellenőrzővel kikényszeríti).
-  - **A mintatányéron futók:** `addRows`, `removeRow`, `pin` (a gramm beírása is ez),
-    `unpin`, `unpinAll`, `swap`. Ezek úgy futnak le a meglévő `appReducer`-en, hogy a bemenetben a
+  - **A mintatányéron futók:** `addRows`, `removeRow`, `pin` (a gramm beírása is ez), `unpin`,
+    `unpinAll`, `swap`. Ezek úgy futnak le a meglévő `appReducer`-en, hogy a bemenetben a
     `data.currentPlate` helyén a `tour.plate` áll. Az eredmény `currentPlate`-je lesz az új
-    `tour.plate`, a `refs` visszakerül rá (a `withRows` eldobná), az `addRows` után a sorai
-    a jelölt (`config.json`) sorrendjébe rendeződnek, hogy a képernyő ugyanazt a sorrendet
-    számolja, amelyet a választás ellenőrzött (a pipálás sorrendje nem számít), a kimenő
-    `data` pedig a bemenő marad: a felhasználó `currentPlate`-je, a „legutóbb használt" értékek és a tányérok
-    nem változnak, tárolói írás nincs. A belső eredmény `notice`-a (és benne a visszavonás
-    pillanatképe, amely a mintatányért tartalmazná) eldobódik; a burkoló a bemenő `notice`-t
-    és `noticeSeq`-et adja vissza, így a felhasználó nyitott visszavonása sem záródik le
-    csendben, és a mintatányér halasztott írással sem kerülhet a tárolóba. A burkoló a `tour`
-    mezőt minden nem záró ágon visszateszi.
+    `tour.plate`, a `refs` visszakerül rá (a `withRows` eldobná), az `addRows` után a sorai a
+    jelölt (`config.json`) sorrendjébe rendeződnek, hogy a képernyő ugyanazt a sorrendet
+    számolja, amelyet a választás ellenőrzött (a pipálás sorrendje nem számít), a kimenő `data`
+    pedig a bemenő marad: a felhasználó `currentPlate`-je, a „legutóbb használt" értékek és a
+    tányérok nem változnak, tárolói írás nincs. A belső eredmény `notice`-a (és benne a
+    visszavonás pillanatképe, amely a mintatányért tartalmazná) eldobódik; a burkoló a bemenő
+    `notice`-t és `noticeSeq`-et adja vissza, így a felhasználó nyitott visszavonása sem
+    záródik le csendben, és a mintatányér halasztott írással sem kerülhet a tárolóba. A burkoló
+    a `tour` mezőt minden nem záró ágon visszateszi.
   - **Átengedettek** (a valódi adaton futnak):
     - `commitNotice` és `dismissIosHint`: a szokásos `appReducer`-en, a `tour` megmarad.
     - `external` (a másik fül adata): a szokásos `appReducer`-en; ha az új Keret **értékben**
@@ -412,25 +412,26 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
   `refs` nélkül építi újra a tányért. Így egy másik fülről érkező „legutóbb használt"-változás
   nem mozdítja el a grammokat a túra közben.
 - **Indulás:** `keret !== null && !ui.tourDone && !notice?.undo`, és nincs nyitott lap
-  (`openLayerCount() === 0`) → a Tányéron indul, és **az indulással egy írásban**
-  `tourDone: true` kerül a tárolóba. A Keret első mentése után ez magától teljesül; a v1 → v2 migráció miatt a meglévő felhasználóknál is egyszer. Ha az app
-  másik útvonalon nyílik (pl. `#/tanyerjaim`, `#/keret`), a túra akkor indul, amikor a
-  felhasználó először a Tányérra ér. **Nyitott visszavonás-sáv alatt nem indul** (pl. a
-  Tányérjaimban törölt tányér után, az ~5 mp-es ablakban): a halasztott írás miatt a
-  `tourDone: true` ilyenkor nem kerülne ki, a visszavonás visszahozná a `false`-t, és a sáv a
-  fátyol alá kerülne. A túra akkor indul, amikor a sáv lezárult (`commitNotice` vagy `undo`),
-  és a felhasználó még a Tányéron van. **Nyitott lap fölött sem indul:** ha a sáv
-  lezárulásakor lap van nyitva (a választó, egy sor csere- vagy törlés-lapja, a mentés lapja),
-  a túra a lap bezárása után indul, ha a felhasználó még a Tányéron van. Hogy a lap
-  bezárása ezt kiváltsa, a `history.ts` egy **réteg-feliratkozást** kap (`subscribeLayers`, a
-  `subscribeRoute` mintájára), amelyet a túra indító feltétele `useSyncExternalStore`-ral
-  olvas; az `openLayerCount()` önmagában nem jelez változást. Különben a túra
-  rétege a lapé fölé kerülne (a vissza a túrát zárná, nem a lapot), a `+ Alapanyag` a lap
-  alatt `inert` lenne, és a választó pipái a mintatányérra mennének. Ha az induló
-  `tourDone: true` írása nem sikerül (betelt tárhely), a túra a következő megnyitáskor újra
-  indulhat; ez vállalt, a `Kihagyom` mindig működik, és a mentés-hiba sáv a túra után
-  látszik. A `Bevezető újra` csak memóriában indítja újra (a `tourDone` már `true`); nyitott visszavonás-sáv alatt a gomb halvány és nem koppintható
-  (UX 8.1), így nincs függőben lévő újraindítás.
+  (`openLayerCount() === 0`) → a Tányéron indul, és **az indulással egy írásban** `tourDone:
+  true` kerül a tárolóba. A Keret első mentése után ez magától teljesül; a v1 → v2 migráció
+  miatt a meglévő felhasználóknál is egyszer. Ha az app másik útvonalon nyílik (pl.
+  `#/tanyerjaim`, `#/keret`), a túra akkor indul, amikor a felhasználó először a Tányérra ér.
+  **Nyitott visszavonás-sáv alatt nem indul** (pl. a Tányérjaimban törölt tányér után, az ~5
+  mp-es ablakban): a halasztott írás miatt a `tourDone: true` ilyenkor nem kerülne ki, a
+  visszavonás visszahozná a `false`-t, és a sáv a fátyol alá kerülne. A túra akkor indul,
+  amikor a sáv lezárult (`commitNotice` vagy `undo`), és a felhasználó még a Tányéron van.
+  **Nyitott lap fölött sem indul:** ha a sáv lezárulásakor lap van nyitva (a választó, egy sor
+  csere- vagy törlés-lapja, a mentés lapja), a túra a lap bezárása után indul, ha a felhasználó
+  még a Tányéron van. Hogy a lap bezárása ezt kiváltsa, a `history.ts` egy
+  **réteg-feliratkozást** kap (`subscribeLayers`, a `subscribeRoute` mintájára), amelyet a túra
+  indító feltétele `useSyncExternalStore`-ral olvas; az `openLayerCount()` önmagában nem jelez
+  változást. Különben a túra rétege a lapé fölé kerülne (a vissza a túrát zárná, nem a lapot),
+  a `+ Alapanyag` a lap alatt `inert` lenne, és a választó pipái a mintatányérra mennének. Ha
+  az induló `tourDone: true` írása nem sikerül (betelt tárhely), a túra a következő
+  megnyitáskor újra indulhat; ez vállalt, a `Kihagyom` mindig működik, és a mentés-hiba sáv a
+  túra után látszik. A `Bevezető újra` csak memóriában indítja újra (a `tourDone` már `true`);
+  nyitott visszavonás-sáv alatt a gomb halvány és nem koppintható (UX 8.1), így nincs függőben
+  lévő újraindítás.
 - **Vége** (`Kezdjük`, `Kihagyom`, vissza-gomb): a `tour` `null` lesz, a Tányér a felhasználó
   saját tányérját mutatja. Tárolói írás nincs. `Kezdjük` és `Kihagyom` esetén a túra a saját
   history-rétegét is leveszi (az `openLayer` visszaadott záró függvényével), hogy a következő

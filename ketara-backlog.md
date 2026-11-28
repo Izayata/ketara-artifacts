@@ -667,38 +667,39 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     Sérült adat (`sanitize.ts`): a nem logikai `tourDone` `true` lesz; a `tipsSeen`-ből kiesnek
     az ismeretlen azonosítók és az ismétlődések.
   - [ ] T14.1.2 Indulás: új felhasználónál a Keret első mentése után (a gyanús-érték kérdésnél
-    az `Igen, így van` után); meglévőnél, ha van Keret és `tourDone: false`, a következő
-    megnyitáskor a Tányéron. Ha az app másik útvonalon nyílik (`#/tanyerjaim`, `#/keret`),
-    a túra akkor indul, amikor a felhasználó először a Tányérra ér. A Keret nélküli állapot
-    (első indítás) nem indít túrát. Az induláskor egy írásban `tourDone: true` kerül a
-    tárolóba (Tech 7.6). Nyitott visszavonás-sáv alatt és nyitott lap fölött
-    (`openLayerCount() > 0`) nem indul; a sáv lezárulása, illetve a lap bezárása után indul,
-    ha a felhasználó a Tányéron van. A lap bezárását a `history.ts` új `subscribeLayers`
-    feliratkozása jelzi (a `subscribeRoute` mintájára). Tesztek: első mentés után; v1-es adattal a Tányéron;
-    v1-es adattal `#/tanyerjaim`-on nyitva (nincs túra, amíg a Tányérra nem lép); v1-es
-    adattal a Tányérjaimban tányér törlése, majd 5 mp-en belül a Tányérra lépés → a túra csak
-    a sáv lezárulása után indul el, egyszer; a `Visszavonás`-sal lezárt sáv után is (a
-    visszavonás visszahozza a `tourDone: false`-t, ezért ilyenkor is egyszer el kell indulnia);
-    egyszer elindult túra után a visszavonás már nem indítja újra; v1-es adat, törlés a
-    Tányérjaimban, a Tányéron 5 mp-en belül nyitott választó → a sáv lezárulásakor nincs túra,
-    a lap bezárása után egyszer elindul.
+        az `Igen, így van` után); meglévőnél, ha van Keret és `tourDone: false`, a következő
+        megnyitáskor a Tányéron. Ha az app másik útvonalon nyílik (`#/tanyerjaim`, `#/keret`),
+        a túra akkor indul, amikor a felhasználó először a Tányérra ér. A Keret nélküli állapot
+        (első indítás) nem indít túrát. Az induláskor egy írásban `tourDone: true` kerül a
+        tárolóba (Tech 7.6). Nyitott visszavonás-sáv alatt és nyitott lap fölött
+        (`openLayerCount() > 0`) nem indul; a sáv lezárulása, illetve a lap bezárása után
+        indul, ha a felhasználó a Tányéron van. A lap bezárását a `history.ts` új
+        `subscribeLayers` feliratkozása jelzi (a `subscribeRoute` mintájára). Tesztek: első
+        mentés után; v1-es adattal a Tányéron; v1-es adattal `#/tanyerjaim`-on nyitva (nincs
+        túra, amíg a Tányérra nem lép); v1-es adattal a Tányérjaimban tányér törlése, majd 5
+        mp-en belül a Tányérra lépés → a túra csak a sáv lezárulása után indul el, egyszer; a
+        `Visszavonás`-sal lezárt sáv után is (a visszavonás visszahozza a `tourDone: false`-t,
+        ezért ilyenkor is egyszer el kell indulnia); egyszer elindult túra után a visszavonás
+        már nem indítja újra; v1-es adat, törlés a Tányérjaimban, a Tányéron 5 mp-en belül
+        nyitott választó → a sáv lezárulásakor nincs túra, a lap bezárása után egyszer elindul.
   - [ ] T14.1.3 A mintatányér csak memóriában (Tech 7.6): új, nem tárolt `tour` mező az
-    app-állapotban és egy `tourReducer` burkoló kimerítő, három csoportos listával: a
-    tányér-műveleteket (`addRows`, `removeRow`, `pin`, `unpin`, `unpinAll`, `swap`) a
-    `tour.plate`-en futtatja, a `refs`-et visszateszi, az `addRows` után a sorokat a jelölt
-    sorrendjébe rendezi (teszt: fordított pipálási sorrend → ugyanaz a sorrend és ugyanazok a
-    grammok), a belső `notice`-t eldobja; a túra kezdete és vége a worker `continues`
-    szabálya szerint tányérváltás (teszt); az `external`, `commitNotice`, `dismissIosHint`, `saveKeret` és a túra saját műveletei
-    átmennek (az `external` Keret-változással és a `saveKeret` a túrát zárja); a többit (Kész,
-    mentés, Tányérjaim-műveletek, saját alapanyag, `undo`) nem hajtja végre. A `tour` mezőt
-    minden nem záró ágon megőrzi. A nézet a `computePlateView`-ból jön a `tour.plate`-tel. A
-    felhasználó aktuális tányérja a tárolóban és az állapotban érintetlen, utána ugyanúgy ott
-    van (rögzítésekkel). A mintatányér nem frissíti a „legutóbb használt" mennyiségeket, és nem
-    kerül a Tányérjaim közé. Reducer-tesztek minden műveletre a három csoport szerint: a
-    tányér-műveleteknél (a pipa levétele is) a `data`, a `notice` és a `noticeSeq` változatlan,
-    a `tour.plate` változik, a `refs` megmarad; az `external` átjut (értékben más Keret esetén
-    a túra zárul, ugyanaz a Keret új objektumként érkezve nem zárja); a tiltottak az állapotot
-    nem változtatják.
+        app-állapotban és egy `tourReducer` burkoló kimerítő, három csoportos listával: a
+        tányér-műveleteket (`addRows`, `removeRow`, `pin`, `unpin`, `unpinAll`, `swap`) a
+        `tour.plate`-en futtatja, a `refs`-et visszateszi, az `addRows` után a sorokat a jelölt
+        sorrendjébe rendezi (teszt: fordított pipálási sorrend → ugyanaz a sorrend és ugyanazok
+        a grammok), a belső `notice`-t eldobja; a túra kezdete és vége a worker `continues`
+        szabálya szerint tányérváltás (teszt); az `external`, `commitNotice`, `dismissIosHint`,
+        `saveKeret` és a túra saját műveletei átmennek (az `external` Keret-változással és a
+        `saveKeret` a túrát zárja); a többit (Kész, mentés, Tányérjaim-műveletek, saját
+        alapanyag, `undo`) nem hajtja végre. A `tour` mezőt minden nem záró ágon megőrzi. A
+        nézet a `computePlateView`-ból jön a `tour.plate`-tel. A felhasználó aktuális tányérja
+        a tárolóban és az állapotban érintetlen, utána ugyanúgy ott van (rögzítésekkel). A
+        mintatányér nem frissíti a „legutóbb használt" mennyiségeket, és nem kerül a Tányérjaim
+        közé. Reducer-tesztek minden műveletre a három csoport szerint: a tányér-műveleteknél
+        (a pipa levétele is) a `data`, a `notice` és a `noticeSeq` változatlan, a `tour.plate`
+        változik, a `refs` megmarad; az `external` átjut (értékben más Keret esetén a túra
+        zárul, ugyanaz a Keret új objektumként érkezve nem zárja); a tiltottak az állapotot nem
+        változtatják.
   - [ ] T14.1.4 Megszakítás: újratöltés a 3. lépés közepén → a felhasználó saját tányérja nyílik,
     túra nem indul (teszt).
   - [ ] T14.1.5 Két fül (Tech 7.3): az A fül túrája közben megnyitott B fül nem indít túrát, és a
