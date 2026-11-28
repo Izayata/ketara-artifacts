@@ -15,8 +15,8 @@ fiók, belépés, hozzájárulás, süti-sáv és szinkron; minden adat az eszk�
 (2026-11-15) az iOS-tippet minden iOS-böngészőre és az első Keretre is kiterjeszti (2., 8.1).
 A v0.12 (2026-11-21) az interaktív bevezetőt adja hozzá: vezetett első tányér és helyi tippek
 (8.1, 8.3, 8.4; PRD 6.8, backlog E14). A v0.13 (2026-11-28) egy alfa-visszajelzésre a makrókat
-mindenhol kalória, zsír, szénhidrát, fehérje sorrendbe teszi, és a kalóriasort „(nem
-kötelező)"-nek jelöli (3., 4.4, 6., 8.1; PRD 6.1, backlog S13.1).
+mindenhol kalória, zsír, szénhidrát, fehérje sorrendbe teszi, a kalóriasort „(nem
+kötelező)"-nek jelöli, és a makrósor elejére a tányér kalóriáját teszi (3., 4.4, 6., 8.1; PRD 6.1, backlog S13.1).
 Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
 
 ---
@@ -103,7 +103,7 @@ Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
 | Fejléc | Tányérjaim · (mentett tányér neve) · cél-sáv | Mentett tányérnál alatta: „{Név} — a mai célra újraszámolva." |
 | Sorok | alapanyagonként egy sor | görgethető, ha sok |
 | + Alapanyag | szöveges gomb a sorok alatt | |
-| Makrósor | Zs · CH · Fe · arány, a tényleges értékek | minden állapotban, lásd 4.4 |
+| Makrósor | kcal · Zs · CH · Fe · arány, a tényleges értékek | minden állapotban, lásd 4.4 |
 | Eredménypanel | ✓ vagy ⚠, a szöveg és a gombok | a képernyő aljához tapad |
 
 Az eredménypanel **mindig látszik**, a sorok görögnek fölötte. ⚠ esetén a panel magasabb;
@@ -159,10 +159,13 @@ Folyamatok 5.3-as ✓ vázlata ezt még nem mutatja; ez a terv felülírja. A fe
 Egy tömör sor minden állapotban, a panel fölött:
 
 ```
-Zs 45,1 · CH 8,0 · Fe 20,1 · 2,2 : 1
+518 kcal · Zs 45,1 · CH 8,0 · Fe 20,1 · 2,2 : 1
 ```
 
-Sávon kívüli érték borostyán színű, mellette ↑ vagy ↓. Sávjelző csík (pl. hol áll a
+Elöl a tányér kalóriája (4/4/9, egész kcal), **mindig**, akkor is, ha a Keretben nincs
+kcal-sáv (a felhasználó kérése, 2026-11-28); felolvasva „518 kilokalória". Sávon kívüli érték
+borostyán színű, mellette ↑ vagy ↓; a kalória csak akkor, ha van kcal-sáv, és a tányér kilóg
+belőle (a ✓ alatti kcal-sor mondja meg, mennyivel). Sávjelző csík (pl. hol áll a
 sávon belül) v1-ben nincs: több helyet venne el, mint amennyit hoz.
 
 ### 4.5 Eredménypanel — ✓
@@ -432,6 +435,7 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
 | Hogy néz ki? (2026-11-21) | A túrán kiemelés sötét fátyollal; a tippek nem takarnak, nem sötétítenek (8.3, 8.4) |
 | Milyen sorrendben jönnek a makrók? (2026-11-28) | Kalória, zsír, szénhidrát, fehérje, mindenhol (alfa-visszajelzés; 3., 4.4, 6., 8.1) |
 | Hogyan látszik, hogy a kalória nem kötelező? (2026-11-28) | A sor nevében: „Kalória (nem kötelező)"; a súgó marad (8.1) |
+| Mutassa-e a makrósor a kalóriát? (2026-11-28) | Igen, elöl, kcal-sáv nélkül is: „kcal · Zs · CH · Fe · arány" (4.4) |
 
 ## 11. A prototípusról
 

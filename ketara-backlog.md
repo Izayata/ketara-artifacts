@@ -650,8 +650,8 @@ Tech 14./9.*
 
 - [ ] **S13.1 — A makrók sorrendje: kalória, zsír, szénhidrát, fehérje** (PRD 6.1; F 5., 6.2,
   6.4, 7.; UX 3., 4.4, 6., 8.1) · *Kész, ha:* a Keret, az étkezésenkénti blokk, a Tányér
-  cél-sávja és makrósora, valamint a Saját alapanyag mezői ebben a sorrendben jönnek, a
-  kalóriasor neve „Kalória (nem kötelező)", és a meglévő tesztek az új sorrendre állítva
+  cél-sávja és makrósora (elöl a tányér kalóriájával), valamint a Saját alapanyag mezői ebben
+  a sorrendben jönnek, a kalóriasor neve „Kalória (nem kötelező)", és a meglévő tesztek az új sorrendre állítva
   zöldek. Az E14 előtt készül el. *Forrás: alfa-visszajelzés, 2026-11-28; a felhasználó
   döntései: a jelölés a sor nevében, a sorrend mindenhol.*
   - [ ] T13.1.1 Keret: a sávok sorrendje kalória, zsír, szénhidrát, fehérje; a „Tovább" és a
@@ -664,8 +664,10 @@ Tech 14./9.*
   - [ ] T13.1.3 A gyanús érték kérdése a sávokat az új sorrendben nevezi meg (F 7.: „A
     kalória- és a fehérjesáv…", „A zsír-, a szénhidrát- és a fehérjesáv…"); az első
     javítandó mező a `Javítom` után az új sorrend szerinti első.
-  - [ ] T13.1.4 Tányér: a fejléc cél-sávja „Zs · CH · Fe" (látható és felolvasott), a
-    makrósor „Zs · CH · Fe · arány" (UX 4.4).
+  - [ ] T13.1.4 Tányér: a fejléc cél-sávja „Zs · CH · Fe" (látható és felolvasott). A
+    makrósor „kcal · Zs · CH · Fe · arány" (UX 4.4): elöl a tányér kalóriája egész kcal-ra
+    („518 kcal", felolvasva „518 kilokalória"), kcal-sáv nélkül is; borostyán ↑/↓ csak akkor,
+    ha van kcal-sáv, és a tányér kilóg belőle.
   - [ ] T13.1.5 Saját alapanyag: a makrómezők sorrendje zsír, szénhidrát, fehérje; a
     rost-súgó a szénhidrát alatt marad; a „Tovább" és a hibás mezőre ugrás ezt követi.
   - [ ] T13.1.6 Nem változik (teszttel rögzítve): a megoldó belső makró-sorrendje, az egyenlő
