@@ -673,7 +673,8 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     (első indítás) nem indít túrát. Az induláskor egy írásban `tourDone: true` kerül a
     tárolóba (Tech 7.6). Nyitott visszavonás-sáv alatt és nyitott lap fölött
     (`openLayerCount() > 0`) nem indul; a sáv lezárulása, illetve a lap bezárása után indul,
-    ha a felhasználó a Tányéron van. Tesztek: első mentés után; v1-es adattal a Tányéron;
+    ha a felhasználó a Tányéron van. A lap bezárását a `history.ts` új `subscribeLayers`
+    feliratkozása jelzi (a `subscribeRoute` mintájára). Tesztek: első mentés után; v1-es adattal a Tányéron;
     v1-es adattal `#/tanyerjaim`-on nyitva (nincs túra, amíg a Tányérra nem lép); v1-es
     adattal a Tányérjaimban tányér törlése, majd 5 mp-en belül a Tányérra lépés → a túra csak
     a sáv lezárulása után indul el, egyszer; a `Visszavonás`-sal lezárt sáv után is (a
@@ -686,9 +687,8 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     tányér-műveleteket (`addRows`, `removeRow`, `pin`, `unpin`, `unpinAll`, `swap`) a
     `tour.plate`-en futtatja, a `refs`-et visszateszi, az `addRows` után a sorokat a jelölt
     sorrendjébe rendezi (teszt: fordított pipálási sorrend → ugyanaz a sorrend és ugyanazok a
-    grammok), a belső `notice`-t eldobja; a túra kezdete és vége tányérváltás a worker
-    `continues` szabályának (teszt); az
-    `external`, `commitNotice`, `dismissIosHint`, `saveKeret` és a túra saját műveletei
+    grammok), a belső `notice`-t eldobja; a túra kezdete és vége a worker `continues`
+    szabálya szerint tányérváltás (teszt); az `external`, `commitNotice`, `dismissIosHint`, `saveKeret` és a túra saját műveletei
     átmennek (az `external` Keret-változással és a `saveKeret` a túrát zárja); a többit (Kész,
     mentés, Tányérjaim-műveletek, saját alapanyag, `undo`) nem hajtja végre. A `tour` mezőt
     minden nem záró ágon megőrzi. A nézet a `computePlateView`-ból jön a `tour.plate`-tel. A
