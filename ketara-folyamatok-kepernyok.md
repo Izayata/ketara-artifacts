@@ -633,14 +633,14 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Túra 1. (Tányér) | Rakjunk össze egy mintatányért. Koppints a + Alapanyag gombra. |
 | Túra 1. (választó) | Pipáld ki ezt a hármat: {a}, {b}, {c}. Aztán koppints a Hozzáadás gombra. |
 | Túra 1., a választó sorának címe | Bevezető |
-| Túra 2. | Kiszámoltam az adagokat a te sávjaidhoz. A ✓ azt jelenti: a szénhidrát, a fehérje és a zsír a sávodon belül van. Minden gramm nyers súly. Alul a makrók: szénhidrát, fehérje, zsír és az arány. — Tovább |
+| Túra 2. | Kiszámoltam az adagokat a te sávjaidhoz. A ✓ azt jelenti: a szénhidrát, a fehérje és a zsír a sávodon belül van, és a zsír–fehérje arány is megvan. Minden gramm nyers súly. Alul a makrók: szénhidrát, fehérje, zsír és az arány. — Tovább |
 | Túra 2., rövid túra, ⚠ esetén | Kiszámoltam a legközelebbi tányért a te sávjaidhoz. A ⚠ megmondja, mi lóg ki, és mi segít. Minden gramm nyers súly. — Tovább |
 | Túra 3. | Ha egy alapanyagból pontosan annyit akarsz, amennyit te mondasz, írd be a grammját. {Alapanyag}: koppints a grammjára, és írd be: {n} g (nyersen). |
 | Túra 3., ha még ✓ | Ez még belefér. Írj be többet: {n} g (nyersen). |
 | Túra 3., ha más ⚠ jön | Ezzel más jön ki, mint amit meg akarok mutatni. Írd be pontosan ezt: {n} g (nyersen). |
 | Túra 4. | A beírt gramm rögzít: a lakat mutatja, ezt a Ketara nem mozdítja. Ezzel a rögzítéssel nem jön ki: a panel megmondja, mi lóg ki, miért, és mi lenne, ha feloldanád. — Tovább |
 | Túra 5. | Oldd fel a rögzítést ezzel a gombbal: {Alapanyag} feloldása. |
-| Túra 6. | A szénhidrát, a fehérje és a zsír újra a sávon belül. Ennyi az alap. Ez csak minta volt, eltüntetem. A Keret alján bármikor újranézheted. — Kezdjük |
+| Túra 6. | A makrók és az arány újra rendben. Ennyi az alap. Ez csak minta volt, eltüntetem. A Keret alján bármikor újranézheted. — Kezdjük |
 | Túra 6., rövid túra | Ennyi az alap. Ez csak minta volt, eltüntetem. A Keret alján bármikor újranézheted. — Kezdjük |
 | Keret, a túra újraindítása | Bevezető újra |
 | Tipp 1 — sor-műveletek | Koppints a névre: csere vagy törlés. — Értem |

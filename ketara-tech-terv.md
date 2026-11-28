@@ -420,7 +420,12 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
 - **Vége** (`Kezdjük`, `Kihagyom`, vissza-gomb): a `tour` `null` lesz, a Tányér a felhasználó
   saját tányérját mutatja. Tárolói írás nincs. `Kezdjük` és `Kihagyom` esetén a túra a saját
   history-rétegét is leveszi (az `openLayer` visszaadott záró függvényével), hogy a következő
-  vissza ne egy halott rétegen akadjon el.
+  vissza ne egy halott rétegen akadjon el. **Ha a túra nyitott lapnál ér véget** (1. lépés a
+  választóban: `Kihagyom`, vagy a Keret másik fülről változik), előbb a lap zárul a saját záró
+  függvényével (a pipák a mintatányérral együtt elvesznek, a lap helyi állapota is), és csak
+  utána veszi le a túra a saját rétegét. A lap rétege a túráé fölött van; fordított sorrendben
+  a `history.ts` a túra rétegével együtt a lapét is levágná a `onPop` hívása nélkül, és a lap
+  history-bejegyzés nélkül nyitva ragadna, a pipái pedig már a felhasználó tányérjára hatnának.
 - **Bezárás a túra közben:** mivel a `tourDone` már `true`, újranyitáskor nem indul túra, és a
   felhasználó tányérja ott van, ahol hagyta. Ez a kihagyással egyenértékű.
 - **Két fül (7.3):** a másik fül a `storage` eseményből vagy betöltéskor `tourDone: true`-t
@@ -440,7 +445,8 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
   komponens-tesztben), vagy a worker hibát ad, a választás a fő szálon fut, ugyanúgy, ahogy a
   tányér is a fő szálra esik vissza (`plateComputer.ts`); a túra nem vész el.
   - A rögzítendő gramm a legkisebb 10-zel osztható érték, amellyel a fehérjeforrás egyedül
-    legalább 3 g-mal a fehérjesáv teteje fölé visz.
+    legalább 3 g-mal a fehérjesáv teteje fölé visz. Ha ez nagyobb a beírható maximumnál
+    (`MAX_TYPED_GRAMS`, 5000 g), a jelölt kiesik, mert a 3. lépésben nem lehetne beírni.
   - A jelölt akkor jó, ha (a) rögzítés nélkül ✓, és (b) a fehérjeforrás e grammal rögzítve
     olyan ⚠-t ad, amelynek ⚠-sorai között nincs arány-, 0 g- és kerekítés-sor, az első sor
     (`warningLines()[0]`) a fehérje „fölött" sora, és a `pinCause` a rögzített alapanyagot
@@ -454,7 +460,7 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
     jelölt jön, végül a rövid túra.
   - **Rövid túra:** mindig az **első** jelölt három alapanyagával, rögzítés nélkül fut,
     ugyanazokkal a referenciákkal; a 2. lépés azt magyarázza, ami a képernyőn van (✓ vagy ⚠).
-    Így a választás minden Kerethez determinisztikus.
+    Így a választás minden Kerethez és „legutóbb használt" értékhez determinisztikus.
 - **Tippek:** `src/domain/tips.ts` dönti el a Tányér, a választó és a ⚠ állapotából, melyik
   tipp esedékes (egyszerre egy, a PRD 6.8 sorrendjében, futó túra alatt egyik sem); a
   `tipsSeen` tárolja a látottakat.
@@ -467,6 +473,9 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
   - A kiemelés a célelem ős-láncán a **testvéreket** teszi `inert`-té, nem egész részfákat
     (egy `inert` ős a célelemet is megölné); a választóban így a „Bevezető" sor élő marad, a
     kereső és a kategóriák nem.
+  - Az `inert` gazdája: a túra a saját `inert`-jeit külön tartja nyilván, nem a `modal.ts`
+    mentett állapotára hagyatkozik (az a lap zárásakor a nyitáskori értékeket állítja vissza),
+    és minden lépésváltáskor, valamint minden lap nyitása és zárása után újraszámolja őket.
   - A túra induláskor egy history-réteget tesz le (`openLayer`), **a Tányérra lépés után**,
     mert a `navigate()` minden nyitott réteget levesz (pl. a `Bevezető újra` a Keretről). Ha a
     rendszer-visszalépés ezt veszi le, a túra véget ér, mint a `Kihagyom`. A túra alatt nyitott

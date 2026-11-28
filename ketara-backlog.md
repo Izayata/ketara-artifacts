@@ -698,8 +698,8 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
   - [ ] T14.1.5 Két fül (Tech 7.3): az A fül túrája közben megnyitott B fül nem indít túrát, és a
     felhasználó tányérját mutatja (teszt). Ha a Keret a túra közben a másik fülön megváltozik, a
     túra véget ér, mint a `Kihagyom`.
-- [ ] **S14.2 — A mintatányér** · *Kész, ha:* bármely érvényes Kerethez determinisztikusan
-  kiválasztható a mintatányér és a rögzítendő gramm, vagy tudható, hogy a rövid túra jön;
+- [ ] **S14.2 — A mintatányér** · *Kész, ha:* bármely érvényes Kerethez és „legutóbb
+  használt" értékekhez determinisztikusan kiválasztható a mintatányér és a rögzítendő gramm, vagy tudható, hogy a rövid túra jön;
   egység- és tulajdonság-alapú tesztekkel.
   - [ ] T14.2.1 `config.json`: `tour.candidates` — mintatányér-jelöltek sorrendben (az első:
     `tojas`, `brokkoli`, `olaj`), mindegyikben egy rögzítendő fehérjeforrással. A
@@ -713,7 +713,8 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     arány-, 0 g- és kerekítés-sor (a kcal-sor megengedett), az első sor a fehérje „fölött"
     sora, és a `pinCause` a rögzített alapanyagot egymagában nevezi meg. A rögzítendő gramm:
     a legkisebb 10-zel osztható érték, amellyel az alapanyag egyedül legalább 3 g-mal a
-    fehérjesáv teteje fölé visz. A workerben külön üzenettípus és külön várakozó hely futtatja.
+    fehérjesáv teteje fölé visz; ha ez nagyobb a beírható maximumnál (`MAX_TYPED_GRAMS`), a
+    jelölt kiesik. A workerben külön üzenettípus és külön várakozó hely futtatja.
   - [ ] T14.2.3 Ha egyik jelölt sem felel meg: **rövid túra** (1., 2. és 6. lépés, 1–3-ig
     számozva) mindig az **első** jelölt három alapanyagával, rögzítés nélkül; a 2. lépés
     buboréka azt magyarázza, ami a képernyőn van (✓ vagy ⚠).
@@ -721,11 +722,11 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     Zs 45–70; a jelölt a tojás, a rögzítés grammja a fenti szabályból); szűk zsírsáv (pl.
     Fe 20–25, Zs 45–52), amelynél a zsír vezetne → következő jelölt vagy rövid túra; 0 g-hoz
     közeli CH-alsó határ, amelynél a rögzítés „0 g-ra szorult" sort adna → elutasítva; kcal-sáv,
-    amelynél a ⚠-ban kcal-sor is van → elfogadva. Fast-check véletlen érvényes Keretekkel,
-    a választótól független ellenőrzésekkel: a választás determinisztikus (kétszer futtatva
+    amelynél a ⚠-ban kcal-sor is van → elfogadva. Fast-check véletlen érvényes Keretekkel és
+    véletlen „legutóbb használt" értékekkel a jelöltek alapanyagaira, a választótól független ellenőrzésekkel: a választás determinisztikus (kétszer futtatva
     ugyanaz); elfogadott jelöltnél a rögzítendő gramm 10-zel osztható, és a fehérjeforrás
     fehérjéje egyedül legalább 3 g-mal a sáv teteje fölött van, 10 g-mal kevesebbel viszont
-    nem; rövid túránál a tányér az első jelölt. A fő szálas tartalék (worker nélkül,
+    nem, és legfeljebb `MAX_TYPED_GRAMS`; rövid túránál a tányér az első jelölt. A fő szálas tartalék (worker nélkül,
     worker-hibánál) ugyanazt választja, mint a worker.
 - [ ] **S14.3 — Kiemelés és buborék** · *Kész, ha:* a túra kiemelése és a tippek buboréka
   320 px-en 200%-os betűvel, képernyőolvasóval és rendszer-visszalépéssel is használható.
@@ -733,7 +734,9 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     célelem világos és koppintható; a célelem ős-láncán a testvérek `inert`-ek. A túra rétege
     `data-modal-keep`, a nyitott lap fölött. A buborék a célelem fölött vagy alatt; ha nincs
     helye (billentyűzet, 320 px 200%-kal), a látható terület tetejére dokkol, és a célelem
-    a látható részbe gördül.
+    a látható részbe gördül. A túra a saját `inert`-jeit maga tartja nyilván, és lapnyitás,
+    -zárás és lépésváltás után újraszámolja; teszt: a választó bezárása után a 2. lépés
+    célelme koppintható.
   - [ ] T14.3.2 Fókusz és felolvasás: lépésváltáskor a fókusz a buborék szövegére kerül; a
     buborék neve „Bevezető, {n}. lépés a {m}-ból" (rövid túrán m = 3). `Kihagyom` minden
     lépésen elérhető, a záró lépés kivételével.
@@ -741,7 +744,10 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     le (`openLayer`). Nyitott lapnál (csak az 1. lépésben, a választó) a vissza a lapot zárja,
     a már kipipált tételek lekerülnek a mintatányérról, és a túra az 1. lépés elejére áll (a
     `+ Alapanyag`-ra mutat); lap nélkül a túra rétegét veszi le, ami a túrát zárja, mint a
-    `Kihagyom`.
+    `Kihagyom`. Ha a túra nyitott lapnál ér véget (`Kihagyom` a választóban, vagy a Keret
+    másik fülről változik), előbb a lap zárul a saját záró függvényével, utána a túra rétege.
+    Teszt: `Kihagyom` nyitott választónál → a lap zárva, a felhasználó tányérja változatlan,
+    és egy vissza nem lép ki az appból.
   - [ ] T14.3.4 Mozgás: `prefers-reduced-motion` mellett nincs áttűnés. Az iOS-tipp és a
     mentés-hiba sávja a túra alatt rejtve, utána a helyükön.
   - [ ] T14.3.5 Tipp-buborék: nem modális, nem sötétít, `Értem` gombbal; a célelem mellett,
@@ -790,11 +796,13 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     alatti sornál.
   - [ ] T14.5.5 Tipp 4 — saját alapanyag: a választóban az első „Nincs ilyen a listában"
     esetnél a `+ Saját alapanyag` gomb mellett.
-  - [ ] T14.5.6 Tipp 5 — ⚠ rögzítés nélkül: az első ilyennél az elsődleges gombon.
+  - [ ] T14.5.6 Tipp 5 — ⚠ rögzítés nélkül: az első olyannál, ahol van elsődleges gomb, azon.
+    Ha nincs (pl. 8 alapanyagnál `full` vagy `deadEnd` súgóval), a tipp nem jelenik meg, és
+    nem számít látottnak.
   - [ ] T14.5.7 Tipp 6 — több rögzítés: az első ⚠-nál legalább két rögzítéssel, az
     elsődleges feloldó gombon (`{Alapanyag} feloldása`), amely mindig a panel alján látszik.
   - [ ] T14.5.8 Tesztek: egység a motorra (sorrend, egyszer, túra alatt nem, a 2. tipp
-    feltétele); e2e mind a hat tippre (a seedek a `tipsSeen`-nel olcsóvá teszik).
+    feltétele, az 5. tipp elsődleges gomb nélkül); e2e mind a hat tippre (a seedek a `tipsSeen`-nel olcsóvá teszik).
 - [ ] **S14.6 — Szövegek** · *Kész, ha:* a túra és a tippek szövegei a `src/texts/hu.ts`-ben
   vannak, a Folyamatok 7. táblázatával egyezően.
   - [ ] T14.6.1 A túra, a rövid túra, a `Bevezető újra` és a hat tipp szövegei (F 7.).

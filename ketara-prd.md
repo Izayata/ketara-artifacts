@@ -416,7 +416,8 @@ előjön; a túra alatt egyik sem, egyszerre legfeljebb egy. Nem sötétít, nem
 3. Mentett tányér: az első Tányérjaimból megnyitottnál — a mai célra újraszámolódik.
 4. Saját alapanyag: a választóban az első „nincs ilyen" keresésnél — a csomagolás 100 g-os
    adatai kellenek.
-5. ⚠ rögzítés nélkül: az első ilyennél — az elsődleges gomb segít a legtöbbet.
+5. ⚠ rögzítés nélkül: az első olyannál, ahol van elsődleges gomb — az segít a legtöbbet. Ha
+   nincs (8 alapanyag), a tipp nem jelenik meg, és nem számít látottnak.
 6. Több rögzítés: az első ⚠-nál legalább két rögzítéssel, az elsődleges feloldó gombon — elég
    egyet feloldani; ha az sem segít, mindet.
 
