@@ -667,7 +667,8 @@ Tech 14./9.*
   - [ ] T13.1.4 Tányér: a fejléc cél-sávja „Zs · CH · Fe" (látható és felolvasott). A
     makrósor „kcal · Zs · CH · Fe · arány" (UX 4.4): elöl a tányér kalóriája egész kcal-ra
     („518 kcal", felolvasva „518 kilokalória"), kcal-sáv nélkül is; borostyán ↑/↓ csak akkor,
-    ha van kcal-sáv, és a tányér kilóg belőle.
+    ha van kcal-sáv, és a kiírt egész kcal kívül esik a kiírt (egészre kerekített) sávon, így
+    legalább 1 kcal-lal; a ✓ alatti kcal-sor ugyanezt a szabályt követi.
   - [ ] T13.1.5 Saját alapanyag: a makrómezők sorrendje zsír, szénhidrát, fehérje; a
     rost-súgó a szénhidrát alatt marad; a „Tovább" és a hibás mezőre ugrás ezt követi.
   - [ ] T13.1.6 Nem változik (teszttel rögzítve): a megoldó belső makró-sorrendje, az egyenlő
@@ -763,7 +764,7 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     buboréka azt magyarázza, ami a képernyőn van (✓ vagy ⚠).
   - [ ] T14.2.4 Tesztek, kézi esetek: a PRD 6.4 példakerete (étkezésenként Zs 45–70, CH 5–10,
     Fe 20–25; a jelölt a tojás, a rögzítés grammja a fenti szabályból); szűk zsírsáv (pl.
-    Fe 20–25, Zs 45–52), amelynél a zsír vezetne → következő jelölt vagy rövid túra; 0 g-hoz
+    Zs 45–52, Fe 20–25), amelynél a zsír vezetne → következő jelölt vagy rövid túra; 0 g-hoz
     közeli CH-alsó határ, amelynél a rögzítés „0 g-ra szorult" sort adna → elutasítva; kcal-sáv,
     amelynél a ⚠-ban kcal-sor is van → elfogadva. Fast-check véletlen érvényes Keretekkel és
     véletlen „legutóbb használt" értékekkel a jelöltek alapanyagaira, a választótól független

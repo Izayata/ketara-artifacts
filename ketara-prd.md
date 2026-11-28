@@ -3,7 +3,7 @@
 *Élő dokumentum. Helyben frissül, ahogy a döntések megszületnek.*
 *Kísérőanyag: `ketara-folyamatok-kepernyok.md` — folyamatok, képernyők, szövegek.*
 *Tech terv: `ketara-tech-terv.md`.*
-*Utolsó frissítés: 2026-11-28 (6.1, 6.4: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; a kalória „nem kötelező” jelölése — alfa-visszajelzés). Előtte 2026-11-21 (4/15, 6.6, 6.8, 7., 9.12: interaktív bevezető — vezetett első tányér és helyi tippek)*
+*Utolsó frissítés: 2026-11-28 (1., 4., 6.1, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; a kalória „nem kötelező” jelölése — alfa-visszajelzés). Előtte 2026-11-21 (4/15, 6.6, 6.8, 7., 9.12: interaktív bevezető — vezetett első tányér és helyi tippek)*
 
 ---
 
@@ -45,8 +45,8 @@ telefon, a saját dietetikusi papírjával.
 
 ## 4. Scope — v1
 
-1. **Keret beállítása** — egyszeri művelet: napi CH-, fehérje- és zsírsáv, opcionális
-   kcal-sáv (alsó és felső határ), a **napi étkezések száma**, valamint az
+1. **Keret beállítása** — egyszeri művelet: opcionális kcal-sáv, napi zsír-,
+   szénhidrát- és fehérjesáv (alsó és felső határ), a **napi étkezések száma**, valamint az
    étkezésenkénti zsír–fehérje arány. A keret ritkán változik. A Keret képernyő
    szerkeszthető, de a termék nem kínálja ismétlődő feladatként.
 2. **Alapanyaglista** — v1-ben kb. 40–60 kézzel gondozott alapanyag, 100 g-ra vetített
@@ -450,7 +450,7 @@ A „Bevezető újra" csak a túrát indítja újra; a már látott tippeket nem
 | A kerekítés kiléptet, ±2 g sem segít | ⚠, a szöveg a kerekítést nevezi meg okként (6.3). |
 | Minden alapanyag rögzítve | Nem old meg, kiértékel: hol tart a sávokhoz képest, ✓/⚠ címsorral, a Kész és a mentés helye alatta. |
 | A 9. alapanyag | Nem kerül fel: „Egy tányéron legfeljebb 8 alapanyag lehet." |
-| Saját alapanyag értelmetlen tápértékkel | Ellenőrzés: 100 g-ban a CH+fehérje+zsír nem haladhatja meg a 100 g-ot. |
+| Saját alapanyag értelmetlen tápértékkel | Ellenőrzés: 100 g-ban a zsír+CH+fehérje nem haladhatja meg a 100 g-ot. |
 | Lehetetlen keret (alsó > felső, vagy a zsírsáv teteje < {min} × fehérjesáv alja) | Nem menti. Megnevezi a hibás sort. |
 | Gyanúsan alacsony vagy szűk keret (6.1 helykitöltő küszöbei) | A termék nem hajtja végre szó nélkül. Egyszer visszakérdez; igen után elfogadja. |
 | A makrók sávon belül, a kcal nem | ✓ marad, alatta egy sor: „Kalória: {n} kcal-lal a sáv {fölött / alatt}." A megoldó előbb kcal-ban is megfelelő megoldást keres (6.1). |
@@ -713,7 +713,7 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 
 - **v1.6 (2026-11-28):** 6.1: a makrók megjelenítési sorrendje kalória, zsír, szénhidrát,
   fehérje, és a kalóriasor neve „Kalória (nem kötelező)"; a makrósor elején a tányér
-  kalóriája; 1.: a papír leírása; 6.4: a példa értékei ebben a sorrendben; döntésnapló-sor.
+  kalóriája; 1. és 4.: a Keret sávjainak felsorolása; 7.: a 100 g-os ellenőrzés; 6.4: a példa értékei ebben a sorrendben; döntésnapló-sor.
 
 - **v1.5 (2026-11-21):** új 4/15 és 6.8 (interaktív bevezető); 6.6 és 7.: az első indítás
   sorrendjében a túra; hat új peremeset; 9.12 feltételezés; döntésnapló-sor.

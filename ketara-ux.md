@@ -166,9 +166,10 @@ nincs:
 
 Elöl a tányér kalóriája (4/4/9, egész kcal), **mindig**, akkor is, ha a Keretben nincs
 kcal-sáv (a felhasználó kérése, 2026-11-28); felolvasva „518 kilokalória". Sávon kívüli érték
-borostyán színű, mellette ↑ vagy ↓; a kalória csak akkor, ha van kcal-sáv, és a tányér legalább
-1 kcal-lal kilóg belőle (a ✓ alatti kcal-sor mondja meg, mennyivel; 1 kcal alatt egyik sem
-jelez, hogy ne álljon „600 kcal ↑" egy 600-as tető mellett). Sávjelző csík (pl. hol áll a
+borostyán színű, mellette ↑ vagy ↓; a kalória csak akkor, ha van kcal-sáv, és a kiírt egész kcal
+kívül esik a sáv egészre kerekített határain (a Keret is így mutatja: 566,67 → 567); a ✓
+alatti kcal-sor ugyanezt a különbséget mondja. Így nem állhat „567 kcal ↑" egy 567-es tető
+mellett. Sávjelző csík (pl. hol áll a
 sávon belül) v1-ben nincs: több helyet venne el, mint amennyit hoz.
 
 ### 4.5 Eredménypanel — ✓
