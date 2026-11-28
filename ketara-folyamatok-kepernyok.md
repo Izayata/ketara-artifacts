@@ -1,7 +1,7 @@
 # Ketara — Folyamatok és képernyők v0.21
 
 *Kísérőanyag a PRD v1.6-hoz. Minden döntés onnan származik.*
-*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1)*
+*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1)*
 
 ---
 
@@ -242,7 +242,10 @@ elromlott valami, hanem még nincs kész.
 ```
 
 Ha a Keretben van kcal-sáv, és a makrók szerinti megoldás abból kilóg, a ✓ alatt egy sor
-jelenik meg: *„Kalória: 40 kcal-lal a sáv fölött."* Az állapot ✓ marad.
+jelenik meg: *„Kalória: 40 kcal-lal a sáv fölött."* Az állapot ✓ marad. A kilógást a
+kiírt számok döntik el: a tányér egész kcal-ra kerekített értéke a sáv egészre kerekített
+határain kívül esik (a Keret is így mutatja, pl. 566,67 → 567), és a {n} e két egész szám
+különbsége. Így 1 kcal alatt nincs sor, és a makrósor kcal-cellája sem kap nyilat (UX 4.4).
 
 **Mentett tányérból indulva** a mentés helyén két gomb áll, ha az eredmény eltér a
 tároltaktól:
@@ -536,7 +539,7 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Tányér, 2 alapanyag | Még egy alapanyag kell a számoláshoz. |
 | Tányér, 1 alapanyag | Még két alapanyag kell a számoláshoz. |
 | ✓ | Minden érték a sávon belül. |
-| ✓ vagy ⚠ + kcal | Kalória: {n} kcal-lal a sáv {fölött / alatt}. |
+| ✓ vagy ⚠ + kcal | Kalória: {n} kcal-lal a sáv {fölött / alatt}. ({n}: a kiírt egész kcal és a kerekített sávhatár különbsége, F 5.3) |
 | ⚠ általános | {Makró}: {n,n} g-mal a sáv {fölött / alatt}. |
 | ⚠ rögzítés az ok, felső él | Rögzítve: {Alapanyag} {n} g (nyersen). Ez önmagában {m,m} g {makrót} hoz. A sáv teteje {k} g. |
 | ⚠ rögzítés az ok, alsó él | Rögzítve: {Alapanyag} {n} g (nyersen). Mellette a {makró} legfeljebb {m,m} g lehet. A sáv alja {k} g. |

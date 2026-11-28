@@ -713,7 +713,8 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 
 - **v1.6 (2026-11-28):** 6.1: a makrók megjelenítési sorrendje kalória, zsír, szénhidrát,
   fehérje, és a kalóriasor neve „Kalória (nem kötelező)"; a makrósor elején a tányér
-  kalóriája; 1. és 4.: a Keret sávjainak felsorolása; 7.: a 100 g-os ellenőrzés; 6.4: a példa értékei ebben a sorrendben; döntésnapló-sor.
+  kalóriája; 1. és 4.: a Keret sávjainak felsorolása; 7.: a 100 g-os ellenőrzés; 6.4: a
+  példa értékei ebben a sorrendben; döntésnapló-sor.
 
 - **v1.5 (2026-11-21):** új 4/15 és 6.8 (interaktív bevezető); 6.6 és 7.: az első indítás
   sorrendjében a túra; hat új peremeset; 9.12 feltételezés; döntésnapló-sor.

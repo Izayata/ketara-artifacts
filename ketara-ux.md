@@ -168,9 +168,9 @@ Elöl a tányér kalóriája (4/4/9, egész kcal), **mindig**, akkor is, ha a Ke
 kcal-sáv (a felhasználó kérése, 2026-11-28); felolvasva „518 kilokalória". Sávon kívüli érték
 borostyán színű, mellette ↑ vagy ↓; a kalória csak akkor, ha van kcal-sáv, és a kiírt egész kcal
 kívül esik a sáv egészre kerekített határain (a Keret is így mutatja: 566,67 → 567); a ✓
-alatti kcal-sor ugyanezt a különbséget mondja. Így nem állhat „567 kcal ↑" egy 567-es tető
-mellett. Sávjelző csík (pl. hol áll a
-sávon belül) v1-ben nincs: több helyet venne el, mint amennyit hoz.
+alatti kcal-sor ugyanezt a különbséget mondja (F 5.3). Így nem állhat „567 kcal ↑" egy
+567-es tető mellett. Sávjelző csík (pl. hol áll a sávon belül) v1-ben nincs: több helyet
+venne el, mint amennyit hoz.
 
 ### 4.5 Eredménypanel — ✓
 
@@ -440,6 +440,7 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
 | Milyen sorrendben jönnek a makrók? (2026-11-28) | Kalória, zsír, szénhidrát, fehérje, mindenhol (alfa-visszajelzés; 3., 4.4, 6., 8.1) |
 | Hogyan látszik, hogy a kalória nem kötelező? (2026-11-28) | A sor nevében: „Kalória (nem kötelező)"; a súgó marad (8.1) |
 | Mutassa-e a makrósor a kalóriát? (2026-11-28) | Igen, elöl, kcal-sáv nélkül is: „kcal · Zs · CH · Fe · arány" (4.4) |
+| Mikor jelez a kalória? (2026-11-28, review) | Ha a kiírt egész kcal a sáv kerekített határain kívül esik; a kcal-sor ugyanezt a különbséget mondja (4.4, F 5.3) |
 
 ## 11. A prototípusról
 
