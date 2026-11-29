@@ -1,9 +1,9 @@
-# Ketara — Fejlesztési backlog (alfa) v0.4
+# Ketara — Fejlesztési backlog (alfa) v0.5
 
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
-*Alapja: PRD v1.6, Folyamatok és képernyők v0.21, UX-terv v0.13, Tech terv v0.8.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2)*
+*Alapja: PRD v1.7, Folyamatok és képernyők v0.22, UX-terv v0.14, Tech terv v0.8.*
+*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint)*
 
 ---
 
@@ -686,14 +686,21 @@ Tech 14./9.*
   ahol makró-érték áll; SzH és F rövidítés), és az S13.1 review 5. köre (R5-N2).*
   - [ ] T13.2.1 Tányér, makrósor: a látható cella „Zs 45,1 g", „SzH 8,0 g", „F 20,1 g"
     (példa: `518 kcal · Zs 45,1 g · SzH 8,0 g · F 20,1 g · 2,2 : 1`); egy cella nem törik
-    két sorba, 320 px-en, 200%-os betűvel sincs vízszintes görgetés. A felolvasott szöveg
+    két sorba, a sor a „·" után törik, nem előtte; 320 px-en, 200%-os betűvel sincs
+    vízszintes görgetés. A felolvasott szöveg
     már „gramm"-ot mond (S13.1).
   - [ ] T13.2.2 Tányér fejléce, cél-sáv: „Zs 40–50 g · SzH …"; a felolvasott szöveg „… gramm"
     (ma „g"-t mond).
   - [ ] T13.2.3 Keret, „Egy étkezésre ez jön ki:" blokk: a látható értékek „Zs 40–50 g", a
     kalória „450–550 kcal"; a felolvasott szöveg „gramm" és „kilokalória" (ma „g" és „kcal").
-  - [ ] T13.2.4 Átnézni a többi felolvasott szöveget (⚠ sorok, kalóriasor, Saját alapanyag,
-    E14 túra- és tippszövegek a Folyamatok 7.-ben), hogy sehol ne szóljon „g" vagy „kcal".
+  - [ ] T13.2.4 A többi felolvasott szöveg (a felhasználó döntése, 2026-11-29: „a külön
+    felolvasott helyek + a ⚠ és a kalóriasor"): a Keret és a Saját alapanyag mezőinek
+    mértékegysége „(gramm)", „(kilokalória)"; a ⚠ sorok, a kalóriasor, a rögzítés oka és a
+    mentés lap ⚠ sora felolvasott változatot kap („6,6 grammal a sáv fölött", „40
+    kilokalóriával", „0 grammra szorult"). Az előnézetek („Ha feloldod…") és a listák
+    („137 g tojás · …") úgy szólnak, ahogy kiírva állnak. Az E14 túra- és tippszövegeiben
+    (Folyamatok 7.) nincs „g"-s makró-érték, csak „{n} g (nyersen)" a beírandó grammhoz; az
+    az E14-ben kap felolvasott változatot, ha kell.
   - [ ] T13.2.5 Dokumentáció: PRD 6.1, Folyamatok 5.x, 6.2, 6.4 drótvázai és 7. szövegtáblája,
     UX 4.4 (a makrósor tördelése a hosszabb cellákkal); verziók és döntésnapló.
   - [ ] T13.2.7 Rövidítések: a szénhidrát „SzH" (nem „CH"), a fehérje „F" (nem „Fe"), a zsír
@@ -913,3 +920,4 @@ dönteni kell róluk.
 | 2026-11-21 | Az E14 a külső tesztelők (S12.3) előtt készül el; az E13 szám az alfa-javításoké marad | a bevezető a tesztelőknek szól, és a visszajelzésük róla is szól |
 | 2026-11-28 | Új S13.1: a makrók sorrendje mindenhol kalória, zsír, szénhidrát, fehérje; a kalóriasor „Kalória (nem kötelező)"; az E14 előtt | alfa-visszajelzés; a felhasználó döntései; a túra szövegei így már az új sorrendet tanítják |
 | 2026-11-29 | Új S13.2: kiírva mindenhol „kcal" és „g" (a makró-értékek után is), kimondva „kilokalória" és „gramm"; rövidítések Zs, SzH, F (CH, Fe helyett) | a felhasználó döntései; a makrósorban a „g" hiányzott, a felolvasás vegyes volt |
+| 2026-11-29 | S13.2 felolvasás köre: a külön felolvasott szövegek, a ⚠ sorok és a kalóriasor; az előnézetek és listák nem | a felhasználó döntése (interjú); a ⚠ sor a legfontosabb üzenet, az előnézetek párosítása sok kettőzött szöveget hozna |
