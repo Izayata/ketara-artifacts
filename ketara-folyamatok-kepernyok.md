@@ -245,7 +245,9 @@ Ha a Keretben van kcal-sáv, és a makrók szerinti megoldás abból kilóg, a �
 jelenik meg: *„Kalória: 40 kcal-lal a sáv fölött."* Az állapot ✓ marad. A kilógást a
 kiírt számok döntik el: a tányér egész kcal-ra kerekített értéke a sáv egészre kerekített
 határain kívül esik (a Keret is így mutatja, pl. 566,67 → 567), és a {n} e két egész szám
-különbsége. Így 1 kcal alatt nincs sor, és a makrósor kcal-cellája sem kap nyilat (UX 4.4).
+különbsége, legalább 1. Így nem jelez a sor, amíg a kiírt számok a sávon belül vannak, és
+ha jelez, a kiírt számokkal egyezik (566,4-es tető 566-nak, 566,6 kcal 567-nek látszik:
+„1 kcal-lal a sáv fölött"). A makrósor kcal-cellája ugyanígy kap nyilat (UX 4.4).
 
 **Mentett tányérból indulva** a mentés helyén két gomb áll, ha az eredmény eltér a
 tároltaktól:
