@@ -3,7 +3,7 @@
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
 *Alapja: PRD v1.6, Folyamatok és képernyők v0.21, UX-terv v0.13, Tech terv v0.8.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje)*
+*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2)*
 
 ---
 
@@ -648,39 +648,40 @@ Tech 14./9.*
 
 *Cél: az alfa-használatból jövő javítások. Az S12.2 talált hibái is ide kerülnek (T12.2.2).*
 
-- [ ] **S13.1 — A makrók sorrendje: kalória, zsír, szénhidrát, fehérje** (PRD 6.1; F 5., 6.2,
+- [x] **S13.1 — A makrók sorrendje: kalória, zsír, szénhidrát, fehérje** (PRD 6.1; F 5., 6.2,
   6.4, 7.; UX 3., 4.4, 6., 8.1) · *Kész, ha:* a Keret, az étkezésenkénti blokk, a Tányér
   cél-sávja és makrósora (elöl a tányér kalóriájával), valamint a Saját alapanyag mezői ebben
   a sorrendben jönnek, a kalóriasor neve „Kalória (nem kötelező)", és a meglévő tesztek az új
   sorrendre állítva zöldek. Az E14 előtt készül el. *Forrás: alfa-visszajelzés, 2026-11-28; a felhasználó
   döntései: a jelölés a sor nevében, a sorrend mindenhol.*
-  - [ ] T13.1.1 Keret: a sávok sorrendje kalória, zsír, szénhidrát, fehérje; a „Tovább" és a
+  - [x] T13.1.1 Keret: a sávok sorrendje kalória, zsír, szénhidrát, fehérje; a „Tovább" és a
     hibás mezőre ugrás is ezt követi. A kalóriasor neve (és csoportneve a felolvasónak)
     „Kalória (nem kötelező)"; a két határ mezőneve „Kalória, alsó/felső határ (kcal)" marad;
     a „Ha a papíron van." súgó a sor fölött marad. 320 px-en 200%-os betűvel sincs vízszintes
     görgetés (e2e).
-  - [ ] T13.1.2 Az „Egy étkezésre ez jön ki:" blokk (látható és felolvasott szöveg) az új
+  - [x] T13.1.2 Az „Egy étkezésre ez jön ki:" blokk (látható és felolvasott szöveg) az új
     sorrendben: „CH … · Fe … · Zs … · … kcal" helyett „… kcal · Zs … · CH … · Fe …".
-  - [ ] T13.1.3 A gyanús érték kérdése a sávokat az új sorrendben nevezi meg (F 7.: „A
+  - [x] T13.1.3 A gyanús érték kérdése a sávokat az új sorrendben nevezi meg (F 7.: „A
     kalória- és a fehérjesáv…", „A zsír-, a szénhidrát- és a fehérjesáv…"); az első
     javítandó mező a `Javítom` után az új sorrend szerinti első.
-  - [ ] T13.1.4 Tányér: a fejléc cél-sávja „Zs · CH · Fe" (látható és felolvasott). A
+  - [x] T13.1.4 Tányér: a fejléc cél-sávja „Zs · CH · Fe" (látható és felolvasott). A
     makrósor „kcal · Zs · CH · Fe · arány" (UX 4.4): elöl a tányér kalóriája egész kcal-ra
     („518 kcal", felolvasva „518 kilokalória"), kcal-sáv nélkül is; borostyán ↑/↓ csak akkor,
     ha van kcal-sáv, és a kiírt egész kcal kívül esik a kiírt (egészre kerekített) sávon, így
     legalább 1 kcal-lal; a ✓ alatti kcal-sor ugyanezt a szabályt követi.
-  - [ ] T13.1.5 Saját alapanyag: a makrómezők sorrendje zsír, szénhidrát, fehérje; a
+  - [x] T13.1.5 Saját alapanyag: a makrómezők sorrendje zsír, szénhidrát, fehérje; a
     rost-súgó a szénhidrát alatt marad; a „Tovább" és a hibás mezőre ugrás ezt követi.
-  - [ ] T13.1.6 Nem változik (teszttel rögzítve): a megoldó belső makró-sorrendje, az egyenlő
+  - [x] T13.1.6 Nem változik (teszttel rögzítve): a megoldó belső makró-sorrendje, az egyenlő
     kilógásnál az ok kiválasztása (CH · Fe · Zs, PRD 6.4) és a ⚠-sorok sorrendje; a tárolt
     adat formája (nincs séma-változás).
-  - [ ] T13.1.7 Tesztek: egység és komponens az új sorrendre (Keret, étkezésenkénti blokk,
+  - [x] T13.1.7 Tesztek: egység és komponens az új sorrendre (Keret, étkezésenkénti blokk,
     gyanús érték, cél-sáv, makrósor, Saját alapanyag); a meglévő e2e-k az új sorrendre
     állítva.
 - [ ] **S13.2 — Egységes felolvasott mértékegységek** · *Kész, ha:* a látható szöveg
   mindenhol „kcal"-t és „g"-t ír, a felolvasott szöveg pedig mindenhol „kilokalória"-t és
-  „gramm"-ot mond (a felhasználó döntése, 2026-11-29); tesztekkel. *Forrás: S13.1 review, 5. kör (R5-N2): a makrósor már így szól, a Keret
-  étkezésenkénti blokkja még „kcal"-t és „g"-t mond.*
+  „gramm"-ot mond (a felhasználó döntése, 2026-11-29); tesztekkel. *Forrás: S13.1 review,
+  5. kör (R5-N2): a makrósor már így szól, a Keret étkezésenkénti blokkja még „kcal"-t és
+  „g"-t mond.*
   - [ ] T13.2.1 A Keret „Egy étkezésre ez jön ki:" blokkjának felolvasott szövege (és ahol
     még rövid mértékegység szól: pl. a Tányér cél-sávjának neve) „gramm" és „kilokalória"
     szóval; a látható szöveg nem változik. Komponens-tesztek.
