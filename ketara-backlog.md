@@ -1,9 +1,9 @@
-# Ketara — Fejlesztési backlog (alfa) v0.3
+# Ketara — Fejlesztési backlog (alfa) v0.4
 
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
-*Alapja: PRD v1.5, Folyamatok és képernyők v0.20, UX-terv v0.12, Tech terv v0.8.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető)*
+*Alapja: PRD v1.6, Folyamatok és képernyők v0.21, UX-terv v0.13, Tech terv v0.8.*
+*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje)*
 
 ---
 
@@ -36,8 +36,8 @@
 | E10 | Saját alapanyag | E7 | 7 |
 | E11 | PWA, offline, iOS-tipp, biztonság | E7 | 8 |
 | E12 | Alfa-kiadás és teszt | E6–E11; S12.3: E14 | 9 |
-| E13 | Alfa-javítások (az S12.2-ből jön létre) | E12 | 9 |
-| E14 | Interaktív bevezető: vezetett első tányér és helyi tippek | E7–E11 | 9 előtt (a külső tesztelők előtt) |
+| E13 | Alfa-javítások (az S12.2-ből és az alfa-visszajelzésekből) | E12; S13.1: E6–E10 | 9; S13.1 az E14 előtt |
+| E14 | Interaktív bevezető: vezetett első tányér és helyi tippek | E7–E11, S13.1 | 9 előtt (a külső tesztelők előtt) |
 
 **Mérföldkövek**
 
@@ -644,13 +644,57 @@ Tech 14./9.*
 
 ---
 
+## E13 — Alfa-javítások
+
+*Cél: az alfa-használatból jövő javítások. Az S12.2 talált hibái is ide kerülnek (T12.2.2).*
+
+- [ ] **S13.1 — A makrók sorrendje: kalória, zsír, szénhidrát, fehérje** (PRD 6.1; F 5., 6.2,
+  6.4, 7.; UX 3., 4.4, 6., 8.1) · *Kész, ha:* a Keret, az étkezésenkénti blokk, a Tányér
+  cél-sávja és makrósora (elöl a tányér kalóriájával), valamint a Saját alapanyag mezői ebben
+  a sorrendben jönnek, a kalóriasor neve „Kalória (nem kötelező)", és a meglévő tesztek az új
+  sorrendre állítva zöldek. Az E14 előtt készül el. *Forrás: alfa-visszajelzés, 2026-11-28; a felhasználó
+  döntései: a jelölés a sor nevében, a sorrend mindenhol.*
+  - [ ] T13.1.1 Keret: a sávok sorrendje kalória, zsír, szénhidrát, fehérje; a „Tovább" és a
+    hibás mezőre ugrás is ezt követi. A kalóriasor neve (és csoportneve a felolvasónak)
+    „Kalória (nem kötelező)"; a két határ mezőneve „Kalória, alsó/felső határ (kcal)" marad;
+    a „Ha a papíron van." súgó a sor fölött marad. 320 px-en 200%-os betűvel sincs vízszintes
+    görgetés (e2e).
+  - [ ] T13.1.2 Az „Egy étkezésre ez jön ki:" blokk (látható és felolvasott szöveg) az új
+    sorrendben: „CH … · Fe … · Zs … · … kcal" helyett „… kcal · Zs … · CH … · Fe …".
+  - [ ] T13.1.3 A gyanús érték kérdése a sávokat az új sorrendben nevezi meg (F 7.: „A
+    kalória- és a fehérjesáv…", „A zsír-, a szénhidrát- és a fehérjesáv…"); az első
+    javítandó mező a `Javítom` után az új sorrend szerinti első.
+  - [ ] T13.1.4 Tányér: a fejléc cél-sávja „Zs · CH · Fe" (látható és felolvasott). A
+    makrósor „kcal · Zs · CH · Fe · arány" (UX 4.4): elöl a tányér kalóriája egész kcal-ra
+    („518 kcal", felolvasva „518 kilokalória"), kcal-sáv nélkül is; borostyán ↑/↓ csak akkor,
+    ha van kcal-sáv, és a kiírt egész kcal kívül esik a kiírt (egészre kerekített) sávon, így
+    legalább 1 kcal-lal; a ✓ alatti kcal-sor ugyanezt a szabályt követi.
+  - [ ] T13.1.5 Saját alapanyag: a makrómezők sorrendje zsír, szénhidrát, fehérje; a
+    rost-súgó a szénhidrát alatt marad; a „Tovább" és a hibás mezőre ugrás ezt követi.
+  - [ ] T13.1.6 Nem változik (teszttel rögzítve): a megoldó belső makró-sorrendje, az egyenlő
+    kilógásnál az ok kiválasztása (CH · Fe · Zs, PRD 6.4) és a ⚠-sorok sorrendje; a tárolt
+    adat formája (nincs séma-változás).
+  - [ ] T13.1.7 Tesztek: egység és komponens az új sorrendre (Keret, étkezésenkénti blokk,
+    gyanús érték, cél-sáv, makrósor, Saját alapanyag); a meglévő e2e-k az új sorrendre
+    állítva.
+- [ ] **S13.2 — Egységes felolvasott mértékegységek** · *Kész, ha:* a látható szöveg
+  mindenhol „kcal"-t és „g"-t ír, a felolvasott szöveg pedig mindenhol „kilokalória"-t és
+  „gramm"-ot mond (a felhasználó döntése, 2026-11-29); tesztekkel. *Forrás: S13.1 review, 5. kör (R5-N2): a makrósor már így szól, a Keret
+  étkezésenkénti blokkja még „kcal"-t és „g"-t mond.*
+  - [ ] T13.2.1 A Keret „Egy étkezésre ez jön ki:" blokkjának felolvasott szövege (és ahol
+    még rövid mértékegység szól: pl. a Tányér cél-sávjának neve) „gramm" és „kilokalória"
+    szóval; a látható szöveg nem változik. Komponens-tesztek.
+
+---
+
 ## E14 — Interaktív bevezető
 
 *Cél: aki először nyitja meg az appot, egy mintatányéron kipróbálja a lényeget (választó,
 grammok, rögzítés, ⚠, feloldás), a ritkább funkciókról pedig akkor kap egy-egy tippet, amikor
 először előjönnek. Forrás: PRD 6.8; F 3., 7.; UX 8.3; Tech 7.2, 7.6. Függ: E7–E11 (a túra és
-a tippek ezek elemeire mutatnak; az iOS-tipp és a mentés-hiba sáva az E11-ből jön). A külső
-tesztelők (S12.3) erre várnak; a saját egyhetes alfa (S12.2) közben mehet.*
+a tippek ezek elemeire mutatnak; az iOS-tipp és a mentés-hiba sáva az E11-ből jön) és S13.1 (a
+túra szövegei és célelemei már az új makró-sorrendet mutatják). A külső tesztelők (S12.3)
+erre várnak; a saját egyhetes alfa (S12.2) közben mehet.*
 
 *Döntések (2026-11-21, interjú): vezetett első tányér + helyi tippek; mintatányér a felhasználó
 saját Keretével, a végén eldobva; hat lépés, mindegyiket a felhasználó csinálja meg; minden
@@ -725,9 +769,9 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
   - [ ] T14.2.3 Ha egyik jelölt sem felel meg: **rövid túra** (1., 2. és 6. lépés, 1–3-ig
     számozva) mindig az **első** jelölt három alapanyagával, rögzítés nélkül; a 2. lépés
     buboréka azt magyarázza, ami a képernyőn van (✓ vagy ⚠).
-  - [ ] T14.2.4 Tesztek, kézi esetek: a PRD 6.4 példakerete (étkezésenként CH 5–10, Fe 20–25,
-    Zs 45–70; a jelölt a tojás, a rögzítés grammja a fenti szabályból); szűk zsírsáv (pl.
-    Fe 20–25, Zs 45–52), amelynél a zsír vezetne → következő jelölt vagy rövid túra; 0 g-hoz
+  - [ ] T14.2.4 Tesztek, kézi esetek: a PRD 6.4 példakerete (étkezésenként Zs 45–70, CH 5–10,
+    Fe 20–25; a jelölt a tojás, a rögzítés grammja a fenti szabályból); szűk zsírsáv (pl.
+    Zs 45–52, Fe 20–25), amelynél a zsír vezetne → következő jelölt vagy rövid túra; 0 g-hoz
     közeli CH-alsó határ, amelynél a rögzítés „0 g-ra szorult" sort adna → elutasítva; kcal-sáv,
     amelynél a ⚠-ban kcal-sor is van → elfogadva. Fast-check véletlen érvényes Keretekkel és
     véletlen „legutóbb használt" értékekkel a jelöltek alapanyagaira, a választótól független
@@ -848,3 +892,4 @@ dönteni kell róluk.
 | 2026-11-15 | Az iOS-tipp minden iOS-böngészőben (kivéve az alkalmazásba építetteket), és az első Kereten is (S11.3) | a felhasználó döntése; ketara-app PR #15 |
 | 2026-11-21 | Új E14 — Interaktív bevezető: vezetett első tányér mintatányéron a saját Kerettel, hat lépés, `Kihagyom` + `Bevezető újra` a Kereten, meglévő felhasználóknál egyszer magától indul, hat helyi tipp | a felhasználó döntései az interjúban; az app ma semmit nem magyaráz el az első Keret mondatán túl |
 | 2026-11-21 | Az E14 a külső tesztelők (S12.3) előtt készül el; az E13 szám az alfa-javításoké marad | a bevezető a tesztelőknek szól, és a visszajelzésük róla is szól |
+| 2026-11-28 | Új S13.1: a makrók sorrendje mindenhol kalória, zsír, szénhidrát, fehérje; a kalóriasor „Kalória (nem kötelező)"; az E14 előtt | alfa-visszajelzés; a felhasználó döntései; a túra szövegei így már az új sorrendet tanítják |

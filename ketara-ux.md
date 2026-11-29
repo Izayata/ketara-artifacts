@@ -1,8 +1,8 @@
-# Ketara — UX-terv v0.12
+# Ketara — UX-terv v0.13
 
-*Kísérőanyag a PRD v1.5-höz és a Folyamatok és képernyők v0.20-hoz. A viselkedést azok
+*Kísérőanyag a PRD v1.6-hoz és a Folyamatok és képernyők v0.21-hez. A viselkedést azok
 rögzítik; ez a dokumentum azt írja le, **hogyan érzi és kezeli** a felhasználó.*
-*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek)*
+*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje)*
 
 A v0.1 három nyitott kérdésére a felhasználó 2026-09-27-én válaszolt; a v0.3 a PRD v1.0
 fiókját és nyilvános weboldalát követi (10. fejezet). A v0.4 a PRD v1.1 átnézéséből jövő
@@ -14,7 +14,10 @@ fiók, belépés, hozzájárulás, süti-sáv és szinkron; minden adat az eszk�
 (2026-11-13) a Saját alapanyag lapra a rost-emlékeztetőt (6. fejezet). A v0.11
 (2026-11-15) az iOS-tippet minden iOS-böngészőre és az első Keretre is kiterjeszti (2., 8.1).
 A v0.12 (2026-11-21) az interaktív bevezetőt adja hozzá: vezetett első tányér és helyi tippek
-(8.1, 8.3, 8.4; PRD 6.8, backlog E14).
+(8.1, 8.3, 8.4; PRD 6.8, backlog E14). A v0.13 (2026-11-28) egy alfa-visszajelzésre a
+makrókat mindenhol kalória, zsír, szénhidrát, fehérje sorrendbe teszi, a kalóriasort „(nem
+kötelező)"-nek jelöli, és a makrósor elejére a tányér kalóriáját teszi (3., 4.4, 6., 8.1, 11.;
+PRD 6.1, backlog S13.1).
 Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
 
 ---
@@ -87,7 +90,7 @@ Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
   A tabsor helyet venne el a ⚠ panel elől, amely a termék fő állapota.
 - A **Tányér** mindig a gyökér. A Tányérjaim és a Keret teljes képernyős lap, vissza
   gombbal; a választó, a sor-műveletek, a csere és a mentés alsó lap.
-- A fejléc bal oldalán **Tányérjaim**, jobb oldalán a **cél-sáv** (CH · Fe · Zs), amely
+- A fejléc bal oldalán **Tányérjaim**, jobb oldalán a **cél-sáv** (Zs · CH · Fe), amely
   koppintásra a Keretet nyitja. A ⚙ ikon csak jelzés, hogy a sáv szerkeszthető.
 
 ---
@@ -101,7 +104,7 @@ Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
 | Fejléc | Tányérjaim · (mentett tányér neve) · cél-sáv | Mentett tányérnál alatta: „{Név} — a mai célra újraszámolva." |
 | Sorok | alapanyagonként egy sor | görgethető, ha sok |
 | + Alapanyag | szöveges gomb a sorok alatt | |
-| Makrósor | CH · Fe · Zs · arány, a tényleges értékek | minden állapotban, lásd 4.4 |
+| Makrósor | kcal · Zs · CH · Fe · arány, a tényleges értékek | minden állapotban, lásd 4.4 |
 | Eredménypanel | ✓ vagy ⚠, a szöveg és a gombok | a képernyő aljához tapad |
 
 Az eredménypanel **mindig látszik**, a sorok görögnek fölötte. ⚠ esetén a panel magasabb;
@@ -154,14 +157,21 @@ ha a sorokkal együtt nem fér ki, a panel belső része görög, a gombsor alul
 Folyamatok 5.3-as ✓ vázlata ezt még nem mutatja; ez a terv felülírja. A felhasználó négy
 éve papíron látja a számait.
 
-Egy tömör sor minden állapotban, a panel fölött:
+Egy tömör sor minden állapotban, a panel fölött; a legkeskenyebb telefonon (320 px) két
+sorba tördelődhet, csak a cellák között (200%-os betűvel hármat is), vízszintes görgetés
+nincs:
 
 ```
-CH 8,0 · Fe 20,1 · Zs 45,1 · 2,2 : 1
+518 kcal · Zs 45,1 · CH 8,0 · Fe 20,1 · 2,2 : 1
 ```
 
-Sávon kívüli érték borostyán színű, mellette ↑ vagy ↓. Sávjelző csík (pl. hol áll a
-sávon belül) v1-ben nincs: több helyet venne el, mint amennyit hoz.
+Elöl a tányér kalóriája (4/4/9, egész kcal), **mindig**, akkor is, ha a Keretben nincs
+kcal-sáv (a felhasználó kérése, 2026-11-28); felolvasva „518 kilokalória". Sávon kívüli érték
+borostyán színű, mellette ↑ vagy ↓; a kalória csak akkor, ha van kcal-sáv, és a kiírt egész kcal
+kívül esik a sáv egészre kerekített határain (a Keret is így mutatja: 566,67 → 567); a ✓
+alatti kcal-sor ugyanezt a különbséget mondja (F 5.3). Így nem állhat „567 kcal ↑" egy
+567-es tető mellett. Sávjelző csík (pl. hol áll a sávon belül) v1-ben nincs: több helyet
+venne el, mint amennyit hoz.
 
 ### 4.5 Eredménypanel — ✓
 
@@ -265,11 +275,12 @@ alul.
 ## 6. Saját alapanyag
 
 - Numerikus mezők tizedesvesszővel („0,7"), a telefon numerikus billentyűzetével.
+- A makrómezők sorrendje: zsír, szénhidrát, fehérje (PRD 6.1).
 - A kategória **választógombsor** (6 elem), nem legördülő: egy koppintás, és mind látszik.
   (A Folyamatok 6.2 vázlata is így mutatja.)
 - A szénhidrát mező alatt másodlagos szöveggel, mindig látszik: „Ha a csomagoláson külön sorban van a rost, add hozzá a szénhidráthoz."
   (a CH rosttal együtt értendő, a csomagolás rost nélkül adja meg; PRD 6.5).
-- Az ellenőrzés (CH + Fe + Zs ≤ 100) a mező alatt jelenik meg, amint teljesül vagy sérül,
+- Az ellenőrzés (Zs + CH + Fe ≤ 100) a mező alatt jelenik meg, amint teljesül vagy sérül,
   nem csak mentéskor.
 - Mentés után az alapanyag rögtön a tányérra kerül, ha a választóból jött, és a Tányérra
   jutsz vissza. Tele tányérnál (8 sor) csak a listába kerül, és egy sor megmondja, miért.
@@ -317,7 +328,11 @@ alul.
 - Első indításnál a gomb felirata: `Ez stimmel, kezdjük`; később: `Mentés`.
 - Logikai hiba: a hibás sor alatt, borostyán színnel, mentés tiltva. Gyanús érték: mentéskor
   párbeszéd a Folyamatok 6.4 szövegével, „Igen, így van" / „Javítom".
-- A kcal-sáv mezői fölött: „Ha a papíron van." — hogy üresen hagyni is természetes legyen.
+- A sávok sorrendje: **Kalória, Zsír, Szénhidrát, Fehérje** (PRD 6.1), ahogy a papíron.
+- A kalória sor neve „Kalória (nem kötelező)"; a mezői fölött: „Ha a papíron van." Mivel ez
+  az első sor, a „nem kötelező" a névben áll, nem csak a súgóban, és a felolvasó is kimondja
+  (a sor csoportneve). A két határ mezőneve rövid marad: „Kalória, alsó határ (kcal)".
+  320 px-en 200%-os betűvel a név a mezők fölé tördelődhet; vízszintes görgetés nincs.
 - A Mentés gomb alatt a figyelmeztetés egy sorban, másodlagos szövegként: „A Ketara
   számol, nem tanácsot ad. Nem helyettesíti a dietetikust."
 - Később megnyitott Kereten (nem első indításkor) a figyelmeztetés alatt, a verziósor fölött
@@ -423,6 +438,10 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
 | Milyen legyen a bevezető? (2026-11-21) | Vezetett első tányér mintatányéron a saját Kerettel, plusz hat egyszeri helyi tipp (8.3, 8.4) |
 | Kihagyható-e, újranézhető-e? (2026-11-21) | Minden lépésen `Kihagyom`; újra a Keret aljáról (8.1) |
 | Hogy néz ki? (2026-11-21) | A túrán kiemelés sötét fátyollal; a tippek nem takarnak, nem sötétítenek (8.3, 8.4) |
+| Milyen sorrendben jönnek a makrók? (2026-11-28) | Kalória, zsír, szénhidrát, fehérje, mindenhol (alfa-visszajelzés; 3., 4.4, 6., 8.1) |
+| Hogyan látszik, hogy a kalória nem kötelező? (2026-11-28) | A sor nevében: „Kalória (nem kötelező)"; a súgó marad (8.1) |
+| Mutassa-e a makrósor a kalóriát? (2026-11-28) | Igen, elöl, kcal-sáv nélkül is: „kcal · Zs · CH · Fe · arány" (4.4) |
+| Mikor jelez a kalória? (2026-11-28, review) | Ha a kiírt egész kcal a sáv kerekített határain kívül esik; a kcal-sor ugyanezt a különbséget mondja (4.4, F 5.3) |
 
 ## 11. A prototípusról
 
@@ -444,3 +463,6 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
   Fiók blokk) sosem került bele, és a v1.2 óta a termékben sincs. A végfelhasználó a prototípus
   viselkedését 2026-10-08-án elfogadta; a v1.1 változásait (fent) azóta nem látta.
 - Az interaktív bevezető (8.3, 8.4) nincs benne; azt az app maga mutatja meg (backlog E14).
+- A 2026-11-28-i makró-sorrend (kalória, zsír, szénhidrát, fehérje; „Kalória (nem kötelező)";
+  kcal a makrósor elején, backlog S13.1) sincs benne: a prototípus a régi sorrendet mutatja.
+  Az elfogadott v1.1-es állapot marad; a mérvadó az app és ez a terv.
