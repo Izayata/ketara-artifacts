@@ -1,8 +1,8 @@
-# Ketara — UX-terv v0.13
+# Ketara — UX-terv v0.14
 
-*Kísérőanyag a PRD v1.6-hoz és a Folyamatok és képernyők v0.21-hez. A viselkedést azok
+*Kísérőanyag a PRD v1.7-hez és a Folyamatok és képernyők v0.22-höz. A viselkedést azok
 rögzítik; ez a dokumentum azt írja le, **hogyan érzi és kezeli** a felhasználó.*
-*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje)*
+*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; 2026-11-29: 3., 4.4, 6., 9., 10., 11.: „g" a makró-értékek után, Zs, SzH, F, felolvasott mértékegységek)*
 
 A v0.1 három nyitott kérdésére a felhasználó 2026-09-27-én válaszolt; a v0.3 a PRD v1.0
 fiókját és nyilvános weboldalát követi (10. fejezet). A v0.4 a PRD v1.1 átnézéséből jövő
@@ -17,7 +17,9 @@ A v0.12 (2026-11-21) az interaktív bevezetőt adja hozzá: vezetett első tány
 (8.1, 8.3, 8.4; PRD 6.8, backlog E14). A v0.13 (2026-11-28) egy alfa-visszajelzésre a
 makrókat mindenhol kalória, zsír, szénhidrát, fehérje sorrendbe teszi, a kalóriasort „(nem
 kötelező)"-nek jelöli, és a makrósor elejére a tányér kalóriáját teszi (3., 4.4, 6., 8.1, 11.;
-PRD 6.1, backlog S13.1).
+PRD 6.1, backlog S13.1). A v0.14 (2026-11-29) minden látható makró-érték után kiírja a „g"-t,
+a rövidítéseket Zs, SzH, F-re cseréli, és a képernyőolvasónak „gramm"-ot és
+„kilokalória"-t mond (3., 4.4, 6., 9.; PRD 6.1, backlog S13.2).
 Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
 
 ---
@@ -90,7 +92,7 @@ Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
   A tabsor helyet venne el a ⚠ panel elől, amely a termék fő állapota.
 - A **Tányér** mindig a gyökér. A Tányérjaim és a Keret teljes képernyős lap, vissza
   gombbal; a választó, a sor-műveletek, a csere és a mentés alsó lap.
-- A fejléc bal oldalán **Tányérjaim**, jobb oldalán a **cél-sáv** (Zs · CH · Fe), amely
+- A fejléc bal oldalán **Tányérjaim**, jobb oldalán a **cél-sáv** („Zs 45–70 g · SzH 5–10 g · F 20–25 g"), amely
   koppintásra a Keretet nyitja. A ⚙ ikon csak jelzés, hogy a sáv szerkeszthető.
 
 ---
@@ -104,7 +106,7 @@ Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
 | Fejléc | Tányérjaim · (mentett tányér neve) · cél-sáv | Mentett tányérnál alatta: „{Név} — a mai célra újraszámolva." |
 | Sorok | alapanyagonként egy sor | görgethető, ha sok |
 | + Alapanyag | szöveges gomb a sorok alatt | |
-| Makrósor | kcal · Zs · CH · Fe · arány, a tényleges értékek | minden állapotban, lásd 4.4 |
+| Makrósor | kcal · Zs · SzH · F · arány, a tényleges értékek, „g"-vel | minden állapotban, lásd 4.4 |
 | Eredménypanel | ✓ vagy ⚠, a szöveg és a gombok | a képernyő aljához tapad |
 
 Az eredménypanel **mindig látszik**, a sorok görögnek fölötte. ⚠ esetén a panel magasabb;
@@ -158,12 +160,16 @@ Folyamatok 5.3-as ✓ vázlata ezt még nem mutatja; ez a terv felülírja. A fe
 éve papíron látja a számait.
 
 Egy tömör sor minden állapotban, a panel fölött; a legkeskenyebb telefonon (320 px) két
-sorba tördelődhet, csak a cellák között (200%-os betűvel hármat is), vízszintes görgetés
-nincs:
+sorba tördelődhet (200%-os betűvel cellánként egy sorba is), de csak a cellák között, a
+„·" után, sosem előtte és sosem egy cellán belül; vízszintes görgetés nincs:
 
 ```
-518 kcal · Zs 45,1 · CH 8,0 · Fe 20,1 · 2,2 : 1
+518 kcal · Zs 45,1 g · SzH 8,0 g · F 20,1 g · 2,2 : 1
 ```
+
+Minden makró-érték után ott a „g" (a felhasználó döntése, 2026-11-29); a rövidítések Zs, SzH,
+F. Felolvasva: „Zsír 45,1 gramm" (PRD 6.1). A cél-sáv és a Keret „Egy étkezésre" blokkja
+ugyanígy tördelődik.
 
 Elöl a tányér kalóriája (4/4/9, egész kcal), **mindig**, akkor is, ha a Keretben nincs
 kcal-sáv (a felhasználó kérése, 2026-11-28); felolvasva „518 kilokalória". Sávon kívüli érték
@@ -279,8 +285,8 @@ alul.
 - A kategória **választógombsor** (6 elem), nem legördülő: egy koppintás, és mind látszik.
   (A Folyamatok 6.2 vázlata is így mutatja.)
 - A szénhidrát mező alatt másodlagos szöveggel, mindig látszik: „Ha a csomagoláson külön sorban van a rost, add hozzá a szénhidráthoz."
-  (a CH rosttal együtt értendő, a csomagolás rost nélkül adja meg; PRD 6.5).
-- Az ellenőrzés (Zs + CH + Fe ≤ 100) a mező alatt jelenik meg, amint teljesül vagy sérül,
+  (a szénhidrát rosttal együtt értendő, a csomagolás rost nélkül adja meg; PRD 6.5).
+- Az ellenőrzés (Zs + SzH + F ≤ 100) a mező alatt jelenik meg, amint teljesül vagy sérül,
   nem csak mentéskor.
 - Mentés után az alapanyag rögtön a tányérra kerül, ha a választóból jött, és a Tányérra
   jutsz vissza. Tele tányérnál (8 sor) csak a listába kerül, és egy sor megmondja, miért.
@@ -418,6 +424,11 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
 - **Akadálymentesség:** a rendszer betűméretét követi; az állapot soha nem csak színnel
   jelenik meg (ikon + szöveg is); képernyőolvasónak a sor így hangzik: „Tojás, 137 gramm,
   nyersen, rögzítve".
+- **Mértékegységek felolvasva** (PRD 6.1, 2026-11-29): kiírva „kcal" és „g", a
+  képernyőolvasó „kilokalória"-t és „gramm"-ot mond: a makrósorban, a cél-sávban, az
+  „Egy étkezésre" blokkban, a mezők mértékegységében, és a ⚠ sorok, a kalóriasor, a rögzítés
+  oka és a mentés lap ⚠ sorának felolvasott változatában („6,6 grammal a sáv fölött"). Az
+  előnézetek és a listák („137 g tojás · …") úgy szólnak, ahogy kiírva állnak.
 
 ---
 
@@ -442,6 +453,9 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
 | Hogyan látszik, hogy a kalória nem kötelező? (2026-11-28) | A sor nevében: „Kalória (nem kötelező)"; a súgó marad (8.1) |
 | Mutassa-e a makrósor a kalóriát? (2026-11-28) | Igen, elöl, kcal-sáv nélkül is: „kcal · Zs · CH · Fe · arány" (4.4) |
 | Mikor jelez a kalória? (2026-11-28, review) | Ha a kiírt egész kcal a sáv kerekített határain kívül esik; a kcal-sor ugyanezt a különbséget mondja (4.4, F 5.3) |
+| Kell-e „g" a makró-értékek után? (2026-11-29) | Igen, mindenhol, ahol makró-érték áll: makrósor, cél-sáv, „Egy étkezésre" blokk (4.4) |
+| Milyen rövidítés legyen? (2026-11-29) | Zs, SzH, F — a CH és a Fe helyett (4.4) |
+| Mit mond a képernyőolvasó a mértékegységre? (2026-11-29) | „kilokalória" és „gramm"; a ⚠ sorokban és a kalóriasorban is, az előnézetekben és listákban nem (9.) |
 
 ## 11. A prototípusról
 
@@ -465,4 +479,5 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
 - Az interaktív bevezető (8.3, 8.4) nincs benne; azt az app maga mutatja meg (backlog E14).
 - A 2026-11-28-i makró-sorrend (kalória, zsír, szénhidrát, fehérje; „Kalória (nem kötelező)";
   kcal a makrósor elején, backlog S13.1) sincs benne: a prototípus a régi sorrendet mutatja.
-  Az elfogadott v1.1-es állapot marad; a mérvadó az app és ez a terv.
+  Az elfogadott v1.1-es állapot marad; a mérvadó az app és ez a terv. A 2026-11-29-i „g" a
+  makró-értékek után és a Zs, SzH, F rövidítés (backlog S13.2) szintén nincs benne.
