@@ -651,8 +651,8 @@ Tech 14./9.*
 - [ ] **S13.1 — A makrók sorrendje: kalória, zsír, szénhidrát, fehérje** (PRD 6.1; F 5., 6.2,
   6.4, 7.; UX 3., 4.4, 6., 8.1) · *Kész, ha:* a Keret, az étkezésenkénti blokk, a Tányér
   cél-sávja és makrósora (elöl a tányér kalóriájával), valamint a Saját alapanyag mezői ebben
-  a sorrendben jönnek, a kalóriasor neve „Kalória (nem kötelező)", és a meglévő tesztek az új sorrendre állítva
-  zöldek. Az E14 előtt készül el. *Forrás: alfa-visszajelzés, 2026-11-28; a felhasználó
+  a sorrendben jönnek, a kalóriasor neve „Kalória (nem kötelező)", és a meglévő tesztek az új
+  sorrendre állítva zöldek. Az E14 előtt készül el. *Forrás: alfa-visszajelzés, 2026-11-28; a felhasználó
   döntései: a jelölés a sor nevében, a sorrend mindenhol.*
   - [ ] T13.1.1 Keret: a sávok sorrendje kalória, zsír, szénhidrát, fehérje; a „Tovább" és a
     hibás mezőre ugrás is ezt követi. A kalóriasor neve (és csoportneve a felolvasónak)
@@ -677,6 +677,13 @@ Tech 14./9.*
   - [ ] T13.1.7 Tesztek: egység és komponens az új sorrendre (Keret, étkezésenkénti blokk,
     gyanús érték, cél-sáv, makrósor, Saját alapanyag); a meglévő e2e-k az új sorrendre
     állítva.
+- [ ] **S13.2 — Egységes felolvasott mértékegységek** · *Kész, ha:* a felolvasott szövegek
+  mindenhol szóval mondják a mértékegységet („kilokalória", „gramm"), nem „kcal"-t és „g"-t;
+  tesztekkel. *Forrás: S13.1 review, 5. kör (R5-N2): a makrósor már így szól, a Keret
+  étkezésenkénti blokkja még „kcal"-t és „g"-t mond.*
+  - [ ] T13.2.1 A Keret „Egy étkezésre ez jön ki:" blokkjának felolvasott szövege (és ahol
+    még rövid mértékegység szól: pl. a Tányér cél-sávjának neve) „gramm" és „kilokalória"
+    szóval; a látható szöveg nem változik. Komponens-tesztek.
 
 ---
 
@@ -686,8 +693,8 @@ Tech 14./9.*
 grammok, rögzítés, ⚠, feloldás), a ritkább funkciókról pedig akkor kap egy-egy tippet, amikor
 először előjönnek. Forrás: PRD 6.8; F 3., 7.; UX 8.3; Tech 7.2, 7.6. Függ: E7–E11 (a túra és
 a tippek ezek elemeire mutatnak; az iOS-tipp és a mentés-hiba sáva az E11-ből jön) és S13.1 (a
-túra szövegei és célelemei már az új makró-sorrendet mutatják). A külső
-tesztelők (S12.3) erre várnak; a saját egyhetes alfa (S12.2) közben mehet.*
+túra szövegei és célelemei már az új makró-sorrendet mutatják). A külső tesztelők (S12.3)
+erre várnak; a saját egyhetes alfa (S12.2) közben mehet.*
 
 *Döntések (2026-11-21, interjú): vezetett első tányér + helyi tippek; mintatányér a felhasználó
 saját Keretével, a végén eldobva; hat lépés, mindegyiket a felhasználó csinálja meg; minden

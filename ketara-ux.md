@@ -14,9 +14,10 @@ fiók, belépés, hozzájárulás, süti-sáv és szinkron; minden adat az eszk�
 (2026-11-13) a Saját alapanyag lapra a rost-emlékeztetőt (6. fejezet). A v0.11
 (2026-11-15) az iOS-tippet minden iOS-böngészőre és az első Keretre is kiterjeszti (2., 8.1).
 A v0.12 (2026-11-21) az interaktív bevezetőt adja hozzá: vezetett első tányér és helyi tippek
-(8.1, 8.3, 8.4; PRD 6.8, backlog E14). A v0.13 (2026-11-28) egy alfa-visszajelzésre a makrókat
-mindenhol kalória, zsír, szénhidrát, fehérje sorrendbe teszi, a kalóriasort „(nem
-kötelező)"-nek jelöli, és a makrósor elejére a tányér kalóriáját teszi (3., 4.4, 6., 8.1; PRD 6.1, backlog S13.1).
+(8.1, 8.3, 8.4; PRD 6.8, backlog E14). A v0.13 (2026-11-28) egy alfa-visszajelzésre a
+makrókat mindenhol kalória, zsír, szénhidrát, fehérje sorrendbe teszi, a kalóriasort „(nem
+kötelező)"-nek jelöli, és a makrósor elejére a tányér kalóriáját teszi (3., 4.4, 6., 8.1, 11.;
+PRD 6.1, backlog S13.1).
 Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
 
 ---
