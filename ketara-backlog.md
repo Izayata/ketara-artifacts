@@ -677,14 +677,26 @@ Tech 14./9.*
   - [x] T13.1.7 Tesztek: egység és komponens az új sorrendre (Keret, étkezésenkénti blokk,
     gyanús érték, cél-sáv, makrósor, Saját alapanyag); a meglévő e2e-k az új sorrendre
     állítva.
-- [ ] **S13.2 — Egységes felolvasott mértékegységek** · *Kész, ha:* a látható szöveg
-  mindenhol „kcal"-t és „g"-t ír, a felolvasott szöveg pedig mindenhol „kilokalória"-t és
-  „gramm"-ot mond (a felhasználó döntése, 2026-11-29); tesztekkel. *Forrás: S13.1 review,
-  5. kör (R5-N2): a makrósor már így szól, a Keret étkezésenkénti blokkja még „kcal"-t és
-  „g"-t mond.*
-  - [ ] T13.2.1 A Keret „Egy étkezésre ez jön ki:" blokkjának felolvasott szövege (és ahol
-    még rövid mértékegység szól: pl. a Tányér cél-sávjának neve) „gramm" és „kilokalória"
-    szóval; a látható szöveg nem változik. Komponens-tesztek.
+- [ ] **S13.2 — Egységes mértékegységek: kiírva „kcal" és „g", kimondva „kilokalória" és
+  „gramm"** · *Kész, ha:* minden látható makró-érték (zsír, szénhidrát, fehérje) után ott a
+  „g", a kalória után a „kcal"; a felolvasott szöveg mindenhol „kilokalória"-t és „gramm"-ot
+  mond; a PRD, a Folyamatok és a UX szövegei, drótvázai ezt mutatják; tesztekkel. *Forrás: a
+  felhasználó döntései, 2026-11-29 (a mértékegység-szabály; a „g" a makrósorban és mindenhol,
+  ahol makró-érték áll), és az S13.1 review 5. köre (R5-N2).*
+  - [ ] T13.2.1 Tányér, makrósor: a látható cella „Zs 45,1 g", „CH 8,0 g", „Fe 20,1 g"
+    (példa: `518 kcal · Zs 45,1 g · CH 8,0 g · Fe 20,1 g · 2,2 : 1`); egy cella nem törik
+    két sorba, 320 px-en, 200%-os betűvel sincs vízszintes görgetés. A felolvasott szöveg
+    már „gramm"-ot mond (S13.1).
+  - [ ] T13.2.2 Tányér fejléce, cél-sáv: „Zs 40–50 g · CH …"; a felolvasott szöveg „… gramm"
+    (ma „g"-t mond).
+  - [ ] T13.2.3 Keret, „Egy étkezésre ez jön ki:" blokk: a látható értékek „Zs 40–50 g", a
+    kalória „450–550 kcal"; a felolvasott szöveg „gramm" és „kilokalória" (ma „g" és „kcal").
+  - [ ] T13.2.4 Átnézni a többi felolvasott szöveget (⚠ sorok, kalóriasor, Saját alapanyag,
+    E14 túra- és tippszövegek a Folyamatok 7.-ben), hogy sehol ne szóljon „g" vagy „kcal".
+  - [ ] T13.2.5 Dokumentáció: PRD 6.1, Folyamatok 5.x, 6.2, 6.4 drótvázai és 7. szövegtáblája,
+    UX 4.4 (a makrósor tördelése a hosszabb cellákkal); verziók és döntésnapló.
+  - [ ] T13.2.6 Tesztek: egység és komponens a látható és a felolvasott szövegekre; az e2e-k
+    az új szövegre állítva.
 
 ---
 
@@ -894,3 +906,4 @@ dönteni kell róluk.
 | 2026-11-21 | Új E14 — Interaktív bevezető: vezetett első tányér mintatányéron a saját Kerettel, hat lépés, `Kihagyom` + `Bevezető újra` a Kereten, meglévő felhasználóknál egyszer magától indul, hat helyi tipp | a felhasználó döntései az interjúban; az app ma semmit nem magyaráz el az első Keret mondatán túl |
 | 2026-11-21 | Az E14 a külső tesztelők (S12.3) előtt készül el; az E13 szám az alfa-javításoké marad | a bevezető a tesztelőknek szól, és a visszajelzésük róla is szól |
 | 2026-11-28 | Új S13.1: a makrók sorrendje mindenhol kalória, zsír, szénhidrát, fehérje; a kalóriasor „Kalória (nem kötelező)"; az E14 előtt | alfa-visszajelzés; a felhasználó döntései; a túra szövegei így már az új sorrendet tanítják |
+| 2026-11-29 | Új S13.2: kiírva mindenhol „kcal" és „g" (a makró-értékek után is), kimondva „kilokalória" és „gramm" | a felhasználó döntései; a makrósorban a „g" hiányzott, a felolvasás vegyes volt |
