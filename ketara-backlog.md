@@ -677,9 +677,9 @@ Tech 14./9.*
   - [ ] T13.1.7 Tesztek: egység és komponens az új sorrendre (Keret, étkezésenkénti blokk,
     gyanús érték, cél-sáv, makrósor, Saját alapanyag); a meglévő e2e-k az új sorrendre
     állítva.
-- [ ] **S13.2 — Egységes felolvasott mértékegységek** · *Kész, ha:* a felolvasott szövegek
-  mindenhol szóval mondják a mértékegységet („kilokalória", „gramm"), nem „kcal"-t és „g"-t;
-  tesztekkel. *Forrás: S13.1 review, 5. kör (R5-N2): a makrósor már így szól, a Keret
+- [ ] **S13.2 — Egységes felolvasott mértékegységek** · *Kész, ha:* a látható szöveg
+  mindenhol „kcal"-t és „g"-t ír, a felolvasott szöveg pedig mindenhol „kilokalória"-t és
+  „gramm"-ot mond (a felhasználó döntése, 2026-11-29); tesztekkel. *Forrás: S13.1 review, 5. kör (R5-N2): a makrósor már így szól, a Keret
   étkezésenkénti blokkja még „kcal"-t és „g"-t mond.*
   - [ ] T13.2.1 A Keret „Egy étkezésre ez jön ki:" blokkjának felolvasott szövege (és ahol
     még rövid mértékegység szól: pl. a Tányér cél-sávjának neve) „gramm" és „kilokalória"
