@@ -258,18 +258,18 @@ SzH 7 g · F 2,8 g · olaj Zs 100 g. Alapanyagok: tojás (fehérjeforrás), brok
 (zsiradék). Nincs előzmény, a referencia a kategória-alapérték: **100 g tojás · 100 g
 brokkoli · 30 g olaj**.
 
-**Sávon belül** (518 kcal · Zs 45,1 g · SzH 8,0 g · F 20,1 g · arány 2,2 : 1). Csak a tojás mozdul
-érdemben (+37 %), a brokkoli marad, az olaj +1 g:
+**Sávon belül** (518 kcal · Zs 45,1 g · SzH 8,0 g · F 20,1 g · arány 2,2 : 1). Csak a tojás
+mozdul érdemben (+37 %), a brokkoli marad, az olaj +1 g:
 ```
 ✓  137 g tojás · 100 g brokkoli · 31 g olaj (nyersen)
    Minden érték a sávon belül.
    [ Tányér mentése ]         [ Kész ]
 ```
 
-**Legközelebbi elérhető** — a felhasználó rögzítette a tojást 240 g-ra. Eredmény:
-715 kcal · Zs 63,2 g · SzH 5,0 g · F 31,6 g · arány 2,0 : 1. A megoldó először a kilógást
-csökkenti: a brokkolit addig viszi le, amíg a szénhidrátsáv alja engedi (48 g), az olajat annyira emeli, amennyit
-az arány kér (39 g):
+**Legközelebbi elérhető** — a felhasználó rögzítette a tojást 240 g-ra. Eredmény: 715 kcal ·
+Zs 63,2 g · SzH 5,0 g · F 31,6 g · arány 2,0 : 1. A megoldó először a kilógást csökkenti: a
+brokkolit addig viszi le, amíg a szénhidrátsáv alja engedi (48 g), az olajat annyira emeli,
+amennyit az arány kér (39 g):
 ```
 ⚠  240 g tojás 🔒 · 48 g brokkoli · 39 g olaj (nyersen)
    Fehérje: 6,6 g-mal a sáv fölött.

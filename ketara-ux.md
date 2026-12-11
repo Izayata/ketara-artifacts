@@ -418,7 +418,8 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
   (mélyzöld) a rögzítésre és az elsődleges gombra; borostyán a ⚠-re. Piros sehol, mert
   semmi nem „hiba".
 - **Betű:** rendszerbetű (SF Pro / Roboto), a grammokhoz táblázatos számjegyek. Méretek:
-  gramm 24, név 17, másodlagos 14, makrósor 15.
+  gramm 24, név 17, másodlagos 14, makrósor 15 (a Keret „Egy étkezésre" blokkja is, hogy a
+  „g"-vel hosszabb értékek 320 px-en, 200%-os betűvel is egy sorban maradjanak).
 - **Számformátum:** tizedesvessző („6,6 g"), gondolatjel a sávban („5–10"), szóköz a
   kettőspont körül az aránynál („2,2 : 1").
 - **Akadálymentesség:** a rendszer betűméretét követi; az állapot soha nem csak színnel

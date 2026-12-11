@@ -680,19 +680,21 @@ Tech 14./9.*
 - [ ] **S13.2 — Egységes mértékegységek és rövidítések: kiírva „kcal" és „g", kimondva
   „kilokalória" és „gramm"; Zs, SzH, F** · *Kész, ha:* minden látható makró-érték (zsír,
   szénhidrát, fehérje) után ott a „g", a kalória után a „kcal"; a rövidítések mindenhol Zs,
-  SzH, F (a CH és a Fe helyett); a felolvasott szöveg mindenhol „kilokalória"-t és „gramm"-ot
-  mond; a PRD, a Folyamatok és a UX szövegei, drótvázai ezt mutatják; tesztekkel. *Forrás: a
+  SzH, F (a CH és a Fe helyett); a felolvasott szöveg „kilokalória"-t és „gramm"-ot mond a
+  külön felolvasott szövegekben, a ⚠ sorokban és a kalóriasorban (az előnézetek és a listák
+  úgy szólnak, ahogy kiírva állnak; T13.2.4); a PRD, a Folyamatok és a UX szövegei, drótvázai ezt mutatják; tesztekkel. *Forrás: a
   felhasználó döntései, 2026-11-29 (a mértékegység-szabály; a „g" a makrósorban és mindenhol,
   ahol makró-érték áll; SzH és F rövidítés), és az S13.1 review 5. köre (R5-N2).*
   - [ ] T13.2.1 Tányér, makrósor: a látható cella „Zs 45,1 g", „SzH 8,0 g", „F 20,1 g"
     (példa: `518 kcal · Zs 45,1 g · SzH 8,0 g · F 20,1 g · 2,2 : 1`); egy cella nem törik
     két sorba, a sor a „·" után törik, nem előtte; 320 px-en, 200%-os betűvel sincs
-    vízszintes görgetés. A felolvasott szöveg
-    már „gramm"-ot mond (S13.1).
+    vízszintes görgetés. A felolvasott szöveg már „gramm"-ot mond (S13.1).
   - [ ] T13.2.2 Tányér fejléce, cél-sáv: „Zs 40–50 g · SzH …"; a felolvasott szöveg „… gramm"
     (ma „g"-t mond).
   - [ ] T13.2.3 Keret, „Egy étkezésre ez jön ki:" blokk: a látható értékek „Zs 40–50 g", a
     kalória „450–550 kcal"; a felolvasott szöveg „gramm" és „kilokalória" (ma „g" és „kcal").
+    Az értékek a makrósor méretével jelennek meg, hogy a leghosszabb („1033–1233 kcal ·") is
+    egy sorban maradjon 320 px-en, 200%-os betűvel.
   - [ ] T13.2.4 A többi felolvasott szöveg (a felhasználó döntése, 2026-11-29: „a külön
     felolvasott helyek + a ⚠ és a kalóriasor"): a Keret és a Saját alapanyag mezőinek
     mértékegysége „(gramm)", „(kilokalória)"; a ⚠ sorok, a kalóriasor, a rögzítés oka és a
@@ -701,15 +703,15 @@ Tech 14./9.*
     („137 g tojás · …") úgy szólnak, ahogy kiírva állnak. Az E14 túra- és tippszövegeiben
     (Folyamatok 7.) nincs „g"-s makró-érték, csak „{n} g (nyersen)" a beírandó grammhoz; az
     az E14-ben kap felolvasott változatot, ha kell.
-  - [ ] T13.2.5 Dokumentáció: PRD 6.1, Folyamatok 5.x, 6.2, 6.4 drótvázai és 7. szövegtáblája,
+  - [ ] T13.2.5 Dokumentáció: PRD 6.1, Folyamatok 5.1–5.4, 6.2, 6.4 drótvázai és 7. szövegtáblája,
     UX 4.4 (a makrósor tördelése a hosszabb cellákkal); verziók és döntésnapló.
+  - [ ] T13.2.6 Tesztek: egység és komponens a látható és a felolvasott szövegekre; az e2e-k
+    az új szövegre állítva.
   - [ ] T13.2.7 Rövidítések: a szénhidrát „SzH" (nem „CH"), a fehérje „F" (nem „Fe"), a zsír
     „Zs" marad. Mindenhol, ahol rövidítés áll: makrósor, cél-sáv, „Egy étkezésre" blokk,
     ⚠ sorok, a dokumentumok (pl. a PRD 6.4 holtverseny-sorrendje „SzH · F · Zs" lesz, maga a
     sorrend nem változik), és a `macroForms` rövid alakjai a `hu.ts`-ben. A felolvasott szöveg
     továbbra is a teljes szót mondja.
-  - [ ] T13.2.6 Tesztek: egység és komponens a látható és a felolvasott szövegekre; az e2e-k
-    az új szövegre állítva.
 
 ---
 
