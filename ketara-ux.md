@@ -2,7 +2,7 @@
 
 *Kísérőanyag a PRD v1.7-hez és a Folyamatok és képernyők v0.22-höz. A viselkedést azok
 rögzítik; ez a dokumentum azt írja le, **hogyan érzi és kezeli** a felhasználó.*
-*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; 2026-11-29: 3., 4.4, 6., 9., 10., 11.: „g" a makró-értékek után, Zs, SzH, F, felolvasott mértékegységek)*
+*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; 2026-11-29: 3., 4.4, 6., 9., 10., 11.: „g" a makró-értékek után, Zs, SzH, F, felolvasott mértékegységek; 2026-12-11: 4.4, 9.: az „Egy étkezésre" blokk soronként egy értékkel)*
 
 A v0.1 három nyitott kérdésére a felhasználó 2026-09-27-én válaszolt; a v0.3 a PRD v1.0
 fiókját és nyilvános weboldalát követi (10. fejezet). A v0.4 a PRD v1.1 átnézéséből jövő
@@ -168,9 +168,9 @@ sorba tördelődhet (200%-os betűvel cellánként egy sorba is), de csak a cell
 ```
 
 Minden makró-érték után ott a „g" (a felhasználó döntése, 2026-11-29); a rövidítések Zs, SzH,
-F. Felolvasva: „Zsír 45,1 gramm" (PRD 6.1). A cél-sáv és a Keret „Egy étkezésre" blokkja
-ugyanígy tördelődik; az „Egy étkezésre" blokkban a kalória (ha van kcal-sáv) a saját sorában
-áll, alatta a makrók („500–600 kcal" / „Zs 45–70 g · SzH 5–10 g · F 20–25 g").
+F. Felolvasva: „Zsír 45,1 gramm" (PRD 6.1). A cél-sáv ugyanígy tördelődik. A Keret „Egy
+étkezésre" blokkjában minden érték a saját sorában áll, „·" nélkül („500–600 kcal",
+„Zs 45–70 g", „SzH 5–10 g", „F 20–25 g"), hogy 320 px-en, 200%-os betűvel is elférjen.
 
 Elöl a tányér kalóriája (4/4/9, egész kcal), **mindig**, akkor is, ha a Keretben nincs
 kcal-sáv (a felhasználó kérése, 2026-11-28); felolvasva „518 kilokalória". Sávon kívüli érték
@@ -419,8 +419,8 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
   (mélyzöld) a rögzítésre és az elsődleges gombra; borostyán a ⚠-re. Piros sehol, mert
   semmi nem „hiba".
 - **Betű:** rendszerbetű (SF Pro / Roboto), a grammokhoz táblázatos számjegyek. Méretek:
-  gramm 24, név 17, másodlagos 14, makrósor 15 (a Keret „Egy étkezésre" blokkja is, hogy a
-  „g"-vel hosszabb értékek 320 px-en, 200%-os betűvel is egy sorban maradjanak).
+  gramm 24, név 17, másodlagos 14, makrósor 15 (a Keret „Egy étkezésre" blokkja is,
+  soronként egy értékkel, 4.4).
 - **Számformátum:** tizedesvessző („6,6 g"), gondolatjel a sávban („5–10"), szóköz a
   kettőspont körül az aránynál („2,2 : 1").
 - **Akadálymentesség:** a rendszer betűméretét követi; az állapot soha nem csak színnel

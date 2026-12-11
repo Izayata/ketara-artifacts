@@ -1,7 +1,7 @@
 # Ketara — Folyamatok és képernyők v0.22
 
 *Kísérőanyag a PRD v1.7-hez. Minden döntés onnan származik.*
-*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1; 2026-11-29: 5.1–5.4, 6.4 drótvázai, 6.2, 7.: „g" minden makró-érték után, rövidítések Zs, SzH, F, felolvasott „gramm" és „kilokalória", PRD 6.1)*
+*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1; 2026-11-29: 5.1–5.4, 6.4 drótvázai, 6.2, 7.: „g" minden makró-érték után, rövidítések Zs, SzH, F, felolvasott „gramm" és „kilokalória", PRD 6.1; 2026-12-11: 6.4 drótváz és 7.: az „Egy étkezésre" blokk soronként egy értékkel)*
 
 ---
 
@@ -508,7 +508,8 @@ névmező alatt *„Már van ilyen nevű tányér."*, és a mentés addig nem ak
 │ Zsír : fehérje, min. [ 2 ] : 1   │
 │ ──────────────────────────────── │
 │ Egy étkezésre ez jön ki:         │
-│ Zs 45–70 g · SzH 5–10 g ·        │
+│ Zs 45–70 g                       │
+│ SzH 5–10 g                       │
 │ F 20–25 g                        │
 │                                  │
 │ [ Mentés                       ] │
@@ -627,7 +628,7 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Keret, kcal-sáv fölött | Ha a papíron van. |
 | Keret, a kcal-sáv neve | Kalória (nem kötelező) |
 | Keret, élő cél | Egy étkezésre ez jön ki: |
-| Keret, élő cél értékei (kiírva) | {a–b} kcal — saját sorban, csak kcal-sávval; alatta: Zs {a–b} g · SzH {a–b} g · F {a–b} g (amíg egy sáv hiányos: „Zs – g") |
+| Keret, élő cél értékei (kiírva) | soronként egy érték, „·" nélkül: {a–b} kcal (csak kcal-sávval) · Zs {a–b} g · SzH {a–b} g · F {a–b} g (amíg egy sáv hiányos: „Zs – g") |
 | Felolvasva: élő cél értékei | Kalória {a–b} kilokalória, Zsír {a–b} gramm, Szénhidrát {a–b} gramm, Fehérje {a–b} gramm (hiányos sávnál: „{Sáv} még nincs") |
 | Felolvasva: Keret mezői | {Sáv}, alsó határ (kilokalória / gramm) · {Sáv}, felső határ (kilokalória / gramm) |
 | Felolvasva: Saját alapanyag mezői | Zsír (gramm) · Szénhidrát (gramm) · Fehérje (gramm) |
