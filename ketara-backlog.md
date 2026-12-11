@@ -3,7 +3,7 @@
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
 *Alapja: PRD v1.7, Folyamatok és képernyők v0.22, UX-terv v0.14, Tech terv v0.8.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel)*
+*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17)*
 
 ---
 
@@ -677,7 +677,7 @@ Tech 14./9.*
   - [x] T13.1.7 Tesztek: egység és komponens az új sorrendre (Keret, étkezésenkénti blokk,
     gyanús érték, cél-sáv, makrósor, Saját alapanyag); a meglévő e2e-k az új sorrendre
     állítva.
-- [ ] **S13.2 — Egységes mértékegységek és rövidítések: kiírva „kcal" és „g", kimondva
+- [x] **S13.2 — Egységes mértékegységek és rövidítések: kiírva „kcal" és „g", kimondva
   „kilokalória" és „gramm"; Zs, SzH, F** · *Kész, ha:* minden látható makró-érték (zsír,
   szénhidrát, fehérje) után ott a „g", a kalória után a „kcal"; a rövidítések mindenhol Zs,
   SzH, F (a CH és a Fe helyett); a felolvasott szöveg „kilokalória"-t és „gramm"-ot mond a
@@ -685,17 +685,17 @@ Tech 14./9.*
   úgy szólnak, ahogy kiírva állnak; T13.2.4); a PRD, a Folyamatok és a UX szövegei, drótvázai ezt mutatják; tesztekkel. *Forrás: a
   felhasználó döntései, 2026-11-29 (a mértékegység-szabály; a „g" a makrósorban és mindenhol,
   ahol makró-érték áll; SzH és F rövidítés), és az S13.1 review 5. köre (R5-N2).*
-  - [ ] T13.2.1 Tányér, makrósor: a látható cella „Zs 45,1 g", „SzH 8,0 g", „F 20,1 g"
+  - [x] T13.2.1 Tányér, makrósor: a látható cella „Zs 45,1 g", „SzH 8,0 g", „F 20,1 g"
     (példa: `518 kcal · Zs 45,1 g · SzH 8,0 g · F 20,1 g · 2,2 : 1`); egy cella nem törik
     két sorba, a sor a „·" után törik, nem előtte; 320 px-en, 200%-os betűvel sincs
     vízszintes görgetés. A felolvasott szöveg már „gramm"-ot mond (S13.1).
-  - [ ] T13.2.2 Tányér fejléce, cél-sáv: „Zs 40–50 g · SzH …"; a felolvasott szöveg „… gramm"
+  - [x] T13.2.2 Tányér fejléce, cél-sáv: „Zs 40–50 g · SzH …"; a felolvasott szöveg „… gramm"
     (ma „g"-t mond).
-  - [ ] T13.2.3 Keret, „Egy étkezésre ez jön ki:" blokk: a látható értékek „Zs 40–50 g", a
+  - [x] T13.2.3 Keret, „Egy étkezésre ez jön ki:" blokk: a látható értékek „Zs 40–50 g", a
     kalória „450–550 kcal"; a felolvasott szöveg „gramm" és „kilokalória" (ma „g" és „kcal").
     Az értékek a makrósor méretével, soronként egy értékkel, „·" nélkül jelennek meg, hogy
     320 px-en, 200%-os betűvel is elférjenek (a nagyon széles sávok kivétele: TD-3).
-  - [ ] T13.2.4 A többi felolvasott szöveg (a felhasználó döntése, 2026-11-29: „a külön
+  - [x] T13.2.4 A többi felolvasott szöveg (a felhasználó döntése, 2026-11-29: „a külön
     felolvasott helyek + a ⚠ és a kalóriasor"): a Keret és a Saját alapanyag mezőinek
     mértékegysége „(gramm)", „(kilokalória)"; a ⚠ sorok, a kalóriasor, a rögzítés oka és a
     mentés lap ⚠ sora felolvasott változatot kap („6,6 grammal a sáv fölött", „40
@@ -703,11 +703,11 @@ Tech 14./9.*
     („137 g tojás · …") úgy szólnak, ahogy kiírva állnak. Az E14 túra- és tippszövegeiben
     (Folyamatok 7.) nincs „g"-s makró-érték, csak „{n} g (nyersen)" a beírandó grammhoz; az
     az E14-ben kap felolvasott változatot, ha kell.
-  - [ ] T13.2.5 Dokumentáció: PRD 6.1, Folyamatok 5.1–5.4, 6.2, 6.4 drótvázai és 7. szövegtáblája,
+  - [x] T13.2.5 Dokumentáció: PRD 6.1, Folyamatok 5.1–5.4, 6.2, 6.4 drótvázai és 7. szövegtáblája,
     UX 4.4 (a makrósor tördelése a hosszabb cellákkal); verziók és döntésnapló.
-  - [ ] T13.2.6 Tesztek: egység és komponens a látható és a felolvasott szövegekre; az e2e-k
+  - [x] T13.2.6 Tesztek: egység és komponens a látható és a felolvasott szövegekre; az e2e-k
     az új szövegre állítva.
-  - [ ] T13.2.7 Rövidítések: a szénhidrát „SzH" (nem „CH"), a fehérje „F" (nem „Fe"), a zsír
+  - [x] T13.2.7 Rövidítések: a szénhidrát „SzH" (nem „CH"), a fehérje „F" (nem „Fe"), a zsír
     „Zs" marad. Mindenhol, ahol rövidítés áll: makrósor, cél-sáv, „Egy étkezésre" blokk,
     ⚠ sorok, a dokumentumok (pl. a PRD 6.4 holtverseny-sorrendje „SzH · F · Zs" lesz, maga a
     sorrend nem változik), és a `macroForms` rövid alakjai a `hu.ts`-ben. A felolvasott szöveg
