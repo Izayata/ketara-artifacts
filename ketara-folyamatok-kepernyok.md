@@ -1,7 +1,7 @@
-# Ketara — Folyamatok és képernyők v0.21
+# Ketara — Folyamatok és képernyők v0.22
 
-*Kísérőanyag a PRD v1.6-hoz. Minden döntés onnan származik.*
-*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1)*
+*Kísérőanyag a PRD v1.7-hez. Minden döntés onnan származik.*
+*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1; 2026-11-29: 5.1–5.4, 6.4 drótvázai, 6.2, 7.: „g" minden makró-érték után, rövidítések Zs, SzH, F, felolvasott „gramm" és „kilokalória", PRD 6.1; 2026-12-11: 6.4 drótváz és 7.: az „Egy étkezésre" blokk soronként egy értékkel)*
 
 ---
 
@@ -187,7 +187,8 @@ képernyő, hanem a Tányér és a választó fölötti réteg.
 ```
 ┌─ Tányér ─────────────────────────┐
 │ Étkezési cél                  ⚙ │
-│ Zs 45–70 · CH 5–10 · Fe 20–25   │
+│ Zs 45–70 g · SzH 5–10 g ·        │
+│ F 20–25 g                        │
 │ ──────────────────────────────── │
 │                                  │
 │   Még nincs alapanyag.           │
@@ -207,7 +208,8 @@ oldalán érhető el, a cél-sáv a jobb oldalán (UX 3).
 
 ```
 ┌─ Tányér ─────────────────────────┐
-│ Zs 45–70 · CH 5–10 · Fe 20–25   │
+│ Zs 45–70 g · SzH 5–10 g ·        │
+│ F 20–25 g                        │
 │ ──────────────────────────────── │
 │ Tojás                   — g      │
 │ Brokkoli                — g      │
@@ -226,7 +228,8 @@ elromlott valami, hanem még nincs kész.
 
 ```
 ┌─ Tányér ─────────────────────────┐
-│ Zs 45–70 · CH 5–10 · Fe 20–25   │
+│ Zs 45–70 g · SzH 5–10 g ·        │
+│ F 20–25 g                        │
 │ ──────────────────────────────── │
 │ Tojás       137 g (nyersen)   ◯  │
 │ Brokkoli    100 g (nyersen)   ◯  │
@@ -298,7 +301,8 @@ saját referenciájáról indul, nem a régi grammjáról.
 
 ```
 ┌─ Tányér ─────────────────────────┐
-│ Zs 45–70 · CH 5–10 · Fe 20–25   │
+│ Zs 45–70 g · SzH 5–10 g ·        │
+│ F 20–25 g                        │
 │ ──────────────────────────────── │
 │ Tojás       240 g (nyersen)   🔒 │
 │ Brokkoli     48 g (nyersen)   ◯  │
@@ -334,7 +338,7 @@ Négy dolog, ami itt szándékos:
 - **A `Kész` ott van.** Nem rejtjük el, nem kérdezünk rá kétszer.
 - **A brokkoli 48 g-ra csökken.** A megoldó ⚠ esetén előbb az arányt tartja, aztán a
   kilógást csökkenti (PRD 6.3): a brokkoli is hoz fehérjét, ezért addig megy le, amíg a
-  CH-sáv alja engedi. Az olaj annyi, amennyit az arány kér.
+  szénhidrátsáv alja engedi. Az olaj annyi, amennyit az arány kér.
 
 A ⚠ sorai rögzített sorrendben jönnek, mindegyik egyszer: arány → a kilógó makrók (a
 grammban nagyobb elöl) → 0 g-ra szorult sor → kerekítés → kcal (PRD 6.4). Az első a
@@ -448,7 +452,7 @@ születik.
 **Rost.** A szénhidrát rosttal együtt értendő (PRD 4.2), a magyar csomagolás viszont rost
 nélkül adja meg. Ezért a szénhidrát mező alatt mindig ott áll egy másodlagos sor: *„Ha a csomagoláson külön sorban van a rost, add hozzá a szénhidráthoz."* Külön Rost mező nincs.
 
-**Ellenőrzés:** zsír + CH + fehérje ≤ 100 g. Ha nem, a szöveg: *„100 grammban ennyi nem
+**Ellenőrzés:** zsír + szénhidrát + fehérje ≤ 100 g. Ha nem, a szöveg: *„100 grammban ennyi nem
 fér el. Nézd meg a csomagolást."* Nem „érvénytelen bevitel".
 
 **Szerkesztés és törlés.** A saját alapanyag a választóban a „…" menüből szerkeszthető
@@ -504,7 +508,9 @@ névmező alatt *„Már van ilyen nevű tányér."*, és a mentés addig nem ak
 │ Zsír : fehérje, min. [ 2 ] : 1   │
 │ ──────────────────────────────── │
 │ Egy étkezésre ez jön ki:         │
-│ Zs 45–70 · CH 5–10 · Fe 20–25    │
+│ Zs 45–70 g                       │
+│ SzH 5–10 g                       │
+│ F 20–25 g                        │
 │                                  │
 │ [ Mentés                       ] │
 │ ──────────────────────────────── │
@@ -541,17 +547,17 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Tányér, 2 alapanyag | Még egy alapanyag kell a számoláshoz. |
 | Tányér, 1 alapanyag | Még két alapanyag kell a számoláshoz. |
 | ✓ | Minden érték a sávon belül. |
-| ✓ vagy ⚠ + kcal | Kalória: {n} kcal-lal a sáv {fölött / alatt}. ({n}: a kiírt egész kcal és a kerekített sávhatár különbsége, F 5.3) |
-| ⚠ általános | {Makró}: {n,n} g-mal a sáv {fölött / alatt}. |
-| ⚠ rögzítés az ok, felső él | Rögzítve: {Alapanyag} {n} g (nyersen). Ez önmagában {m,m} g {makrót} hoz. A sáv teteje {k} g. |
-| ⚠ rögzítés az ok, alsó él | Rögzítve: {Alapanyag} {n} g (nyersen). Mellette a {makró} legfeljebb {m,m} g lehet. A sáv alja {k} g. |
+| ✓ vagy ⚠ + kcal | Kalória: {n} kcal-lal a sáv {fölött / alatt}. ({n}: a kiírt egész kcal és a kerekített sávhatár különbsége, F 5.3) — felolvasva: „… {n} kilokalóriával …" |
+| ⚠ általános | {Makró}: {n,n} g-mal a sáv {fölött / alatt}. — felolvasva: „… {n,n} grammal …" |
+| ⚠ rögzítés az ok, felső él | Rögzítve: {Alapanyag} {n} g (nyersen). Ez önmagában {m,m} g {makrót} hoz. A sáv teteje {k} g. — felolvasva: minden „g" helyén „gramm" |
+| ⚠ rögzítés az ok, alsó él | Rögzítve: {Alapanyag} {n} g (nyersen). Mellette a {makró} legfeljebb {m,m} g lehet. A sáv alja {k} g. — felolvasva: minden „g" helyén „gramm" |
 | ⚠ feloldás-előzetes, sikeres | Ha feloldod: {Alapanyag}<br>{adagok} (nyersen) → minden érték a sávon belül. |
 | ⚠ feloldás-előzetes, részleges | Ha feloldod: {Alapanyag}<br>{adagok} (nyersen) → {Makró}: {n,n} g-mal a sáv {fölött / alatt}. |
 | ⚠ rögzítés az ok, egyik sem lóg ki egymagában | A rögzített adagok miatt a {makró} nem fér a sávba. |
 | ⚠ rögzítés az ok, csak az arány (nem zsákutca) | A rögzített adagok miatt a zsír–fehérje arány nem jön ki. |
 | ⚠ mindet feloldva, előzetes | Ha feloldod mindet:<br>{adagok} (nyersen) → {minden érték a sávon belül / Makró: n,n g-mal a sáv fölött / alatt}. |
 | ⚠ arány | Zsír–fehérje arány: {x,x} : 1, a minimum {min} : 1. |
-| ⚠ 0 g | 0 g-ra szorult: {Alapanyag}. Ebben a tányérban nem fér el — cseréld vagy vedd ki. |
+| ⚠ 0 g | 0 g-ra szorult: {Alapanyag}. Ebben a tányérban nem fér el — cseréld vagy vedd ki. — felolvasva: „0 grammra szorult: …" |
 | ⚠ kerekítés az ok | Egész grammokra kerekítve nem fér bele a sávba. |
 | ⚠ nincs rögzítés, arány vagy kevés | Kevés a {makró} — adj hozzá a {Kategória} közül. |
 | ⚠ nincs rögzítés, sok | Sok a {makró} — {Alapanyag} cseréje segít. |
@@ -575,7 +581,7 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Tányérjaim, üres | Még nincs mentett tányérod. Számolj ki egyet, és mentsd el — legközelebb innen indulhatsz. |
 | Mentett tányér megnyitva | {Tányér neve} — a mai célra újraszámolva. |
 | Mentés gombjai | Tányér mentése · Mentés új néven · Mentés |
-| Mentés lap, ⚠ | {Makró}: {n,n} g-mal a sáv {fölött / alatt}. |
+| Mentés lap, ⚠ | {Makró}: {n,n} g-mal a sáv {fölött / alatt}. — felolvasva: „… {n,n} grammal …" |
 | Mentés lap, 0 g-os sor | Kimarad a tányérból, mert 0 g: {Alapanyag}. |
 | Mentés után | Mentve: {Tányér neve} |
 | Tányérjaim, nem mentett munka | A mostani tányér nincs elmentve. Lecseréled? — Lecserélem / Mégse |
@@ -615,12 +621,17 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Felolvasva: sor | {Alapanyag}, {n} gramm, nyersen{, rögzítve} |
 | Felolvasva: ◯ / 🔒 (lenyomott állapottal) | {Alapanyag} rögzítése |
 | Felolvasva: gramm-mező | {Alapanyag}, gramm, nyersen |
+| Makrósor (kiírva) | {n} kcal · Zs {n,n} g · SzH {n,n} g · F {n,n} g · {x,x} : 1 (sávon kívül ↑ vagy ↓ az érték után) |
 | Felolvasva: makrósor | Makrók ezen a tányéron — {n} kilokalória{, a sáv fölött / alatt} · {Makró} {érték} gramm{, a sáv fölött / alatt} · Zsír–fehérje arány {x,x} az 1-hez{, a minimum alatt} · Zsír–fehérje arány: nincs fehérje |
 | Felolvasva: választó, tányéron lévő | {Alapanyag}, már a tányéron |
 | Keret, bevezető (első indítás) | Írd be a dietetikusod számait. Csak egyszer kell. |
 | Keret, kcal-sáv fölött | Ha a papíron van. |
 | Keret, a kcal-sáv neve | Kalória (nem kötelező) |
 | Keret, élő cél | Egy étkezésre ez jön ki: |
+| Keret, élő cél értékei (kiírva) | soronként egy érték, „·" nélkül: {a–b} kcal (csak kcal-sávval) · Zs {a–b} g · SzH {a–b} g · F {a–b} g (amíg egy sáv hiányos: „Zs – g") |
+| Felolvasva: élő cél értékei | Kalória {a–b} kilokalória, Zsír {a–b} gramm, Szénhidrát {a–b} gramm, Fehérje {a–b} gramm (hiányos sávnál: „{Sáv} még nincs") |
+| Felolvasva: Keret mezői | {Sáv}, alsó határ (kilokalória / gramm) · {Sáv}, felső határ (kilokalória / gramm) |
+| Felolvasva: Saját alapanyag mezői | Zsír (gramm) · Szénhidrát (gramm) · Fehérje (gramm) |
 | Keret gombja | Ez stimmel, kezdjük (első indításkor) · Mentés (később) |
 | Keret, gyanús érték gombjai | Igen, így van · Javítom |
 | Keret, gyanúsan alacsony | {A kalóriasáv / A fehérjesáv / A kalória- és a fehérjesáv} teteje alacsonyabb, mint amit dietetikusok általában adnak. |
@@ -633,6 +644,8 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Keret, étkezésszám | Írj be egy egész számot 1 és 10 között. |
 | Keret, arány ≤ 0 | Írj be egy 0-nál nagyobb számot, például 2-t. |
 | Tányér fejléce, a cél-sáv fölött | Étkezési cél |
+| Tányér fejléce, cél-sáv (kiírva) | Zs {a–b} g · SzH {a–b} g · F {a–b} g |
+| Felolvasva: cél-sáv gombja | Étkezési cél, Keret: Zsír {a–b} gramm, Szénhidrát {a–b} gramm, Fehérje {a–b} gramm |
 | iOS-tipp (Tányér teteje és az első indítás Keretje, egyszer) | Tedd a kezdőképernyőre, különben az iPhone egy hét szünet után törölheti az adataidat. Megosztás → Főképernyőhöz adás. — Értem |
 | iOS-tipp, képernyőolvasónak (a nyíl helyett) | Tedd a kezdőképernyőre, különben az iPhone egy hét szünet után törölheti az adataidat. Megosztás, majd Főképernyőhöz adás. |
 | iOS-tipp sávjának neve (képernyőolvasó) | Tipp |
@@ -665,6 +678,12 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Verzió (Keret alja) | Ketara {verzió} ({commit}) · Alapanyaglista: {n}. változat |
 | Figyelmeztetés (Keret alja) | A Ketara számol, nem tanácsot ad. Nem helyettesíti a dietetikust. |
 
+
+**Rövidítések és mértékegységek (PRD 6.1, 2026-11-29).** A makrók rövid alakja **Zs, SzH, F**.
+Kiírva „kcal" és „g" — minden makró-érték után ott a „g". Felolvasva a teljes szó,
+„kilokalória" és „gramm": a külön felolvasott szövegekben (fent „Felolvasva"), és a ⚠ sorok, a
+kalóriasor, a rögzítés oka és a mentés lap ⚠ sora felolvasott változatában. Az előnézetek
+(„Ha feloldod…") és a listák úgy szólnak, ahogy kiírva állnak.
 
 Minden szöveg tegező, kijelentő, és **megmondja a következő lépést.** Nincs „Hiba
 történt", nincs „Érvénytelen".

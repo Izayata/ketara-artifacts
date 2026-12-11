@@ -1,9 +1,9 @@
-# Ketara — PRD v1.6
+# Ketara — PRD v1.7
 
 *Élő dokumentum. Helyben frissül, ahogy a döntések megszületnek.*
 *Kísérőanyag: `ketara-folyamatok-kepernyok.md` — folyamatok, képernyők, szövegek.*
 *Tech terv: `ketara-tech-terv.md`.*
-*Utolsó frissítés: 2026-11-28 (1., 4., 6.1, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; a kalória „nem kötelező” jelölése — alfa-visszajelzés). Előtte 2026-11-21 (4/15, 6.6, 6.8, 7., 9.12: interaktív bevezető — vezetett első tányér és helyi tippek)*
+*Utolsó frissítés: 2026-11-29 (6.1, 6.3, 6.4, 7.: mértékegységek — kiírva „kcal" és „g" minden makró-érték után, felolvasva „kilokalória" és „gramm"; rövidítések Zs, SzH, F). Előtte 2026-11-28 (1., 4., 6.1, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; a kalória „nem kötelező” jelölése — alfa-visszajelzés). Előtte 2026-11-21 (4/15, 6.6, 6.8, 7., 9.12: interaktív bevezető — vezetett első tányér és helyi tippek)*
 
 ---
 
@@ -113,18 +113,26 @@ zsír–fehérje arányt.
 - Étkezési cél = napi sáv ÷ étkezések száma, mindkét határra. A kijelzés egy
   tizedesjegyű (70 ÷ 3 → „23,3"; egész számnál tizedes nélkül, „20"); a megoldó a pontos
   értékkel számol.
-- Minden makróhoz alsó és felső határ tartozik — a szénhidráthoz is: a papíron a CH
-  is tartományként szerepel, így az alullövés is ⚠.
+- Minden makróhoz alsó és felső határ tartozik — a szénhidráthoz is: a papíron a
+  szénhidrát is tartományként szerepel, így az alullövés is ⚠.
 - **Sorrend:** a Keret sávjai és a makrók mindenhol, ahol felsorolva látszanak (Keret, az
   étkezésenkénti blokk, a Tányér cél-sávja és makrósora, a Saját alapanyag mezői, a szövegek),
   ebben a sorrendben jönnek: **kalória** (ahol van), **zsír, szénhidrát, fehérje**. Ez a
   felhasználó papírjának és megszokásának sorrendje (alfa-visszajelzés, 2026-11-28). A
   megoldó belső sorrendje (pl. egyenlő kilógásnál melyik makró az ok, 6.4) ettől független.
   A Tányér makrósora a tányér **kalóriáját is** mutatja, elöl (4/4/9-cel, egész kcal-ra),
-  akkor is, ha a Keretben nincs kcal-sáv: „kcal · Zs · CH · Fe · arány" (UX 4.4).
+  akkor is, ha a Keretben nincs kcal-sáv: „kcal · Zs · SzH · F · arány" (UX 4.4).
+- **Rövidítések és mértékegységek** (a felhasználó döntései, 2026-11-29): ahol a makró rövid
+  alakja áll, ott **Zs** (zsír), **SzH** (szénhidrát), **F** (fehérje). Kiírva **„kcal"** és
+  **„g"**: minden látható makró-érték után ott a „g" (makrósor „Zs 45,1 g", cél-sáv és az
+  étkezésenkénti blokk „Zs 45–70 g"), a kalória után a „kcal". **Felolvasva** (képernyőolvasó)
+  a teljes szó: „kilokalória" és „gramm" — a külön felolvasott szövegekben (makrósor, cél-sáv,
+  étkezésenkénti blokk, a mezők mértékegysége), és a ⚠ sorokban, a kalóriasorban, a
+  rögzítés okában („6,6 grammal a sáv fölött"). Az előnézetek és a listák („137 g tojás · …")
+  úgy szólnak, ahogy kiírva állnak (UX 9.).
 - A kcal-sáv **opcionális**, és a Keret ezt a sor nevében mondja: „Kalória (nem kötelező)"
   (UX 8.1); a felhasználó tudja, szerepel-e a papíron. Ha megadja, **puha
-  feltétel** (fehérje és CH 4 kcal/g, zsír 9 kcal/g): a megoldó a sávon belüli megoldások
+  feltétel** (fehérje és szénhidrát 4 kcal/g, zsír 9 kcal/g): a megoldó a sávon belüli megoldások
   közül azt keresi, amelyik kcal-ban is belefér. Ha ilyen nincs, a makrók szerinti legjobb
   megoldást adja; az eredmény **✓ marad**, alatta egy sor kcal-megjegyzéssel. Ha nem adja
   meg, az ellenőrzés elmarad.
@@ -199,8 +207,8 @@ halmazonként egy **kis lineáris programmal** (legfeljebb 8 sornál ez is észr
 **Ha nincs sávon belüli megoldás** (⚠), a megoldó ebben a sorrendben dönt:
 1. a zsír–fehérje arány minimuma — kemény feltétel, amíg teljesíthető; ha nem
    teljesíthető, a **hiányzó zsír grammban** ({min} × fehérje − zsír) a lehető legkisebb;
-2. a sávokból való **teljes kilógás grammban** a lehető legkisebb (CH, fehérje, zsír
-   kilógásának összege);
+2. a sávokból való **teljes kilógás grammban** a lehető legkisebb (szénhidrát, fehérje,
+   zsír kilógásának összege);
 3. a lehető **legkevesebb 0 g-ra szoruló** alapanyag;
 4. ezek közül a referenciához legközelebbi (relatív eltérés, mint fent).
 
@@ -244,24 +252,24 @@ látszik „0,0 g"-nak: a legkisebb kiírt kilógás 0,1 g.
 ### 6.4 A két kimenet
 
 Példa (illusztratív számok, nem a valós keret). Keret egy étkezésre:
-**zsír 45–70 g · CH 5–10 g · fehérje 20–25 g · zsír ≥ 2 × fehérje.**
-Tápértékek 100 g-ban, nyersen: tojás Zs 10 · CH 0,7 · Fe 12,6 · brokkoli Zs 0,4 · CH 7 ·
-Fe 2,8 · olaj Zs 100. Alapanyagok: tojás (fehérjeforrás), brokkoli (zöldség), olaj
+**zsír 45–70 g · szénhidrát 5–10 g · fehérje 20–25 g · zsír ≥ 2 × fehérje.**
+Tápértékek 100 g-ban, nyersen: tojás Zs 10 g · SzH 0,7 g · F 12,6 g · brokkoli Zs 0,4 g ·
+SzH 7 g · F 2,8 g · olaj Zs 100 g. Alapanyagok: tojás (fehérjeforrás), brokkoli (zöldség), olaj
 (zsiradék). Nincs előzmény, a referencia a kategória-alapérték: **100 g tojás · 100 g
 brokkoli · 30 g olaj**.
 
-**Sávon belül** (518 kcal · Zs 45,1 · CH 8,0 · Fe 20,1 · arány 2,2 : 1). Csak a tojás mozdul
-érdemben (+37 %), a brokkoli marad, az olaj +1 g:
+**Sávon belül** (518 kcal · Zs 45,1 g · SzH 8,0 g · F 20,1 g · arány 2,2 : 1). Csak a tojás
+mozdul érdemben (+37 %), a brokkoli marad, az olaj +1 g:
 ```
 ✓  137 g tojás · 100 g brokkoli · 31 g olaj (nyersen)
    Minden érték a sávon belül.
    [ Tányér mentése ]         [ Kész ]
 ```
 
-**Legközelebbi elérhető** — a felhasználó rögzítette a tojást 240 g-ra. Eredmény:
-715 kcal · Zs 63,2 · CH 5,0 · Fe 31,6 · arány 2,0 : 1. A megoldó először a kilógást csökkenti: a
-brokkolit addig viszi le, amíg a CH-sáv alja engedi (48 g), az olajat annyira emeli, amennyit
-az arány kér (39 g):
+**Legközelebbi elérhető** — a felhasználó rögzítette a tojást 240 g-ra. Eredmény: 715 kcal ·
+Zs 63,2 g · SzH 5,0 g · F 31,6 g · arány 2,0 : 1. A megoldó először a kilógást csökkenti: a
+brokkolit addig viszi le, amíg a szénhidrátsáv alja engedi (48 g), az olajat annyira emeli,
+amennyit az arány kér (39 g):
 ```
 ⚠  240 g tojás 🔒 · 48 g brokkoli · 39 g olaj (nyersen)
    Fehérje: 6,6 g-mal a sáv fölött.
@@ -450,7 +458,7 @@ A „Bevezető újra" csak a túrát indítja újra; a már látott tippeket nem
 | A kerekítés kiléptet, ±2 g sem segít | ⚠, a szöveg a kerekítést nevezi meg okként (6.3). |
 | Minden alapanyag rögzítve | Nem old meg, kiértékel: hol tart a sávokhoz képest, ✓/⚠ címsorral, a Kész és a mentés helye alatta. |
 | A 9. alapanyag | Nem kerül fel: „Egy tányéron legfeljebb 8 alapanyag lehet." |
-| Saját alapanyag értelmetlen tápértékkel | Ellenőrzés: 100 g-ban a zsír+CH+fehérje nem haladhatja meg a 100 g-ot. |
+| Saját alapanyag értelmetlen tápértékkel | Ellenőrzés: 100 g-ban a zsír+szénhidrát+fehérje nem haladhatja meg a 100 g-ot. |
 | Lehetetlen keret (alsó > felső, vagy a zsírsáv teteje < {min} × fehérjesáv alja) | Nem menti. Megnevezi a hibás sort. |
 | Gyanúsan alacsony vagy szűk keret (6.1 helykitöltő küszöbei) | A termék nem hajtja végre szó nélkül. Egyszer visszakérdez; igen után elfogadja. |
 | A makrók sávon belül, a kcal nem | ✓ marad, alatta egy sor: „Kalória: {n} kcal-lal a sáv {fölött / alatt}." A megoldó előbb kcal-ban is megfelelő megoldást keres (6.1). |
@@ -506,7 +514,7 @@ szándékos frissítéssel mozdítható.
 **Lezárva v0.7-ben:** a szénhidrát kezelése a meglévő sávos matekkal rendben van — a
 felhasználóval átbeszélve, nem kell változtatni rajta.
 
-**Lezárva v0.8-ban:** a CH a papíron tartomány (alsó és felső határ) · az arány
+**Lezárva v0.8-ban:** a szénhidrát a papíron tartomány (alsó és felső határ) · az arány
 legalább 2 g zsír / 1 g fehérje, kemény alsó korlát · a keret rögzített, nem félévente változik · v1-ben 40–60
 alapanyag · a minimum 3 alapanyagba a rögzítettek is beleszámítanak · a gabonaköret és
 a gyümölcs kategória megmarad · a 0 g-ra szoruló alapanyag ⚠, sávon belül is · a
@@ -708,8 +716,13 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 | 2026-11-15 | **Az iOS-tipp minden iOS-böngészőben** (az alkalmazásba építettek kivételével), **és az első Kereten is** | iOS 16.4 óta minden böngésző a kezdőképernyőre tud tenni; a kezdőképernyőre tett app üres adatokkal indul |
 | 2026-11-21 | **Interaktív bevezető (6.8):** vezetett első tányér mintatányéron a saját Kerettel, hat lépés, amit a felhasználó csinál meg; `Kihagyom`, újraindítás a Keretről; meglévő felhasználóknál egyszer magától indul; hat egyszeri helyi tipp; a túrán kiemelés, a tippek nem takarnak | a felhasználó döntései (interjú, backlog E14); az app eddig semmit nem magyarázott el, a külső tesztelők nem ismerik |
 | 2026-11-28 | **A makrók sorrendje mindenhol: kalória, zsír, szénhidrát, fehérje**; a Keret kalóriasora „Kalória (nem kötelező)"; a makrósor elején a tányér kalóriája, kcal-sáv nélkül is | alfa-visszajelzés: a felhasználó papírja és megszokása ezt a sorrendet követi; elöl álló kalóriánál a puszta súgó nem elég, hogy üresen hagyható |
+| 2026-11-29 | **Mértékegységek és rövidítések:** kiírva „kcal" és „g" (minden makró-érték után), felolvasva „kilokalória" és „gramm" (a ⚠ sorokban és a kalóriasorban is; az előnézetek és listák nem); rövidítések Zs, SzH, F (a CH és a Fe helyett) | a felhasználó döntései: a makrósorból hiányzott a „g", a felolvasás vegyes volt; az SzH és az F a magyar szóból jön |
 
 ## Javítások
+
+- **v1.7 (2026-11-29):** 6.1: új szabály a rövidítésekről (Zs, SzH, F) és a mértékegységekről
+  (kiírva „kcal", „g"; felolvasva „kilokalória", „gramm"); 6.1, 6.3, 6.4, 7. és a lezárt kérdések: a „CH" és a
+  „Fe" kiírva vagy az új rövidítéssel, a 6.4 példa értékei „g"-vel; döntésnapló-sor.
 
 - **v1.6 (2026-11-28):** 6.1: a makrók megjelenítési sorrendje kalória, zsír, szénhidrát,
   fehérje, és a kalóriasor neve „Kalória (nem kötelező)"; a makrósor elején a tányér
