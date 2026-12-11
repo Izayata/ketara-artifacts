@@ -1,9 +1,9 @@
-# Ketara — Fejlesztési backlog (alfa) v0.6
+# Ketara — Fejlesztési backlog (alfa) v0.7
 
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
-*Alapja: PRD v1.7, Folyamatok és képernyők v0.23, UX-terv v0.14, Tech terv v0.8.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes)*
+*Alapja: PRD v1.7, Folyamatok és képernyők v0.23, UX-terv v0.15, Tech terv v0.8.*
+*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes; új S13.3 — a `+ Új tányér` gomb alakja, és kész: ketara-app PR #20)*
 
 ---
 
@@ -712,16 +712,16 @@ Tech 14./9.*
     ⚠ sorok, a dokumentumok (pl. a PRD 6.4 holtverseny-sorrendje „SzH · F · Zs" lesz, maga a
     sorrend nem változik), és a `macroForms` rövid alakjai a `hu.ts`-ben. A felolvasott szöveg
     továbbra is a teljes szót mondja.
-- [ ] **S13.3 — A `+ Új tányér` gomb akkora, mint a többi gomb** (UX 7.; F 6.3) ·
+- [x] **S13.3 — A `+ Új tányér` gomb akkora, mint a többi gomb** (UX 7.; F 6.3) ·
   *Kész, ha:* a Tányérjaim képernyőn a `+ Új tányér` a többi teljes szélességű gombbal azonos
   alakú (legalább 50 px magas, a szövegéhez igazodik), közvetlenül a lista vagy az üres állapot
   szövege alatt áll, és nem tölti ki a képernyő maradék részét; mentett tányérral és anélkül,
   360 és 320 px-en, 100%-os és 200%-os betűvel is (e2e). *Forrás: alfa-visszajelzés,
   2026-12-11 (az üres Tányérjaim képernyőn a gomb a képernyő nagy részét lefedte).*
-  - [ ] T13.3.1 A gomb nem nyúlik meg a képernyő oszlopában (mint a többi képernyő teljes
+  - [x] T13.3.1 A gomb nem nyúlik meg a képernyő oszlopában (mint a többi képernyő teljes
     szélességű gombja); a színe marad: üres listánál másodlagos, mentett tányérnál elsődleges
     (komponensteszt).
-  - [ ] T13.3.2 e2e: mentett tányérral és anélkül, 360 px 100% és 200%, 320 px 100% és 200%: a
+  - [x] T13.3.2 e2e: mentett tányérral és anélkül, 360 px 100% és 200%, 320 px 100% és 200%: a
     gomb nem magasabb a szövegénél (legalább 50 px), közvetlenül a lista vagy a szöveg alatt
     áll (csak az oszlop térköze van köztük), és nincs vízszintes görgetés.
 
