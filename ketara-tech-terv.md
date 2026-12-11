@@ -2,7 +2,7 @@
 
 *Élő dokumentum. Helyben frissül, ahogy a döntések megszületnek.*
 *Alapja: PRD v1.7, Folyamatok és képernyők v0.23, UX-terv v0.14, prototípus v1.1.*
-*Utolsó frissítés: 2026-11-15 (2. betűtípus: rendszerbetű; 8.1 a megoldó workerje is előre gyorsítótárban, a ketara-app PR #14 szerint; 8.3: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15; 2026-11-21: 5.4, 7.2, 7.6, 14.: interaktív bevezető, backlog E14; 2026-11-28: alapja frissítve, S13.1 a tech tervet nem érinti; 2026-11-29: alapja frissítve, S13.2 a tech tervet nem érinti)*
+*Utolsó frissítés: 2026-11-15 (2. betűtípus: rendszerbetű; 8.1 a megoldó workerje is előre gyorsítótárban, a ketara-app PR #14 szerint; 8.3: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15; 2026-11-21: 5.4, 7.2, 7.6, 14.: interaktív bevezető, backlog E14; 2026-11-28: alapja frissítve, S13.1 a tech tervet nem érinti; 2026-11-29: alapja frissítve, S13.2 a tech tervet nem érinti; 2026-12-11: 7.2, 7.6: az E14 kódjának eltérései, ketara-app PR #19)*
 
 ---
 
@@ -324,7 +324,9 @@ type StoredState = {
 használta már az appot), annál a `tipsSeen` az 1., 2. és 3. tippet már tartalmazza; a 4–6.
 megmarad. Az üres kezdőállapot (új felhasználó) `tourDone: false`, `tipsSeen: []`. A
 sérült-adat szabály (fent) rájuk is áll: a nem logikai `tourDone` `true` lesz
-(inkább maradjon el a túra, mint hogy újra és újra induljon), a `tipsSeen`-ből kiesik minden
+(inkább maradjon el a túra, mint hogy újra és újra induljon); a **hiányzó** `tourDone` viszont,
+mint minden hiányzó mező, az üres állapot értékét kapja (`false`), hogy egy nem olvasható
+rekord helyén is új felhasználó, túrával induljon (ketara-app PR #19), a `tipsSeen`-ből kiesik minden
 ismeretlen vagy nem szöveges elem, és az ismétlődések is.
 
 - **Időbélyegek:** a „legutóbb használt" értékek és a tányérok azt is tárolják, mikor
@@ -451,7 +453,10 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
   memóriában fut, semmit nem ír a `tourDone: true`-n túl).
 - **A Keret a túra közben megváltozik** (másik fülről, `storage` esemény): a túra véget ér,
   mint a `Kihagyom`, mert a mintatányér, a jelölt és a beírandó gramm a régi Kerethez készült.
-- **Mintatányér-választás:** `src/domain/tour.ts`, tiszta, szinkron függvény a Keretből, a
+- **Mintatányér-választás:** `src/state/tour.ts` (`chooseTourPlate`; a kódban a `state`
+  rétegben, mert a `computePlateView` kell hozzá; a tiszta segédek, `tourPinGrams` és
+  `tourWarnFits`, a `src/domain/tour.ts`-ben vannak, ketara-app PR #19), tiszta, szinkron
+  függvény a Keretből, a
   `config.json` jelöltjeiből és a rögzített referenciákból (fent). Minden próbát a
   **`computePlateView`**-val számol, ugyanazzal, amit a képernyő mutat, így a feltételek a
   megjelenő szövegre vonatkoznak. A túra indulásakor egyszer fut, a workerben, egy **külön

@@ -3,7 +3,7 @@
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
 *Alapja: PRD v1.7, Folyamatok és képernyők v0.23, UX-terv v0.14, Tech terv v0.8.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.)*
+*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19)*
 
 ---
 
@@ -729,16 +729,30 @@ saját Keretével, a végén eldobva; hat lépés, mindegyiket a felhasználó c
 buborékon `Kihagyom`, újraindítás a Keret aljáról; a meglévő felhasználóknál frissítés után
 egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem takaró buborék.*
 
-- [ ] **S14.1 — A túra állapota és tárolása** · *Kész, ha:* a túra a megfelelő pillanatban
+*Kész (S14.1–S14.5, T14.6.1): ketara-app PR #19 (hat független átnézés után). Az S14.6 a
+T14.6.2-re (👤 a szövegek átnézése a saját telefonon) vár. Eltérések:*
+- *A mintatányér-választás (`chooseTourPlate`) a `src/state/tour.ts`-ben van, mert a
+  `computePlateView` kell hozzá; a tiszta segédek a `src/domain/tour.ts`-ben (Tech 7.6).*
+- *A `config.json` a tojás mögött két tartalék jelöltet is ad: csirkemell–brokkoli–olaj és
+  lazac–cukkini–olaj.*
+- *A tippek a lap folyamában ülnek a célelem mellett (nem lebegő rétegen), így semmit nem
+  takarnak, és nagy betűnél is elférnek.*
+- *Sérült adat: a hiányzó `ui.tourDone` `false` (mint minden hiányzó mező); csak a nem logikai
+  érték lesz `true` (Tech 7.2).*
+- *Ha a buborék sem a célelem fölé, sem alá nem fér, és a célelem nem gördíthető, a nagyobb
+  oldalra kerül, és belül görög (UX 8.3). A 3. lépésben, amíg a mező hibasora látszik, a
+  kiemelés a mezőt és a hibasort együtt fogja körbe (a felhasználó döntése, 2026-12-11).*
+
+- [x] **S14.1 — A túra állapota és tárolása** · *Kész, ha:* a túra a megfelelő pillanatban
   indul, kihagyva vagy végigjárva nem jön vissza magától, és a felhasználó tányérja érintetlen
   marad; tesztekkel.
-  - [ ] T14.1.1 Séma v2 (Tech 7.2): `ui.tourDone`, `ui.tipsSeen`; migráció v1 → v2, amely
+  - [x] T14.1.1 Séma v2 (Tech 7.2): `ui.tourDone`, `ui.tipsSeen`; migráció v1 → v2, amely
     **mindenkinél** `tourDone: false`-t állít (így a meglévő felhasználóknál is egyszer
     elindul), és akinek van mentett tányérja vagy „legutóbb használt" értéke, annál az 1–3.
     tippet látottnak jelöli. Migrációs tesztek valódi v1-es mintákkal (üres és használt).
     Sérült adat (`sanitize.ts`): a nem logikai `tourDone` `true` lesz; a `tipsSeen`-ből kiesnek
     az ismeretlen azonosítók és az ismétlődések.
-  - [ ] T14.1.2 Indulás: új felhasználónál a Keret első mentése után (a gyanús-érték kérdésnél
+  - [x] T14.1.2 Indulás: új felhasználónál a Keret első mentése után (a gyanús-érték kérdésnél
         az `Igen, így van` után); meglévőnél, ha van Keret és `tourDone: false`, a következő
         megnyitáskor a Tányéron. Ha az app másik útvonalon nyílik (`#/tanyerjaim`, `#/keret`),
         a túra akkor indul, amikor a felhasználó először a Tányérra ér. A Keret nélküli állapot
@@ -754,7 +768,7 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
         ezért ilyenkor is egyszer el kell indulnia); egyszer elindult túra után a visszavonás
         már nem indítja újra; v1-es adat, törlés a Tányérjaimban, a Tányéron 5 mp-en belül
         nyitott választó → a sáv lezárulásakor nincs túra, a lap bezárása után egyszer elindul.
-  - [ ] T14.1.3 A mintatányér csak memóriában (Tech 7.6): új, nem tárolt `tour` mező az
+  - [x] T14.1.3 A mintatányér csak memóriában (Tech 7.6): új, nem tárolt `tour` mező az
         app-állapotban és egy `tourReducer` burkoló kimerítő, három csoportos listával: a
         tányér-műveleteket (`addRows`, `removeRow`, `pin`, `unpin`, `unpinAll`, `swap`) a
         `tour.plate`-en futtatja, a `refs`-et visszateszi, az `addRows` után a sorokat a jelölt
@@ -772,21 +786,21 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
         változik, a `refs` megmarad; az `external` átjut (értékben más Keret esetén a túra
         zárul, ugyanaz a Keret új objektumként érkezve nem zárja); a tiltottak az állapotot nem
         változtatják.
-  - [ ] T14.1.4 Megszakítás: újratöltés a 3. lépés közepén → a felhasználó saját tányérja nyílik,
+  - [x] T14.1.4 Megszakítás: újratöltés a 3. lépés közepén → a felhasználó saját tányérja nyílik,
     túra nem indul (teszt).
-  - [ ] T14.1.5 Két fül (Tech 7.3): az A fül túrája közben megnyitott B fül nem indít túrát, és a
+  - [x] T14.1.5 Két fül (Tech 7.3): az A fül túrája közben megnyitott B fül nem indít túrát, és a
     felhasználó tányérját mutatja (teszt). Ha a Keret a túra közben a másik fülön megváltozik, a
     túra véget ér, mint a `Kihagyom`.
-- [ ] **S14.2 — A mintatányér** · *Kész, ha:* bármely érvényes Kerethez és „legutóbb
+- [x] **S14.2 — A mintatányér** · *Kész, ha:* bármely érvényes Kerethez és „legutóbb
   használt" értékekhez determinisztikusan kiválasztható a mintatányér és a rögzítendő gramm,
   vagy tudható, hogy a rövid túra jön; egység- és tulajdonság-alapú tesztekkel.
-  - [ ] T14.2.1 `config.json`: `tour.candidates` — mintatányér-jelöltek sorrendben (az első:
+  - [x] T14.2.1 `config.json`: `tour.candidates` — mintatányér-jelöltek sorrendben (az első:
     `tojas`, `brokkoli`, `olaj`), mindegyikben egy rögzítendő fehérjeforrással. A
     `pnpm validate-data` ellenőrzi: minden id létezik és nincs kivezetve; egy jelölt három id-ja
     különböző; a rögzítendő id a három egyike, és az alapanyagnak van fehérjéje. Mivel a
     `validateConfig` nem látja az alapanyaglistát, ehhez a szkriptben egy új, a két fájlt
     együtt néző ellenőrzés kell (`src/data/validate.ts`), tesztekkel minden hibaesetre.
-  - [ ] T14.2.2 `src/domain/tour.ts` (Tech 7.6; tiszta, szinkron, a `computePlateView`-val és
+  - [x] T14.2.2 `src/domain/tour.ts` (Tech 7.6; tiszta, szinkron, a `computePlateView`-val és
     a rögzített referenciákkal): az első jelölt, amelyre (a) rögzítés nélkül ✓, és (b) a
     fehérjeforrás a kiszámolt grammal rögzítve olyan ⚠-t ad, amelynek ⚠-sorai között nincs
     arány-, 0 g- és kerekítés-sor (a kcal-sor megengedett), az első sor a fehérje „fölött"
@@ -794,10 +808,10 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     a legkisebb 10-zel osztható érték, amellyel az alapanyag egyedül legalább 3 g-mal a
     fehérjesáv teteje fölé visz; ha ez nagyobb a beírható maximumnál (`MAX_TYPED_GRAMS`), a
     jelölt kiesik. A workerben külön üzenettípus és külön várakozó hely futtatja.
-  - [ ] T14.2.3 Ha egyik jelölt sem felel meg: **rövid túra** (1., 2. és 6. lépés, 1–3-ig
+  - [x] T14.2.3 Ha egyik jelölt sem felel meg: **rövid túra** (1., 2. és 6. lépés, 1–3-ig
     számozva) mindig az **első** jelölt három alapanyagával, rögzítés nélkül; a 2. lépés
     buboréka azt magyarázza, ami a képernyőn van (✓ vagy ⚠).
-  - [ ] T14.2.4 Tesztek, kézi esetek: a PRD 6.4 példakerete (étkezésenként Zs 45–70 g,
+  - [x] T14.2.4 Tesztek, kézi esetek: a PRD 6.4 példakerete (étkezésenként Zs 45–70 g,
     SzH 5–10 g, F 20–25 g; a jelölt a tojás, a rögzítés grammja a fenti szabályból); szűk
     zsírsáv (pl. Zs 45–52 g, F 20–25 g), amelynél a zsír vezetne → következő jelölt vagy rövid
     túra; 0 g-hoz közeli szénhidrát-alsó határ, amelynél a rögzítés „0 g-ra szorult" sort adna → elutasítva; kcal-sáv,
@@ -808,19 +822,19 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     fehérjeforrás fehérjéje egyedül legalább 3 g-mal a sáv teteje fölött van, 10 g-mal
     kevesebbel viszont nem; rövid túránál a tányér az első jelölt. A fő szálas tartalék
     (worker nélkül, worker-hibánál) ugyanazt választja, mint a worker.
-- [ ] **S14.3 — Kiemelés és buborék** · *Kész, ha:* a túra kiemelése és a tippek buboréka
+- [x] **S14.3 — Kiemelés és buborék** · *Kész, ha:* a túra kiemelése és a tippek buboréka
   320 px-en 200%-os betűvel, képernyőolvasóval és rendszer-visszalépéssel is használható.
-  - [ ] T14.3.1 Kiemelés (UX 8.3, Tech 7.6 UI-réteg): a képernyő elsötétül, csak a következő
+  - [x] T14.3.1 Kiemelés (UX 8.3, Tech 7.6 UI-réteg): a képernyő elsötétül, csak a következő
     célelem világos és koppintható; a célelem ős-láncán a testvérek `inert`-ek. A túra rétege
     `data-modal-keep`, a nyitott lap fölött. A buborék a célelem fölött vagy alatt; ha nincs
     helye (billentyűzet, 320 px 200%-kal), a látható terület tetejére dokkol, és a célelem
     a látható részbe gördül. A túra a saját `inert`-jeit maga tartja nyilván, és lapnyitás,
     -zárás és lépésváltás után újraszámolja; teszt: a választó bezárása után a 2. lépés
     céleleme koppintható.
-  - [ ] T14.3.2 Fókusz és felolvasás: lépésváltáskor a fókusz a buborék szövegére kerül; a
+  - [x] T14.3.2 Fókusz és felolvasás: lépésváltáskor a fókusz a buborék szövegére kerül; a
     buborék neve „Bevezető, {n}. lépés a {m}-ból" (rövid túrán m = 3). `Kihagyom` minden
     lépésen elérhető, a záró lépés kivételével.
-  - [ ] T14.3.3 Rendszer-visszalépés (Tech 7.6): a túra induláskor saját history-réteget tesz
+  - [x] T14.3.3 Rendszer-visszalépés (Tech 7.6): a túra induláskor saját history-réteget tesz
     le (`openLayer`). Nyitott lapnál (csak az 1. lépésben, a választó) a vissza a lapot zárja,
     a már kipipált tételek lekerülnek a mintatányérról, és a túra az 1. lépés elejére áll (a
     `+ Alapanyag`-ra mutat); lap nélkül a túra rétegét veszi le, ami a túrát zárja, mint a
@@ -828,65 +842,65 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     másik fülről változik), előbb a lap zárul a saját záró függvényével, utána a túra rétege.
     Teszt: `Kihagyom` nyitott választónál → a lap zárva, a felhasználó tányérja változatlan,
     és egy vissza nem lép ki az appból.
-  - [ ] T14.3.4 Mozgás: `prefers-reduced-motion` mellett nincs áttűnés. Az iOS-tipp és a
+  - [x] T14.3.4 Mozgás: `prefers-reduced-motion` mellett nincs áttűnés. Az iOS-tipp és a
     mentés-hiba sávja a túra alatt rejtve, utána a helyükön.
-  - [ ] T14.3.5 Tipp-buborék: nem modális, nem sötétít, `Értem` gombbal; a célelem mellett,
+  - [x] T14.3.5 Tipp-buborék: nem modális, nem sötétít, `Értem` gombbal; a célelem mellett,
     a gombokat nem takarja; képernyőolvasónak „Tipp" nevű régió (mint az iOS-tippé). A célelem
     rétegében jelenik meg (a 4. tipp a választó lapján belül), hogy nyitott lapnál se legyen
     `inert` (Tech 7.6 UI-réteg); teszt: a 4. tipp `Értem`-je nyitott választónál működik.
-- [ ] **S14.4 — A hat lépés** (F 3., UX 8.3) · *Kész, ha:* üres böngészőben a Keret → túra →
+- [x] **S14.4 — A hat lépés** (F 3., UX 8.3) · *Kész, ha:* üres böngészőben a Keret → túra →
   üres Tányér út, a kihagyás és a Keretről újraindítás végigmegy (e2e, Pixel 7 és iPhone 14).
-  - [ ] T14.4.1 1. lépés: `+ Alapanyag` → a választó tetején egy „Bevezető" sor a három
+  - [x] T14.4.1 1. lépés: `+ Alapanyag` → a választó tetején egy „Bevezető" sor a három
     tétellel; csak ezek koppinthatók, a `Hozzáadás` gomb csak mind a három pipa után
     (`Hozzáadás (3)`) válik élővé. Amíg a mintatányér-választás fut, a sor nem látszik (Tech 7.6).
-  - [ ] T14.4.2 2. lépés: grammok, ✓, makrósor; buborék `Tovább` gombbal.
-  - [ ] T14.4.3 3. lépés: a fehérjeforrás grammjába a kiszámolt érték beírása (rögzít). A túra
+  - [x] T14.4.2 2. lépés: grammok, ✓, makrósor; buborék `Tovább` gombbal.
+  - [x] T14.4.3 3. lépés: a fehérjeforrás grammjába a kiszámolt érték beírása (rögzít). A túra
     céleleme csak a gramm-mező; a rögzítő ikon a túra alatt nem koppintható. A túra
     akkor lép tovább, ha bármely beírt értékkel olyan ⚠ jön, amely a T14.2.2 (b) feltételét
     teljesíti. ✓ esetén a buborék többet kér; más ⚠ esetén (pl. a zsír vezet) a megadott
     számot kéri újra (F 7.).
-  - [ ] T14.4.4 4. lépés: a ⚠ panel magyarázata (címsor, ok, előzetes); `Tovább`.
-  - [ ] T14.4.5 5. lépés: `{Alapanyag} feloldása` → ✓.
-  - [ ] T14.4.6 6. lépés: záró buborék, `Kezdjük` → a mintatányér eltűnik, és a felhasználó
+  - [x] T14.4.4 4. lépés: a ⚠ panel magyarázata (címsor, ok, előzetes); `Tovább`.
+  - [x] T14.4.5 5. lépés: `{Alapanyag} feloldása` → ✓.
+  - [x] T14.4.6 6. lépés: záró buborék, `Kezdjük` → a mintatányér eltűnik, és a felhasználó
     saját tányérja látszik (első indításkor üres Tányér).
-  - [ ] T14.4.7 A Keret alján `Bevezető újra` szöveges gomb: a Tányérra lép és elindítja a
+  - [x] T14.4.7 A Keret alján `Bevezető újra` szöveges gomb: a Tányérra lép és elindítja a
     túrát (kérdés nélkül: a felhasználó tányérja nem változik). Csak mentett Kerettel aktív:
     amíg a mezők eltérnek a mentettől, vagy amíg egy visszavonás-sáv látszik, halvány és nem
     koppintható. A tippeket nem állítja vissza. Teszt: nyitott visszavonás-sávnál a gomb nem
     indít, a sáv eltűnése után igen.
-  - [ ] T14.4.8 Playwright: teljes túra; kihagyás az 1. és a 4. lépésnél; újraindítás meglévő
+  - [x] T14.4.8 Playwright: teljes túra; kihagyás az 1. és a 4. lépésnél; újraindítás meglévő
     tányérral (a tányér utána ott van); meglévő felhasználó v1-es adattal (egyszer indul); rövid
     túra; újratöltés túra közben (T14.1.4).
-  - [ ] T14.4.9 A meglévő e2e-k átállítása: a seedek (`e2e/home.spec.ts`, `custom.spec.ts`,
+  - [x] T14.4.9 A meglévő e2e-k átállítása: a seedek (`e2e/home.spec.ts`, `custom.spec.ts`,
     `pwa.spec.ts`) `schemaVersion: 2`-re, `ui.tourDone: true`-val és minden tipp-azonosítóval a
     `tipsSeen`-ben (a v1-es seedben a migráció visszaállítaná a `tourDone`-t). A seed nélküli
     első indítás tesztje (T6.3.3) és a Tech 6.4 e2e-je `Kihagyom`-mal lép át a túrán; egy teszt
     végigmegy rajta. Egy kifejezetten v1-es seed marad a „meglévő felhasználó" tesztnek.
-- [ ] **S14.5 — Helyi tippek** (UX 8.4) · *Kész, ha:* a hat tipp mindegyike az első alkalomkor,
+- [x] **S14.5 — Helyi tippek** (UX 8.4) · *Kész, ha:* a hat tipp mindegyike az első alkalomkor,
   egyszer jelenik meg, a túra alatt soha, és egyszerre legfeljebb egy; tesztekkel.
-  - [ ] T14.5.1 Tipp-motor: `ui.tipsSeen` (tipp-azonosítók); egyszerre egy, ha több esedékes,
+  - [x] T14.5.1 Tipp-motor: `ui.tipsSeen` (tipp-azonosítók); egyszerre egy, ha több esedékes,
     a lista sorrendjében az első; látottnak számít `Értem`-re vagy ha a felhasználó a
     célelemet használja.
-  - [ ] T14.5.2 Tipp 1 — sor-műveletek: az első saját ✓ tányérnál az első sor nevén.
-  - [ ] T14.5.3 Tipp 2 — mentés: ✓ új, nem `Kész`-elt tányéron a `Tányér mentése` gombon, az
+  - [x] T14.5.2 Tipp 1 — sor-műveletek: az első saját ✓ tányérnál az első sor nevén.
+  - [x] T14.5.3 Tipp 2 — mentés: ✓ új, nem `Kész`-elt tányéron a `Tányér mentése` gombon, az
     1. tipp után, amíg nincs mentett tányér és a „legutóbb használt" üres (ezt csak a `Kész`
     és a mentés tölti, így ez jelzi, hogy még egyik sem volt). Ha a feltétel már nem áll, a
     tipp látottnak számít (akkor is, ha meg sem jelent).
-  - [ ] T14.5.4 Tipp 3 — mentett tányér: az első Tányérjaimból megnyitott tányérnál a fejléc
+  - [x] T14.5.4 Tipp 3 — mentett tányér: az első Tányérjaimból megnyitott tányérnál a fejléc
     alatti sornál.
-  - [ ] T14.5.5 Tipp 4 — saját alapanyag: a választóban az első „Nincs ilyen a listában"
+  - [x] T14.5.5 Tipp 4 — saját alapanyag: a választóban az első „Nincs ilyen a listában"
     esetnél a `+ Saját alapanyag` gomb mellett.
-  - [ ] T14.5.6 Tipp 5 — ⚠ rögzítés nélkül: az első olyannál, ahol van elsődleges gomb, azon.
+  - [x] T14.5.6 Tipp 5 — ⚠ rögzítés nélkül: az első olyannál, ahol van elsődleges gomb, azon.
     Ha nincs (pl. 8 alapanyagnál `full` vagy `deadEnd` súgóval), a tipp nem jelenik meg, és
     nem számít látottnak.
-  - [ ] T14.5.7 Tipp 6 — több rögzítés: az első ⚠-nál legalább két rögzítéssel, az
+  - [x] T14.5.7 Tipp 6 — több rögzítés: az első ⚠-nál legalább két rögzítéssel, az
     elsődleges feloldó gombon (`{Alapanyag} feloldása`), amely mindig a panel alján látszik.
-  - [ ] T14.5.8 Tesztek: egység a motorra (sorrend, egyszer, túra alatt nem, a 2. tipp
+  - [x] T14.5.8 Tesztek: egység a motorra (sorrend, egyszer, túra alatt nem, a 2. tipp
     feltétele, az 5. tipp elsődleges gomb nélkül); e2e mind a hat tippre (a seedek a
     `tipsSeen`-nel olcsóvá teszik).
 - [ ] **S14.6 — Szövegek** · *Kész, ha:* a túra és a tippek szövegei a `src/texts/hu.ts`-ben
   vannak, a Folyamatok 7. táblázatával egyezően.
-  - [ ] T14.6.1 A túra, a rövid túra, a `Bevezető újra` és a hat tipp szövegei (F 7.). Az
+  - [x] T14.6.1 A túra, a rövid túra, a `Bevezető újra` és a hat tipp szövegei (F 7.). Az
     S13.2 szabálya szerint (kiírva „g", felolvasva „gramm"): a túra 3. lépésének három
     szövege a beírandó számot felolvasva „{n} gramm, nyersen" alakban mondja, a 4. tipp
     „100 grammra"; a többi túra- és tippszövegben nincs mértékegység. A makrók a túra
