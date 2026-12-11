@@ -423,7 +423,7 @@ Nincs találat esetén: *„Nincs ilyen a listában. Felviszed sajátként?"* �
 ### 6.2 Saját alapanyag
 
 ```
-┌─ Saját alapanyag ──────── ✕ ────┐
+┌─ Saját alapanyag ────────────────┐
 │ Név                              │
 │ [ Anyu túrója                  ] │
 │                                  │

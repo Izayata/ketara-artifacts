@@ -2,7 +2,7 @@
 
 *Élő dokumentum. Helyben frissül, ahogy a döntések megszületnek.*
 *Alapja: PRD v1.7, Folyamatok és képernyők v0.24, UX-terv v0.16, prototípus v1.1.*
-*Utolsó frissítés: 2026-11-15 (2. betűtípus: rendszerbetű; 8.1 a megoldó workerje is előre gyorsítótárban, a ketara-app PR #14 szerint; 8.3: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15; 2026-11-21: 5.4, 7.2, 7.6, 14.: interaktív bevezető, backlog E14; 2026-11-28: alapja frissítve, S13.1 a tech tervet nem érinti; 2026-11-29: alapja frissítve, S13.2 a tech tervet nem érinti; 2026-12-11: 7.2, 7.6: az E14 kódjának eltérései, ketara-app PR #19)*
+*Utolsó frissítés: 2026-11-15 (2. betűtípus: rendszerbetű; 8.1 a megoldó workerje is előre gyorsítótárban, a ketara-app PR #14 szerint; 8.3: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15; 2026-11-21: 5.4, 7.2, 7.6, 14.: interaktív bevezető, backlog E14; 2026-11-28: alapja frissítve, S13.1 a tech tervet nem érinti; 2026-11-29: alapja frissítve, S13.2 a tech tervet nem érinti; 2026-12-11: 7.2, 7.6: az E14 kódjának eltérései, ketara-app PR #19; 2026-12-12: alapja frissítve, S13.4 a tech tervet nem érinti)*
 
 ---
 

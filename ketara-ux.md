@@ -20,7 +20,9 @@ kötelező)"-nek jelöli, és a makrósor elejére a tányér kalóriáját tesz
 PRD 6.1, backlog S13.1). A v0.14 (2026-11-29) minden látható makró-érték után kiírja a „g"-t,
 a rövidítéseket Zs, SzH, F-re cseréli, és a képernyőolvasónak „gramm"-ot és
 „kilokalória"-t mond (3., 4.4, 6., 9.; PRD 6.1, backlog S13.2). A v0.15 (2026-12-11) a
-Tányérjaim `+ Új tányér` gombját a többi gomb alakjára hozza (7.; backlog S13.3).
+Tányérjaim `+ Új tányér` gombját a többi gomb alakjára hozza (7.; backlog S13.3). A v0.16
+(2026-12-12) nevet ad a fő képernyőnek, „Tányér-kalkulátor", kis címként a fejléc fölött, és a
+lapok vissza gombja ezt mondja a „Vissza" helyett (3., 4.1; backlog S13.4).
 Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
 
 ---
@@ -91,8 +93,8 @@ Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
 
 - **Nincs alsó tabsor.** Két felső szintű cél van (Tányér, Tányérjaim), a Keret ritka.
   A tabsor helyet venne el a ⚠ panel elől, amely a termék fő állapota.
-- A **Tányér** mindig a gyökér. A Tányérjaim és a Keret teljes képernyős lap, vissza
-  gombbal; a választó, a sor-műveletek, a csere és a mentés alsó lap.
+- A **Tányér** mindig a gyökér. A Tányérjaim, a Keret és a Saját alapanyag teljes képernyős
+  lap, vissza gombbal; a választó, a sor-műveletek, a csere és a mentés alsó lap.
 - **Nevek.** A fő képernyő neve **Tányér-kalkulátor** (a dokumentumokban röviden Tányér). Kis,
   halvány címként a fejléc fölött áll, mindig látszik (nem a fő elem, de a vissza gomb erre
   mutat). A Tányérjaim, a Keret és a Saját alapanyag vissza gombja „‹ Tányér-kalkulátor", nem
@@ -497,4 +499,6 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
 - A 2026-11-28-i makró-sorrend (kalória, zsír, szénhidrát, fehérje; „Kalória (nem kötelező)";
   kcal a makrósor elején, backlog S13.1) sincs benne: a prototípus a régi sorrendet mutatja.
   Az elfogadott v1.1-es állapot marad; a mérvadó az app és ez a terv. A 2026-11-29-i „g" a
-  makró-értékek után és a Zs, SzH, F rövidítés (backlog S13.2) szintén nincs benne.
+  makró-értékek után és a Zs, SzH, F rövidítés (backlog S13.2) szintén nincs benne. A
+  2026-12-12-i „Tányér-kalkulátor" cím és vissza gomb (backlog S13.4) sincs benne: a
+  prototípusban nincs cím, és a lapokon „Vissza" áll.
