@@ -1,7 +1,7 @@
 # Ketara — Tech terv (alfa) v0.8
 
 *Élő dokumentum. Helyben frissül, ahogy a döntések megszületnek.*
-*Alapja: PRD v1.7, Folyamatok és képernyők v0.22, UX-terv v0.14, prototípus v1.1.*
+*Alapja: PRD v1.7, Folyamatok és képernyők v0.23, UX-terv v0.14, prototípus v1.1.*
 *Utolsó frissítés: 2026-11-15 (2. betűtípus: rendszerbetű; 8.1 a megoldó workerje is előre gyorsítótárban, a ketara-app PR #14 szerint; 8.3: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15; 2026-11-21: 5.4, 7.2, 7.6, 14.: interaktív bevezető, backlog E14; 2026-11-28: alapja frissítve, S13.1 a tech tervet nem érinti; 2026-11-29: alapja frissítve, S13.2 a tech tervet nem érinti)*
 
 ---

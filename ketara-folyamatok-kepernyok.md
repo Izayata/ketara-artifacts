@@ -1,7 +1,7 @@
-# Ketara — Folyamatok és képernyők v0.22
+# Ketara — Folyamatok és képernyők v0.23
 
 *Kísérőanyag a PRD v1.7-hez. Minden döntés onnan származik.*
-*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1; 2026-11-29: 5.1–5.4, 6.4 drótvázai, 6.2, 7.: „g" minden makró-érték után, rövidítések Zs, SzH, F, felolvasott „gramm" és „kilokalória", PRD 6.1; 2026-12-11: 6.4 drótváz és 7.: az „Egy étkezésre" blokk soronként egy értékkel)*
+*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1; 2026-11-29: 5.1–5.4, 6.4 drótvázai, 6.2, 7.: „g" minden makró-érték után, rövidítések Zs, SzH, F, felolvasott „gramm" és „kilokalória", PRD 6.1; 2026-12-11: 6.4 drótváz és 7.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 előtt: 6.4 drótváz és szöveg: `Bevezető újra`; 7.: a túra 3. lépésének és a 4. tippnek felolvasott változata „gramm"-mal, S13.2)*
 
 ---
 
@@ -516,10 +516,11 @@ névmező alatt *„Már van ilyen nevű tányér."*, és a mentés addig nem ak
 │ ──────────────────────────────── │
 │ A Ketara számol, nem tanácsot ad.│
 │ Nem helyettesíti a dietetikust.  │
+│ Bevezető újra                    │
 └──────────────────────────────────┘
 ```
 
-**Figyelmeztetés.** A Keret alján, a Mentés gomb után, egy sorban (PRD 6.7).
+**Figyelmeztetés.** A Keret alján, a Mentés gomb után, egy sorban (PRD 6.7). Alatta, később megnyitott Kereten, a `Bevezető újra` szöveges gomb (UX 8.1, PRD 6.8).
 
 Az „Egy étkezésre ez jön ki” blokk a lényeg. **Nem beviteli mező, hanem visszajelzés** — ő négy éve tudja
 fejből, mennyi jön ki egy étkezésre, és itt azonnal látja, hogy jól értettük-e a papírt.
@@ -659,6 +660,7 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Túra 3. | Ha egy alapanyagból pontosan annyit akarsz, amennyit te mondasz, írd be a grammját. {Alapanyag}: koppints a grammjára, és írd be: {n} g (nyersen). |
 | Túra 3., ha még ✓ | Ez még belefér. Írj be többet: {n} g (nyersen). |
 | Túra 3., ha más ⚠ jön | Ezzel más jön ki, mint amit meg akarok mutatni. Írd be pontosan ezt: {n} g (nyersen). |
+| Túra 3., felolvasva (a fenti három) | ugyanaz, de a beírandó szám „{n} gramm, nyersen" (pl. „… írd be: 230 gramm, nyersen.") |
 | Túra 4. | A beírt gramm rögzít: a lakat mutatja, ezt a Ketara nem mozdítja. Ezzel a rögzítéssel nem jön ki: a panel megmondja, mi lóg ki, miért, és mi lenne, ha feloldanád. — Tovább |
 | Túra 5. | Oldd fel a rögzítést ezzel a gombbal: {Alapanyag} feloldása. |
 | Túra 6. | A makrók és az arány újra rendben. Ennyi az alap. Ez csak minta volt, eltüntetem. A Keret alján bármikor újranézheted. — Kezdjük |
@@ -668,6 +670,7 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Tipp 2 — mentés | Ha gyakran eszed, mentsd el. Legközelebb a mai célra újraszámolva nyílik. — Értem |
 | Tipp 3 — mentett tányér | A mentett tányér mindig a mai célra számolódik újra. — Értem |
 | Tipp 4 — saját alapanyag | A csomagolás 100 g-ra (nyersen) vonatkozó adatai kellenek: zsír, szénhidrát, fehérje. — Értem |
+| Tipp 4, felolvasva | A csomagolás 100 grammra (nyersen) vonatkozó adatai kellenek: zsír, szénhidrát, fehérje. |
 | Tipp 5 — ⚠ rögzítés nélkül | Ez a lépés segít a legtöbbet. — Értem |
 | Tipp 6 — több rögzítés (az elsődleges feloldó gombon) | Elég, ha egyet feloldasz. Ha az sem segít, oldd fel mindet. — Értem |
 | Tipp buborékának neve (képernyőolvasó) | Tipp |
@@ -681,8 +684,8 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 
 **Rövidítések és mértékegységek (PRD 6.1, 2026-11-29).** A makrók rövid alakja **Zs, SzH, F**.
 Kiírva „kcal" és „g" — minden makró-érték után ott a „g". Felolvasva a teljes szó,
-„kilokalória" és „gramm": a külön felolvasott szövegekben (fent „Felolvasva"), és a ⚠ sorok, a
-kalóriasor, a rögzítés oka és a mentés lap ⚠ sora felolvasott változatában. Az előnézetek
+„kilokalória" és „gramm": a külön felolvasott szövegekben (fent „Felolvasva"), és a ⚠ sorok, a kalóriasor, a rögzítés oka, a mentés lap ⚠ sora, a túra 3. lépése és a 4. tipp
+felolvasott változatában. Az előnézetek
 („Ha feloldod…") és a listák úgy szólnak, ahogy kiírva állnak.
 
 Minden szöveg tegező, kijelentő, és **megmondja a következő lépést.** Nincs „Hiba
