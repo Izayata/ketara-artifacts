@@ -315,7 +315,10 @@ alul.
   gomb mindig látszik, hosszú nyomás nincs (ketara-app PR #11). Visszavonás után a fókusz a
   visszaállított tányéron van.
 - Üres állapot: a Folyamatok 6.3 szövege.
-- `+ Új tányér`: üres Tányér (ugyanaz a figyelmeztetés, ha van nem mentett munka).
+- `+ Új tányér`: üres Tányér (ugyanaz a figyelmeztetés, ha van nem mentett munka). Közönséges
+  teljes szélességű gomb (9.) közvetlenül a lista vagy az üres állapot szövege alatt: csak
+  akkora magas, amekkora a szövegének kell (legalább 50 px), nem tölti ki a képernyő alját
+  (S13.3).
 
 ---
 
