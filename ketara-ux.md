@@ -1,8 +1,8 @@
 # Ketara — UX-terv v0.14
 
-*Kísérőanyag a PRD v1.7-hez és a Folyamatok és képernyők v0.22-höz. A viselkedést azok
+*Kísérőanyag a PRD v1.7-hez és a Folyamatok és képernyők v0.23-höz. A viselkedést azok
 rögzítik; ez a dokumentum azt írja le, **hogyan érzi és kezeli** a felhasználó.*
-*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; 2026-11-29: 3., 4.4, 6., 9., 10., 11.: „g" a makró-értékek után, Zs, SzH, F, felolvasott mértékegységek; 2026-12-11: 4.4, 9.: az „Egy étkezésre" blokk soronként egy értékkel)*
+*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; 2026-11-29: 3., 4.4, 6., 9., 10., 11.: „g" a makró-értékek után, Zs, SzH, F, felolvasott mértékegységek; 2026-12-11: 4.4, 9.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 kód: 8.3, a 3. lépés kiemelése a mező hibasorával)*
 
 A v0.1 három nyitott kérdésére a felhasználó 2026-09-27-én válaszolt; a v0.3 a PRD v1.0
 fiókját és nyilvános weboldalát követi (10. fejezet). A v0.4 a PRD v1.1 átnézéséből jövő
@@ -386,7 +386,9 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
   (Tech 7.6: fehérje-címsor, a rögzített alapanyag egymagában az ok, és nincs arány-, 0 g- vagy
   kerekítés-sor). Ha ✓ marad, a buborék többet kér; ha más ⚠ jön
   (pl. a zsír vezet), a megadott számot kéri újra. A mező saját hibaszövegei (pl. 0 g) a
-  szokásos módon jelennek meg.
+  szokásos módon jelennek meg: amíg látszik, a kiemelés a mezőt és alatta a hibasort együtt
+  fogja körbe, és a buborék ettől a dobozkától tér ki (a sor többi része a túra alatt
+  továbbra sem koppintható).
 - **Mentés és Kész a túra alatt** nem koppintható: a mintatányér nem kerül sehova.
 - **Az iOS-tipp és a „nem tudok menteni" sáv** a túra alatt rejtve, utána a helyükön.
 - **Nyitott visszavonás-sáv** („Törölve: … Visszavonás") mellett a túra nem indul el; megvárja,

@@ -1,9 +1,9 @@
-# Ketara — Fejlesztési backlog (alfa) v0.5
+# Ketara — Fejlesztési backlog (alfa) v0.6
 
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
-*Alapja: PRD v1.7, Folyamatok és képernyők v0.22, UX-terv v0.14, Tech terv v0.8.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17)*
+*Alapja: PRD v1.7, Folyamatok és képernyők v0.23, UX-terv v0.14, Tech terv v0.8.*
+*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.)*
 
 ---
 
@@ -886,7 +886,11 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
     `tipsSeen`-nel olcsóvá teszik).
 - [ ] **S14.6 — Szövegek** · *Kész, ha:* a túra és a tippek szövegei a `src/texts/hu.ts`-ben
   vannak, a Folyamatok 7. táblázatával egyezően.
-  - [ ] T14.6.1 A túra, a rövid túra, a `Bevezető újra` és a hat tipp szövegei (F 7.).
+  - [ ] T14.6.1 A túra, a rövid túra, a `Bevezető újra` és a hat tipp szövegei (F 7.). Az
+    S13.2 szabálya szerint (kiírva „g", felolvasva „gramm"): a túra 3. lépésének három
+    szövege a beírandó számot felolvasva „{n} gramm, nyersen" alakban mondja, a 4. tipp
+    „100 grammra"; a többi túra- és tippszövegben nincs mértékegység. A makrók a túra
+    szövegeiben is kalória, zsír, szénhidrát, fehérje sorrendben állnak.
   - [ ] T14.6.2 👤 A szövegek átnézése a saját telefonodon, a túra végigjárásával.
 
 ---
