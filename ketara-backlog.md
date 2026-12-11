@@ -797,10 +797,10 @@ egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem 
   - [ ] T14.2.3 Ha egyik jelölt sem felel meg: **rövid túra** (1., 2. és 6. lépés, 1–3-ig
     számozva) mindig az **első** jelölt három alapanyagával, rögzítés nélkül; a 2. lépés
     buboréka azt magyarázza, ami a képernyőn van (✓ vagy ⚠).
-  - [ ] T14.2.4 Tesztek, kézi esetek: a PRD 6.4 példakerete (étkezésenként Zs 45–70, CH 5–10,
-    Fe 20–25; a jelölt a tojás, a rögzítés grammja a fenti szabályból); szűk zsírsáv (pl.
-    Zs 45–52, Fe 20–25), amelynél a zsír vezetne → következő jelölt vagy rövid túra; 0 g-hoz
-    közeli CH-alsó határ, amelynél a rögzítés „0 g-ra szorult" sort adna → elutasítva; kcal-sáv,
+  - [ ] T14.2.4 Tesztek, kézi esetek: a PRD 6.4 példakerete (étkezésenként Zs 45–70 g,
+    SzH 5–10 g, F 20–25 g; a jelölt a tojás, a rögzítés grammja a fenti szabályból); szűk
+    zsírsáv (pl. Zs 45–52 g, F 20–25 g), amelynél a zsír vezetne → következő jelölt vagy rövid
+    túra; 0 g-hoz közeli szénhidrát-alsó határ, amelynél a rögzítés „0 g-ra szorult" sort adna → elutasítva; kcal-sáv,
     amelynél a ⚠-ban kcal-sor is van → elfogadva. Fast-check véletlen érvényes Keretekkel és
     véletlen „legutóbb használt" értékekkel a jelöltek alapanyagaira, a választótól független
     ellenőrzésekkel: a választás determinisztikus (kétszer futtatva ugyanaz); elfogadott
