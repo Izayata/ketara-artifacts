@@ -693,8 +693,9 @@ Tech 14./9.*
     (ma „g"-t mond).
   - [ ] T13.2.3 Keret, „Egy étkezésre ez jön ki:" blokk: a látható értékek „Zs 40–50 g", a
     kalória „450–550 kcal"; a felolvasott szöveg „gramm" és „kilokalória" (ma „g" és „kcal").
-    Az értékek a makrósor méretével jelennek meg, hogy a leghosszabb („1033–1233 kcal ·") is
-    egy sorban maradjon 320 px-en, 200%-os betűvel.
+    Az értékek a makrósor méretével jelennek meg; a kalória (ha van kcal-sáv) a saját sorában
+    áll, alatta a makrók, hogy a leghosszabb érték („1033–1233 kcal") is egy sorban maradjon
+    320 px-en, 200%-os betűvel.
   - [ ] T13.2.4 A többi felolvasott szöveg (a felhasználó döntése, 2026-11-29: „a külön
     felolvasott helyek + a ⚠ és a kalóriasor"): a Keret és a Saját alapanyag mezőinek
     mértékegysége „(gramm)", „(kilokalória)"; a ⚠ sorok, a kalóriasor, a rögzítés oka és a

@@ -169,7 +169,8 @@ sorba tördelődhet (200%-os betűvel cellánként egy sorba is), de csak a cell
 
 Minden makró-érték után ott a „g" (a felhasználó döntése, 2026-11-29); a rövidítések Zs, SzH,
 F. Felolvasva: „Zsír 45,1 gramm" (PRD 6.1). A cél-sáv és a Keret „Egy étkezésre" blokkja
-ugyanígy tördelődik.
+ugyanígy tördelődik; az „Egy étkezésre" blokkban a kalória (ha van kcal-sáv) a saját sorában
+áll, alatta a makrók („500–600 kcal" / „Zs 45–70 g · SzH 5–10 g · F 20–25 g").
 
 Elöl a tányér kalóriája (4/4/9, egész kcal), **mindig**, akkor is, ha a Keretben nincs
 kcal-sáv (a felhasználó kérése, 2026-11-28); felolvasva „518 kilokalória". Sávon kívüli érték
