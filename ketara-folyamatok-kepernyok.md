@@ -627,7 +627,7 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Keret, kcal-sáv fölött | Ha a papíron van. |
 | Keret, a kcal-sáv neve | Kalória (nem kötelező) |
 | Keret, élő cél | Egy étkezésre ez jön ki: |
-| Keret, élő cél értékei (kiírva) | {a–b} kcal · Zs {a–b} g · SzH {a–b} g · F {a–b} g (a kcal csak kcal-sávval; amíg egy sáv hiányos: „Zs – g") |
+| Keret, élő cél értékei (kiírva) | {a–b} kcal — saját sorban, csak kcal-sávval; alatta: Zs {a–b} g · SzH {a–b} g · F {a–b} g (amíg egy sáv hiányos: „Zs – g") |
 | Felolvasva: élő cél értékei | Kalória {a–b} kilokalória, Zsír {a–b} gramm, Szénhidrát {a–b} gramm, Fehérje {a–b} gramm (hiányos sávnál: „{Sáv} még nincs") |
 | Felolvasva: Keret mezői | {Sáv}, alsó határ (kilokalória / gramm) · {Sáv}, felső határ (kilokalória / gramm) |
 | Felolvasva: Saját alapanyag mezői | Zsír (gramm) · Szénhidrát (gramm) · Fehérje (gramm) |
