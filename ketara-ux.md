@@ -316,9 +316,9 @@ alul.
   visszaállított tányéron van.
 - Üres állapot: a Folyamatok 6.3 szövege.
 - `+ Új tányér`: üres Tányér (ugyanaz a figyelmeztetés, ha van nem mentett munka). Közönséges
-  teljes szélességű gomb, mint a Keret `Mentés` gombja, közvetlenül a lista vagy az üres állapot szövege alatt: csak
-  akkora magas, amekkora a szövegének kell (legalább 50 px), nem tölti ki a képernyő alját
-  (S13.3).
+  teljes szélességű gomb, mint a Keret `Mentés` gombja, közvetlenül a lista vagy az üres
+  állapot szövege alatt: csak akkora magas, amekkora a szövegének kell (legalább 50 px), nem
+  tölti ki a képernyő alját (S13.3).
 
 ---
 
