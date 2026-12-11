@@ -712,16 +712,18 @@ Tech 14./9.*
     ⚠ sorok, a dokumentumok (pl. a PRD 6.4 holtverseny-sorrendje „SzH · F · Zs" lesz, maga a
     sorrend nem változik), és a `macroForms` rövid alakjai a `hu.ts`-ben. A felolvasott szöveg
     továbbra is a teljes szót mondja.
-- [ ] **S13.3 — A `+ Új tányér` gomb akkora, mint a többi gomb** (UX 7., 9.; F 6.3) ·
+- [ ] **S13.3 — A `+ Új tányér` gomb akkora, mint a többi gomb** (UX 7.; F 6.3) ·
   *Kész, ha:* a Tányérjaim képernyőn a `+ Új tányér` a többi teljes szélességű gombbal azonos
   alakú (legalább 50 px magas, a szövegéhez igazodik), közvetlenül a lista vagy az üres állapot
   szövege alatt áll, és nem tölti ki a képernyő maradék részét; mentett tányérral és anélkül,
   360 és 320 px-en, 100%-os és 200%-os betűvel is (e2e). *Forrás: alfa-visszajelzés,
   2026-12-11 (az üres Tányérjaim képernyőn a gomb a képernyő nagy részét lefedte).*
   - [ ] T13.3.1 A gomb nem nyúlik meg a képernyő oszlopában (mint a többi képernyő teljes
-    szélességű gombja); a színe marad: üres listánál másodlagos, mentett tányérnál elsődleges.
-  - [ ] T13.3.2 e2e: mentett tányérral és anélkül, 360 px 100%, 320 px 100% és 200%: a gomb
-    nem magasabb a szövegénél (legalább 50 px), és nincs vízszintes görgetés.
+    szélességű gombja); a színe marad: üres listánál másodlagos, mentett tányérnál elsődleges
+    (komponensteszt).
+  - [ ] T13.3.2 e2e: mentett tányérral és anélkül, 360 px 100% és 200%, 320 px 100% és 200%: a
+    gomb nem magasabb a szövegénél (legalább 50 px), közvetlenül a lista vagy a szöveg alatt
+    áll (csak az oszlop térköze van köztük), és nincs vízszintes görgetés.
 
 ---
 
