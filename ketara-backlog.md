@@ -3,7 +3,7 @@
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
 *Alapja: PRD v1.7, Folyamatok és képernyők v0.23, UX-terv v0.14, Tech terv v0.8.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19)*
+*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes)*
 
 ---
 
@@ -729,8 +729,8 @@ saját Keretével, a végén eldobva; hat lépés, mindegyiket a felhasználó c
 buborékon `Kihagyom`, újraindítás a Keret aljáról; a meglévő felhasználóknál frissítés után
 egyszer magától indul; mind a hat tipp; a túrán kiemelés, a tippeknél nem takaró buborék.*
 
-*Kész (S14.1–S14.5, T14.6.1): ketara-app PR #19 (hat független átnézés után). Az S14.6 a
-T14.6.2-re (👤 a szövegek átnézése a saját telefonon) vár. Eltérések:*
+*Kész: ketara-app PR #19 (hat független átnézés után); a T14.6.2-t (👤 a szövegek a saját
+telefonon) a felhasználó 2026-12-11-én rendben találta. Eltérések:*
 - *A mintatányér-választás (`chooseTourPlate`) a `src/state/tour.ts`-ben van, mert a
   `computePlateView` kell hozzá; a tiszta segédek a `src/domain/tour.ts`-ben (Tech 7.6).*
 - *A `config.json` a tojás mögött két tartalék jelöltet is ad: csirkemell–brokkoli–olaj és
@@ -898,14 +898,14 @@ T14.6.2-re (👤 a szövegek átnézése a saját telefonon) vár. Eltérések:*
   - [x] T14.5.8 Tesztek: egység a motorra (sorrend, egyszer, túra alatt nem, a 2. tipp
     feltétele, az 5. tipp elsődleges gomb nélkül); e2e mind a hat tippre (a seedek a
     `tipsSeen`-nel olcsóvá teszik).
-- [ ] **S14.6 — Szövegek** · *Kész, ha:* a túra és a tippek szövegei a `src/texts/hu.ts`-ben
+- [x] **S14.6 — Szövegek** · *Kész, ha:* a túra és a tippek szövegei a `src/texts/hu.ts`-ben
   vannak, a Folyamatok 7. táblázatával egyezően.
   - [x] T14.6.1 A túra, a rövid túra, a `Bevezető újra` és a hat tipp szövegei (F 7.). Az
     S13.2 szabálya szerint (kiírva „g", felolvasva „gramm"): a túra 3. lépésének három
     szövege a beírandó számot felolvasva „{n} gramm, nyersen" alakban mondja, a 4. tipp
     „100 grammra"; a többi túra- és tippszövegben nincs mértékegység. A makrók a túra
     szövegeiben is kalória, zsír, szénhidrát, fehérje sorrendben állnak.
-  - [ ] T14.6.2 👤 A szövegek átnézése a saját telefonodon, a túra végigjárásával.
+  - [x] T14.6.2 👤 A szövegek átnézése a saját telefonodon, a túra végigjárásával.
 
 ---
 
