@@ -1,9 +1,9 @@
-# Ketara — Fejlesztési backlog (alfa) v0.7
+# Ketara — Fejlesztési backlog (alfa) v0.8
 
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
-*Alapja: PRD v1.7, Folyamatok és képernyők v0.23, UX-terv v0.15, Tech terv v0.8.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes; új S13.3 — a `+ Új tányér` gomb alakja, és kész: ketara-app PR #20)*
+*Alapja: PRD v1.7, Folyamatok és képernyők v0.24, UX-terv v0.16, Tech terv v0.8.*
+*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes; új S13.3 — a `+ Új tányér` gomb alakja, és kész: ketara-app PR #20; 2026-12-12: új S13.4 — a fő képernyő neve, „Tányér-kalkulátor")*
 
 ---
 
@@ -724,6 +724,22 @@ Tech 14./9.*
   - [x] T13.3.2 e2e: mentett tányérral és anélkül, 360 px 100% és 200%, 320 px 100% és 200%: a
     gomb nem magasabb a szövegénél (legalább 50 px), közvetlenül a lista vagy a szöveg alatt
     áll (csak az oszlop térköze van köztük), és nincs vízszintes görgetés.
+- [ ] **S13.4 — A fő képernyő neve „Tányér-kalkulátor", a vissza gomb erre mutat** (UX 3., 4.1;
+  F 4., 5., 7.) · *Kész, ha:* a fő képernyőn a fejléc fölött kis, halvány cím áll:
+  „Tányér-kalkulátor"; a Tányérjaim, a Keret és a Saját alapanyag vissza gombja
+  „‹ Tányér-kalkulátor" (a „Vissza" helyett), a felolvasott neve is ez; 320 px-en, 200%-os
+  betűvel sem vágódik le semmi, és nincs vízszintes görgetés (e2e). *Forrás:
+  alfa-visszajelzés, 2026-12-12 (a „Vissza"-ról nem derült ki, hogy a kalkulátorra visz); a
+  felhasználó döntései: a név a gombon és a fő képernyőn is, kis cím a fejléc fölött.*
+  - [ ] T13.4.1 Fő képernyő: a mai, csak felolvasott „Ketara" `h1` helyett látható `h1`
+    „Tányér-kalkulátor" a fejléc fölött, kicsi, halvány; a fókusz-visszaállítás (`header h1`)
+    továbbra is erre megy. A dokumentum címe (`<title>`) „Ketara" marad.
+  - [ ] T13.4.2 A `ScreenHeader` vissza gombja „‹ Tányér-kalkulátor" (ikon + szöveg) mindhárom
+    lapon; a rendszer vissza gombja ugyanúgy működik. Az első Kereten továbbra sincs vissza gomb.
+  - [ ] T13.4.3 A bevezető (E14) kiemelése és buborékja a cím miatt sem takar és nem csúszik el
+    (a meglévő túra-e2e-k zöldek).
+  - [ ] T13.4.4 Tesztek: komponens (a cím és a gomb neve), e2e: 360 és 320 px, 100% és 200%
+    betű, a fő képernyő és a három lap: nincs levágott szöveg, nincs vízszintes görgetés.
 
 ---
 
@@ -954,3 +970,4 @@ dönteni kell róluk.
 | 2026-11-29 | Új S13.2: kiírva mindenhol „kcal" és „g" (a makró-értékek után is), kimondva „kilokalória" és „gramm"; rövidítések Zs, SzH, F (CH, Fe helyett) | a felhasználó döntései; a makrósorban a „g" hiányzott, a felolvasás vegyes volt |
 | 2026-11-29 | S13.2 felolvasás köre: a külön felolvasott szövegek, a ⚠ sorok és a kalóriasor; az előnézetek és listák nem | a felhasználó döntése (interjú); a ⚠ sor a legfontosabb üzenet, az előnézetek párosítása sok kettőzött szöveget hozna |
 | 2026-12-11 | Új S13.3: a `+ Új tányér` gomb a többi gomb alakját kapja (nem tölti ki a Tányérjaim alját) | alfa-visszajelzés: az üres Tányérjaim képernyőn a gomb a képernyő nagy részét lefedte |
+| 2026-12-12 | Új S13.4: a fő képernyő neve „Tányér-kalkulátor" (kis cím a fejléc fölött), a lapok vissza gombja „‹ Tányér-kalkulátor" | alfa-visszajelzés: a „Vissza" nem mondta meg, hova visz; a felhasználó döntései (a név a gombon és a fő képernyőn is; kis cím a fejléc fölött) |

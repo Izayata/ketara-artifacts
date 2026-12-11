@@ -1,8 +1,8 @@
-# Ketara — UX-terv v0.15
+# Ketara — UX-terv v0.16
 
-*Kísérőanyag a PRD v1.7-hez és a Folyamatok és képernyők v0.23-höz. A viselkedést azok
+*Kísérőanyag a PRD v1.7-hez és a Folyamatok és képernyők v0.24-hez. A viselkedést azok
 rögzítik; ez a dokumentum azt írja le, **hogyan érzi és kezeli** a felhasználó.*
-*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; 2026-11-29: 3., 4.4, 6., 9., 10., 11.: „g" a makró-értékek után, Zs, SzH, F, felolvasott mértékegységek; 2026-12-11: 4.4, 9.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 kód: 8.3, a 3. lépés kiemelése a mező hibasorával; 8.3: a buborék helye, ha a célelem nem gördíthető, PR #19; 7.: a `+ Új tányér` közönséges gomb, nem tölti ki a képernyő alját, S13.3, PR #20)*
+*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; 2026-11-29: 3., 4.4, 6., 9., 10., 11.: „g" a makró-értékek után, Zs, SzH, F, felolvasott mértékegységek; 2026-12-11: 4.4, 9.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 kód: 8.3, a 3. lépés kiemelése a mező hibasorával; 8.3: a buborék helye, ha a célelem nem gördíthető, PR #19; 7.: a `+ Új tányér` közönséges gomb, nem tölti ki a képernyő alját, S13.3, PR #20; 2026-12-12: 3., 4.1: a fő képernyő neve „Tányér-kalkulátor" a fejléc fölött, a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4)*
 
 A v0.1 három nyitott kérdésére a felhasználó 2026-09-27-én válaszolt; a v0.3 a PRD v1.0
 fiókját és nyilvános weboldalát követi (10. fejezet). A v0.4 a PRD v1.1 átnézéséből jövő
@@ -93,6 +93,12 @@ Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
   A tabsor helyet venne el a ⚠ panel elől, amely a termék fő állapota.
 - A **Tányér** mindig a gyökér. A Tányérjaim és a Keret teljes képernyős lap, vissza
   gombbal; a választó, a sor-műveletek, a csere és a mentés alsó lap.
+- **Nevek.** A fő képernyő neve **Tányér-kalkulátor** (a dokumentumokban röviden Tányér). Kis,
+  halvány címként a fejléc fölött áll, mindig látszik (nem a fő elem, de a vissza gomb erre
+  mutat). A Tányérjaim, a Keret és a Saját alapanyag vissza gombja „‹ Tányér-kalkulátor", nem
+  „Vissza": alfa-visszajelzés szerint a „Vissza" nem mondta meg, hova visz. A képernyőolvasó is
+  ezt a nevet mondja. Ha 320 px-en, 200%-os betűvel nem fér a cím mellé, a gomb saját sorba
+  kerül, és tördelődik, nem vágódik le (backlog S13.4).
 - A fejléc bal oldalán **Tányérjaim**, jobb oldalán a **cél-sáv** („Zs 45–70 g · SzH 5–10 g · F 20–25 g"), amely
   koppintásra a Keretet nyitja. A ⚙ ikon csak jelzés, hogy a sáv szerkeszthető.
 
@@ -104,6 +110,7 @@ Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
 
 | Zóna | Tartalom | Megjegyzés |
 |---|---|---|
+| Cím | „Tányér-kalkulátor", kicsi, halvány | a fejléc fölött, mindig (3.) |
 | Fejléc | Tányérjaim · (mentett tányér neve) · cél-sáv | Mentett tányérnál alatta: „{Név} — a mai célra újraszámolva." |
 | Sorok | alapanyagonként egy sor | görgethető, ha sok |
 | + Alapanyag | szöveges gomb a sorok alatt | |
