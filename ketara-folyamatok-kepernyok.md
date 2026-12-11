@@ -684,9 +684,9 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 
 **Rövidítések és mértékegységek (PRD 6.1, 2026-11-29).** A makrók rövid alakja **Zs, SzH, F**.
 Kiírva „kcal" és „g" — minden makró-érték után ott a „g". Felolvasva a teljes szó,
-„kilokalória" és „gramm": a külön felolvasott szövegekben (fent „Felolvasva"), és a ⚠ sorok, a kalóriasor, a rögzítés oka, a mentés lap ⚠ sora, a túra 3. lépése és a 4. tipp
-felolvasott változatában. Az előnézetek
-(„Ha feloldod…") és a listák úgy szólnak, ahogy kiírva állnak.
+„kilokalória" és „gramm": a külön felolvasott szövegekben (fent „Felolvasva"), és a ⚠ sorok, a
+kalóriasor, a rögzítés oka, a mentés lap ⚠ sora, a túra 3. lépése és a 4. tipp felolvasott
+változatában. Az előnézetek („Ha feloldod…") és a listák úgy szólnak, ahogy kiírva állnak.
 
 Minden szöveg tegező, kijelentő, és **megmondja a következő lépést.** Nincs „Hiba
 történt", nincs „Érvénytelen".
