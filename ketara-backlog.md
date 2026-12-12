@@ -768,8 +768,8 @@ Tech 14./9.*
   - [ ] T13.5.5 Tesztek: egység (a `newPlate` nem írja a „legutóbb használt"-at; a régi
     `done: true` egyszer üres tányért ad), komponens (a gomb helye és megjelenése ✓, ⚠,
     kiértékelés és 1–2 alapanyag esetén; a kérdés nem mentett munkánál; Mégse; a fókusz
-    mentés után és a kérdés körül), e2e (az 1. és
-    2. folyamat a `Kész` nélkül; 320 px, 200%); a `Kész`-re épülő meglévő tesztek átírva.
+    mentés után és a kérdés körül), e2e (az 1. és a 2. folyamat a `Kész` nélkül; 320 px,
+    200%); a `Kész`-re épülő meglévő tesztek átírva.
 
 ---
 
