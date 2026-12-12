@@ -1,9 +1,9 @@
-# Ketara — Fejlesztési backlog (alfa) v0.8
+# Ketara — Fejlesztési backlog (alfa) v0.9
 
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
-*Alapja: PRD v1.7, Folyamatok és képernyők v0.24, UX-terv v0.16, Tech terv v0.8.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes; új S13.3 — a `+ Új tányér` gomb alakja, és kész: ketara-app PR #20; 2026-12-12: új S13.4 — a fő képernyő neve, „Tányér-kalkulátor", és kész: ketara-app PR #21)*
+*Alapja: PRD v1.8, Folyamatok és képernyők v0.25, UX-terv v0.17, Tech terv v0.8.*
+*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes; új S13.3 — a `+ Új tányér` gomb alakja, és kész: ketara-app PR #20; 2026-12-12: új S13.4 — a fő képernyő neve, „Tányér-kalkulátor", és kész: ketara-app PR #21; új S13.5 — a „Kész" helyett „+ Új tányér")*
 
 ---
 
@@ -740,6 +740,32 @@ Tech 14./9.*
     (a meglévő túra-e2e-k zöldek).
   - [x] T13.4.4 Tesztek: komponens (a cím és a gomb neve), e2e: 360 és 320 px, 100% és 200%
     betű, a fő képernyő és a három lap: nincs levágott szöveg, nincs vízszintes görgetés.
+- [ ] **S13.5 — A „Kész" helyett „+ Új tányér" a fő képernyőn** (PRD 6.3, 6.5, 6.6, 6.8; F 1.,
+  2., 5., 7.; UX 4.5–4.8, 5., 8.2, 8.3; Tech 7.) · *Kész, ha:* a fő képernyőn nincs „Kész";
+  a helyén, ugyanott és ugyanúgy, `+ Új tányér` áll, amely kiüríti a tányért, nem mentett
+  munkánál előbb a Tányérjaimból ismert kérdéssel; a „legutóbb használt" mennyiségeket csak
+  a mentés írja; a túra és a 2. tipp ennek megfelelően működik; tesztekkel. *Forrás:
+  alfa-visszajelzés, 2026-12-12 (a tesztelő nem értette, mit csinál a „Kész"); a felhasználó
+  döntései: a név „+ Új tányér", nem mentett munkánál kérdés, csak a mentés jegyez meg.*
+  - [ ] T13.5.1 Eredménypanel: a `Kész` helyén `+ Új tányér`, ugyanazzal a megjelenéssel (✓
+    és kiértékelés: elsődleges; ⚠: a panel alján fixen, a mentés helye mellett); az 1–2
+    alapanyagos tányérnál is (a „Még egy alapanyag kell…" sor alatt), üres tányérnál nem. A
+    „Megjegyeztem. Legközelebb ebből indulok." szöveg megszűnik. 320 px-en, 200%-os betűvel
+    sem vágódik le, és nincs vízszintes görgetés.
+  - [ ] T13.5.2 Művelet: ugyanaz, mint a Tányérjaim `+ Új tányér` gombja (`newPlate`); nem
+    mentett munkánál a „A mostani tányér nincs elmentve. Lecseréled?" lap (Lecserélem /
+    Mégse), Mégse után semmi nem változik. Ürítés után a fókusz a képernyő címén
+    („Tányér-kalkulátor").
+  - [ ] T13.5.3 Adat: a `done` művelet megszűnik; a „legutóbb használt" csak mentésre
+    (Tányér mentése, {Név} frissítése, Mentés új néven) frissül. A `CurrentPlate.done` mező
+    marad (nincs séma-változás), az app nem ír `true`-t; a régi adatban talált `done: true`
+    betöltéskor még egyszer üres tányért ad (Tech 7.).
+  - [ ] T13.5.4 Bevezető: az `+ Új tányér` a túra alatt nem koppintható (mint eddig a
+    `Kész`); a 2. tipp az első mentésig jön (PRD 6.8/2), a „Kész"-re utaló feltétel kimarad.
+  - [ ] T13.5.5 Tesztek: egység (a `newPlate` nem írja a „legutóbb használt"-at; a régi
+    `done: true` egyszer üres tányért ad), komponens (a gomb helye és megjelenése ✓, ⚠,
+    kiértékelés és 1–2 alapanyag esetén; a kérdés nem mentett munkánál; Mégse), e2e (az 1. és
+    2. folyamat a `Kész` nélkül; 320 px, 200%); a `Kész`-re épülő meglévő tesztek átírva.
 
 ---
 
@@ -971,3 +997,4 @@ dönteni kell róluk.
 | 2026-11-29 | S13.2 felolvasás köre: a külön felolvasott szövegek, a ⚠ sorok és a kalóriasor; az előnézetek és listák nem | a felhasználó döntése (interjú); a ⚠ sor a legfontosabb üzenet, az előnézetek párosítása sok kettőzött szöveget hozna |
 | 2026-12-11 | Új S13.3: a `+ Új tányér` gomb a többi gomb alakját kapja (nem tölti ki a Tányérjaim alját) | alfa-visszajelzés: az üres Tányérjaim képernyőn a gomb a képernyő nagy részét lefedte |
 | 2026-12-12 | Új S13.4: a fő képernyő neve „Tányér-kalkulátor" (kis cím a fejléc fölött), a lapok vissza gombja „‹ Tányér-kalkulátor" | alfa-visszajelzés: a „Vissza" nem mondta meg, hova visz; a felhasználó döntései (a név a gombon és a fő képernyőn is; kis cím a fejléc fölött) |
+| 2026-12-12 | Új S13.5: a „Kész" helyett „+ Új tányér" a fő képernyőn; a „legutóbb használt" csak mentésre frissül | alfa-visszajelzés: a „Kész" hatása láthatatlan volt; a felhasználó döntései (név, kérdés nem mentett munkánál, csak a mentés jegyez meg) |

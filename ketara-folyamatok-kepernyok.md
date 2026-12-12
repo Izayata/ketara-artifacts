@@ -1,7 +1,7 @@
-# Ketara — Folyamatok és képernyők v0.24
+# Ketara — Folyamatok és képernyők v0.25
 
-*Kísérőanyag a PRD v1.7-hez. Minden döntés onnan származik.*
-*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1; 2026-11-29: 5.1–5.4, 6.4 drótvázai, 6.2, 7.: „g" minden makró-érték után, rövidítések Zs, SzH, F, felolvasott „gramm" és „kilokalória", PRD 6.1; 2026-12-11: 6.4 drótváz és 7.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 előtt: 6.4 drótváz és szöveg: `Bevezető újra`; 7.: a túra 3. lépésének és a 4. tippnek felolvasott változata „gramm"-mal, S13.2; 2026-12-12: 4., 5., 7.: a fő képernyő neve „Tányér-kalkulátor", a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4)*
+*Kísérőanyag a PRD v1.8-hoz. Minden döntés onnan származik.*
+*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1; 2026-11-29: 5.1–5.4, 6.4 drótvázai, 6.2, 7.: „g" minden makró-érték után, rövidítések Zs, SzH, F, felolvasott „gramm" és „kilokalória", PRD 6.1; 2026-12-11: 6.4 drótváz és 7.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 előtt: 6.4 drótváz és szöveg: `Bevezető újra`; 7.: a túra 3. lépésének és a 4. tippnek felolvasott változata „gramm"-mal, S13.2; 2026-12-12: 4., 5., 7.: a fő képernyő neve „Tányér-kalkulátor", a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4; 2026-12-12: 1., 2., 5., 6.1, 7.: a „Kész" helyett „+ Új tányér" a fő képernyőn, PRD 6.5, S13.5)*
 
 ---
 
@@ -56,15 +56,17 @@ flowchart TD
     P --> H
     J --> R{Mit választ?}
     K --> R
-    R -- "Tányér mentése" --> S[Név megadása] --> T
-    R -- "Kész" --> T["Kész: a grammok lesznek<br/>a legutóbb használt mennyiségek"]
+    R -- "Tányér mentése" --> S[Név megadása] --> T["Mentve: a grammok lesznek<br/>a legutóbb használt mennyiségek"]
+    R -- "+ Új tányér" --> U{"Van nem mentett munka?"}
+    U -- igen --> V["Lecseréled?<br/>Lecserélem / Mégse"] --> W[Üres tányér]
+    U -- nem --> W
 ```
 
-**A `Kész` ✓ és ⚠ esetén is ott van, és nem opcionális.** Ő dönti el, mit eszik meg, nem a
-szoftver. Ha elfogadja a 6,6 g túllépést, az app nem áll az útjába — csak egyszer,
-világosan megmondja, mi a helyzet. A `Kész` név nélküli: tányért nem ment, csak megjegyzi a
-grammokat, hogy legközelebb azokból induljon (PRD 6.5). A korábbi `Mentés így` gomb ebbe
-olvadt.
+**Nincs „Kész".** Ő dönti el, mit eszik meg, nem a szoftver: ha elfogadja a 6,6 g túllépést,
+az app nem áll az útjába — csak egyszer, világosan megmondja, mi a helyzet. A grammokat csak
+a mentés jegyzi meg (PRD 6.3); az `+ Új tányér` ✓ és ⚠ esetén is ott van, kiüríti a
+tányért, nem mentett munkánál előbb rákérdez, és semmit nem jegyez meg (PRD 6.5). A korábbi
+„Kész" az alfa-visszajelzés szerint érthetetlen volt: a hatása láthatatlan maradt.
 
 **Rögzítés nélküli ⚠** (PRD 6.4): ha az arány sérül, a zsiradékot ajánlja; különben a
 grammban legnagyobb eltérés dönti el, „kevés" vagy „sok". A segítő kategóriát kategóriánként
@@ -89,8 +91,8 @@ flowchart TD
     H -- "cserél: brokkoli helyett zöldbab" --> D
     H -- nem --> I{"Eltér az összetétel vagy<br/>bármelyik gramm a tárolttól?"}
     I -- igen --> J["Frissítés vagy mentés új néven"]
-    I -- "igen, de Kész<br/>(a tányér nem változik)" --> K
-    I -- nem --> K["Kész"]
+    I -- "igen, de nem frissíti<br/>(a tányér nem változik)" --> K
+    I -- nem --> K["Megeszi; legközelebb<br/>+ Új tányér vagy egy mentett tányér"]
     J --> K
 ```
 
@@ -99,10 +101,10 @@ ismétlődnek pontosan, mert a valóság minden nap más. A tárolt mennyiségek
 meg a megoldónak, milyen összetételt szeret. A mentett tányér rögzítés nélkül nyílik: a
 tegnapi rögzítés tegnapi döntés volt. (Más az **aktuális tányér**: ha főzés közben bezárja
 az appot, újranyitáskor ugyanaz vár rá, a rögzítésekkel együtt. Ez csak az eszközön van, és
-a `Kész` vagy egy új tányér törli — PRD 6.6.)
+csak egy új tányér törli, vagy egy mentett tányér megnyitása váltja le — PRD 6.6.)
 
-Egy megváltozott mentett tányérnál a `Kész` sem kötelez frissítésre: a grammok „legutóbb
-használt" értékek lesznek, a tányér változatlan marad.
+Egy megváltozott mentett tányérnál semmi nem kötelez frissítésre: ha nem frissíti, a tárolt
+tányér és a „legutóbb használt" értékek változatlanok maradnak.
 
 Ez egyben megoldja a korábbi „elavult mentett tányér" veszélyt is: mivel minden megnyitás
 újraszámol, egy javított keret (elgépelés) vagy módosított tápérték automatikusan átüt a
@@ -218,6 +220,7 @@ oldalán érhető el, a cél-sáv a jobb oldalán (UX 3).
 │ ──────────────────────────────── │
 │ Még egy alapanyag kell a         │
 │ számoláshoz.                     │
+│ [ + Új tányér                  ] │
 └──────────────────────────────────┘
 ```
 
@@ -240,7 +243,7 @@ elromlott valami, hanem még nincs kész.
 │ ✓ Minden érték a sávon belül.    │
 │                                  │
 │ [ Tányér mentése               ] │
-│ [ Kész                         ] │
+│ [ + Új tányér                  ] │
 └──────────────────────────────────┘
 ```
 
@@ -260,17 +263,18 @@ tároltaktól:
 │                                  │
 │ [ Csütörtöki csirkés frissítése ]│
 │ [ Mentés új néven              ] │
-│ [ Kész                         ] │
+│ [ + Új tányér                  ] │
 ```
 
 A két mentőgomb akkor jelenik meg, ha **a sorok halmaza** (csere, hozzáadás, törlés) **vagy
 bármelyik kiírt gramm** eltér a tárolttól; a frissítés az összetételt is felülírja. Ha nem
-tér el, nincs mentőgomb, csak a `Kész`. A horgony így csak akkor mozdul, ha ő mozdítja. Nem
+tér el, nincs mentőgomb, csak az `+ Új tányér`. A horgony így csak akkor mozdul, ha ő mozdítja. Nem
 sodródik el csendben, és nem is ragad be véglegesen egy elavult összetételbe.
 
-**`Kész`** mindig ott van: „ezt eszem". Név nélküli, tányért nem ment; a kiírt grammok
-lesznek az alapanyagok „legutóbb használt" mennyiségei (a 0 g-os sor kivételével). Utána rövid
-visszajelzés: *„Megjegyeztem. Legközelebb ebből indulok."*
+**`+ Új tányér`** mindig ott van, amint van legalább egy alapanyag (a 2. folyamatban, 5.2-ben
+is). Kiüríti a tányért; ha nem mentett munka van rajta, előbb a Tányérjaimból ismert kérdés:
+*„A mostani tányér nincs elmentve. Lecseréled?"* (Lecserélem / Mégse). Semmit nem jegyez
+meg: a „legutóbb használt" mennyiségek csak mentéskor frissülnek (PRD 6.3, 6.5).
 
 **Mentéskor a 0 g-os sor kimarad** a tányérból (PRD 6.5); a mentés lapja ezt kiírja:
 *„Kimarad a tányérból, mert 0 g: {Alapanyag}."*
@@ -324,7 +328,7 @@ saját referenciájáról indul, nem a régi grammjáról.
 │                                  │
 │ [ Tojás feloldása ]  [+ Alapanyag]│
 │ [ Tányér mentése               ] │
-│ [ Kész                         ] │
+│ [ + Új tányér                  ] │
 └──────────────────────────────────┘
 ```
 
@@ -335,7 +339,8 @@ Négy dolog, ami itt szándékos:
 - **Az előzetes megmondja, hová vezet a feloldás** — itt a sávba; ha az sem elég, azt
   mondja ki. Enélkül a felhasználó vaktában
   nyomkod, és pontosan azt csinálja, amit ma is: próbálgat 10 percig.
-- **A `Kész` ott van.** Nem rejtjük el, nem kérdezünk rá kétszer.
+- **Az `+ Új tányér` ott van.** A ⚠ nem zsákutca: a tányér így is megehető, és bármikor
+  újrakezdhető. Nem kérdezünk rá kétszer.
 - **A brokkoli 48 g-ra csökken.** A megoldó ⚠ esetén előbb az arányt tartja, aztán a
   kilógást csökkenti (PRD 6.3): a brokkoli is hoz fehérjét, ezért addig megy le, amíg a
   szénhidrátsáv alja engedi. Az olaj annyi, amennyit az arány kér.
@@ -371,13 +376,13 @@ címsor; utána az ok, az előzetes, a gombok.
 │ [ Olaj feloldása ]               │
 │ [ Rögzítések feloldása         ] │
 │ [ Tányér mentése               ] │
-│ [ Kész                         ] │
+│ [ + Új tányér                  ] │
 ```
 
 Ez nem hibaállapot: **kiértékelés.** „Ezt akarom enni — jó lesz?" Legitim kérdés, és a
 termék válaszol rá.
 
-A kiértékelésnek is van ✓/⚠ címsora, és alatta ugyanúgy ott a mentés helye és a `Kész`
+A kiértékelésnek is van ✓/⚠ címsora, és alatta ugyanúgy ott a mentés helye és az `+ Új tányér`
 (PRD 6.2). A makrósor (UX 4.4) itt is látszik.
 
 **Melyik feloldást ajánlja:** a megoldó egyenként kipróbálja mindhárom feloldást. Egyik
@@ -414,7 +419,7 @@ feloldás sem elég. Ha valamelyik egyedül sávba hozna, csak az az egy gomb á
 **Állapotok:** üres kereső (legutóbbiak + kategóriák) · találatok · nincs találat.
 
 A lap több alapanyagot is felvesz egy menetben; alul a gomb: `Hozzáadás (3)` (UX 5). A
-„Legutóbb használt" a `Kész` és a mentések alapján töltődik. Ha a tányéron már 8 alapanyag
+„Legutóbb használt" a mentések alapján töltődik. Ha a tányéron már 8 alapanyag
 van, többet nem enged: *„Egy tányéron legfeljebb 8 alapanyag lehet."*
 
 Nincs találat esetén: *„Nincs ilyen a listában. Felviszed sajátként?"* — és a beírt szöveg
@@ -587,13 +592,11 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Mentés lap, ⚠ | {Makró}: {n,n} g-mal a sáv {fölött / alatt}. — felolvasva: „… {n,n} grammal …" |
 | Mentés lap, 0 g-os sor | Kimarad a tányérból, mert 0 g: {Alapanyag}. |
 | Mentés után | Mentve: {Tányér neve} |
-| Tányérjaim, nem mentett munka | A mostani tányér nincs elmentve. Lecseréled? — Lecserélem / Mégse |
-| Tányérjaim, új | + Új tányér |
+| Tányérjaim és fő képernyő, nem mentett munka | A mostani tányér nincs elmentve. Lecseréled? — Lecserélem / Mégse |
+| Tányérjaim és fő képernyő, új | + Új tányér |
 | Tányér törlése után | Törölve: {Tányér neve}. Visszavonás |
 | Frissítés gomb | {Tányér neve} frissítése |
 | Frissítés után | Frissítve. Legközelebb innen indul. |
-| Kész gomb | Kész |
-| Kész után | Megjegyeztem. Legközelebb ebből indulok. |
 | Foglalt tányérnév | Már van ilyen nevű tányér. |
 | Mentés lap, a mező címkéje | Név |
 | Tányérjaim, „…" gomb (felolvasva) | {Tányér neve}: további lehetőségek |
