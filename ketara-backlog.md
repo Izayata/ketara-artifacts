@@ -1,9 +1,9 @@
-# Ketara — Fejlesztési backlog (alfa) v0.9
+# Ketara — Fejlesztési backlog (alfa) v0.10
 
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
-*Alapja: PRD v1.8, Folyamatok és képernyők v0.25, UX-terv v0.17, Tech terv v0.8.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes; új S13.3 — a `+ Új tányér` gomb alakja, és kész: ketara-app PR #20; 2026-12-12: új S13.4 — a fő képernyő neve, „Tányér-kalkulátor", és kész: ketara-app PR #21; új S13.5 — a „Kész" helyett „+ Új tányér", és kész: ketara-app PR #22)*
+*Alapja: PRD v1.8, Folyamatok és képernyők v0.26, UX-terv v0.18, Tech terv v0.8.*
+*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes; új S13.3 — a `+ Új tányér` gomb alakja, és kész: ketara-app PR #20; 2026-12-12: új S13.4 — a fő képernyő neve, „Tányér-kalkulátor", és kész: ketara-app PR #21; új S13.5 — a „Kész" helyett „+ Új tányér", és kész: ketara-app PR #22; új S13.6 — a cél-sáv felül, egységes fejléc a Tányéron és a Tányérjaimban)*
 
 ---
 
@@ -770,6 +770,31 @@ Tech 14./9.*
     kiértékelés és 1–2 alapanyag esetén; a kérdés nem mentett munkánál; Mégse; a fókusz
     mentés után és a kérdés körül), e2e (az 1. és a 2. folyamat a `Kész` nélkül; 320 px,
     200%); a `Kész`-re épülő meglévő tesztek átírva.
+- [ ] **S13.6 — A cél-sáv felül, a fő képernyő és a Tányérjaim fejléce egyforma** (UX 3., 4.1,
+  7.; F 4., 5., 6.3, 7.) · *Kész, ha:* a fő képernyőn és a Tányérjaimban legfelül, teljes
+  szélességben az „Étkezési cél" sáv áll, a ⚙ a jobb szélén, koppintásra a Keretet nyitja;
+  alatta egy sorban a fő képernyőn a „Tányérjaim" gomb és a félkövér „Tányér-kalkulátor"
+  cím, a Tányérjaimban a „‹ Tányér-kalkulátor" gomb és a „Tányérjaim" cím; a Keret és a
+  Saját alapanyag fejléce nem változik; 320 px-en, 200%-os betűvel sem vágódik le semmi, és
+  nincs vízszintes görgetés (e2e). *Forrás: a felhasználó visszajelzése, 2026-12-12 (a két
+  képernyő fejléce nem volt egységes); a döntést a képernyőképek alapján hozta
+  (`ux/s13-6/` a projektfájlokban).*
+  - [ ] T13.6.1 Közös cél-sáv gomb (a fő képernyő mai gombjából): teljes szélesség, ⚙ a jobb
+    szélen, a felolvasott neve marad („Étkezési cél, Keret: …"); a sáv értékei csak a „·"
+    után törnek. Mentett Keret nélkül nem jelenik meg. A Tányérjaimból a Keret a Tányérjaim
+    helyére nyílik, így a Keret vissza gombja és `Mentés`-e a Tányérra visz (a gomb neve ezt
+    mondja, S13.4).
+  - [ ] T13.6.2 Fő képernyő: a fejléc fölötti kis, halvány cím (S13.4) megszűnik; a
+    „Tányér-kalkulátor" `h1` a Tányérjaim gomb mellé kerül, a lapok címével azonos stílusban.
+    A fókusz-visszaállítás (`header h1`) továbbra is erre megy.
+  - [ ] T13.6.3 Tányérjaim: a `ScreenHeader` fölött ugyanaz a cél-sáv; a Keret és a Saját
+    alapanyag lapon nincs.
+  - [ ] T13.6.4 A bevezető (E14) kiemelései és buborékjai az új fejléc mellett sem takarnak és
+    nem csúsznak el (a meglévő túra-e2e-k zöldek).
+  - [ ] T13.6.5 Tesztek: komponens (a sorrend: cél-sáv, aztán navigáció és cím, mindkét
+    képernyőn; Keret nélkül nincs sáv; a sáv a Keretet nyitja a Tányérjaimból is), e2e: 320
+    és 360 px, 100% és 200%: semmi nem vágódik le, a ⚙ a sáv jobb szélén, nincs vízszintes
+    görgetés.
 
 ---
 
@@ -1002,3 +1027,4 @@ dönteni kell róluk.
 | 2026-12-11 | Új S13.3: a `+ Új tányér` gomb a többi gomb alakját kapja (nem tölti ki a Tányérjaim alját) | alfa-visszajelzés: az üres Tányérjaim képernyőn a gomb a képernyő nagy részét lefedte |
 | 2026-12-12 | Új S13.4: a fő képernyő neve „Tányér-kalkulátor" (kis cím a fejléc fölött), a lapok vissza gombja „‹ Tányér-kalkulátor" | alfa-visszajelzés: a „Vissza" nem mondta meg, hova visz; a felhasználó döntései (a név a gombon és a fő képernyőn is; kis cím a fejléc fölött) |
 | 2026-12-12 | Új S13.5: a „Kész" helyett „+ Új tányér" a fő képernyőn; a „legutóbb használt" csak mentésre frissül | alfa-visszajelzés: a „Kész" hatása láthatatlan volt; a felhasználó döntései (név, kérdés nem mentett munkánál, csak a mentés jegyez meg) |
+| 2026-12-12 | Új S13.6: a cél-sáv felül, teljes szélességben a fő képernyőn és a Tányérjaimban, alatta a navigáció és a cím | a felhasználó visszajelzése: a két képernyő fejléce nem volt egységes; a döntést képernyőképek alapján hozta |
