@@ -1,8 +1,8 @@
-# Ketara — UX-terv v0.18
+# Ketara — UX-terv v0.19
 
-*Kísérőanyag a PRD v1.8-hoz és a Folyamatok és képernyők v0.26-hoz. A viselkedést azok
+*Kísérőanyag a PRD v1.9-hez és a Folyamatok és képernyők v0.27-hez. A viselkedést azok
 rögzítik; ez a dokumentum azt írja le, **hogyan érzi és kezeli** a felhasználó.*
-*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; 2026-11-29: 3., 4.4, 6., 9., 10., 11.: „g" a makró-értékek után, Zs, SzH, F, felolvasott mértékegységek; 2026-12-11: 4.4, 9.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 kód: 8.3, a 3. lépés kiemelése a mező hibasorával; 8.3: a buborék helye, ha a célelem nem gördíthető, PR #19; 7.: a `+ Új tányér` közönséges gomb, nem tölti ki a képernyő alját, S13.3, PR #20; 2026-12-12: 3., 4.1: a fő képernyő neve „Tányér-kalkulátor" a fejléc fölött, a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4; 2026-12-12: 2., 4.5–4.8, 5., 8.2, 8.3, 11.: a „Kész" helyett „+ Új tányér", S13.5; 2026-12-12: 3., 4.1, 7.: a cél-sáv felül, teljes szélességben a fő képernyőn és a Tányérjaimban, alatta a navigációs sor, S13.6)*
+*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; 2026-11-29: 3., 4.4, 6., 9., 10., 11.: „g" a makró-értékek után, Zs, SzH, F, felolvasott mértékegységek; 2026-12-11: 4.4, 9.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 kód: 8.3, a 3. lépés kiemelése a mező hibasorával; 8.3: a buborék helye, ha a célelem nem gördíthető, PR #19; 7.: a `+ Új tányér` közönséges gomb, nem tölti ki a képernyő alját, S13.3, PR #20; 2026-12-12: 3., 4.1: a fő képernyő neve „Tányér-kalkulátor" a fejléc fölött, a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4; 2026-12-12: 2., 4.5–4.8, 5., 8.2, 8.3, 11.: a „Kész" helyett „+ Új tányér", S13.5; 2026-12-12: 3., 4.1, 7.: a cél-sáv felül, teljes szélességben a fő képernyőn és a Tányérjaimban, alatta a navigációs sor, S13.6; 2026-12-12: 8.3: a túra 7. lépése és a kihagyás utáni buborék, S13.7)*
 
 A v0.1 három nyitott kérdésére a felhasználó 2026-09-27-én válaszolt; a v0.3 a PRD v1.0
 fiókját és nyilvános weboldalát követi (10. fejezet). A v0.4 a PRD v1.1 átnézéséből jövő
@@ -26,7 +26,9 @@ lapok vissza gombja ezt mondja a „Vissza" helyett (3., 4.1; backlog S13.4). A 
 (2026-12-12) a „Kész" helyére `+ Új tányér`-t tesz, amely kiüríti a tányért (2., 4.5–4.8, 5.,
 8.2, 8.3; backlog S13.5). A v0.18 (2026-12-12) a cél-sávot a fő képernyő és a Tányérjaim
 tetejére teszi, teljes szélességben, a ⚙-t a jobb szélére; alatta egy sorban a navigáció és a
-képernyő félkövér címe, mindkét képernyőn ugyanúgy (3., 4.1, 7.; backlog S13.6).
+képernyő félkövér címe, mindkét képernyőn ugyanúgy (3., 4.1, 7.; backlog S13.6). A v0.19
+(2026-12-12) a túra végére és a kihagyás után egy buborékot tesz, amely az „Étkezési cél"
+sávra mutat: onnan indítható újra (8.3; backlog S13.7).
 Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
 
 ---
@@ -410,9 +412,20 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
   a nagyobb szabad oldalra kerül, akkora magasan, amekkora ott elfér, és belül görgethető; ha
   egyik oldalon sincs legalább kb. 120 px, a tetejére dokkol (ketara-app PR #19). Tartalma: rövid szöveg, alatta balra a `Kihagyom` (szöveges gomb),
   jobbra, ha a lépés olvasós, a `Tovább` (elsődleges). Cselekvős lépésen (1., 3., 5.) nincs
-  `Tovább`: a túra a mozdulatra lép. A záró lépésen csak a `Kezdjük` van, `Kihagyom` nincs.
-- **Lépésszám** csak képernyőolvasónak („Bevezető, 2. lépés a 6-ból"; a rövid túrán 1–3,
-  „… a 3-ból"); vizuálisan nincs pontsor, hogy a buborék kicsi maradjon.
+  `Tovább`: a túra a mozdulatra lép. Az utolsó (7.) lépésen csak a `Kezdjük` van, `Kihagyom`
+  nincs.
+- **A 7. lépés — hol indítható újra (S13.7):** a 6. lépés (záró szöveg, `Tovább`) után a túra az
+  „Étkezési cél" sávot emeli ki (a fejléc teteje), a buborék alatta: a sávra koppintva nyílik a
+  Keret, és annak alján a `Bevezető újra`. A sáv itt nem koppintható, csak a `Kezdjük`; a
+  mintatányér a `Kezdjük`-re tűnik el.
+- **Kihagyás után:** `Kihagyom`-ra (vagy rendszer-visszalépésre) a túra véget ér, a mintatányér
+  eltűnik, a felhasználó tányérja visszajön; utána ugyanez a buborék, ugyanazzal a kiemeléssel
+  az „Étkezési cél" sávon, de `Értem` gombbal, `Kihagyom` nélkül, és a képernyőolvasó neve csak
+  „Bevezető" (lépésszám nélkül). `Értem` vagy rendszer-visszalépés zárja; a fókusz ezután a
+  képernyő címére kerül. Ha a túra más okból ér véget (a Keret másik fülről változik), nincs
+  buborék. Amíg látszik, tipp nem jön.
+- **Lépésszám** csak képernyőolvasónak („Bevezető, 2. lépés a 7-ből"; a rövid túrán 1–4,
+  „… a 4-ből"); vizuálisan nincs pontsor, hogy a buborék kicsi maradjon.
 - **Fókusz:** lépésváltáskor a buborék szövegére kerül. A rendszer-visszalépés nyitott lapnál
   (csak az 1. lépésben, a választó) a lapot zárja, a már kipipált tételek lekerülnek a
   mintatányérról, és a túra az 1. lépés elejére áll (a `+ Alapanyag`-ra mutat); lap nélkül a

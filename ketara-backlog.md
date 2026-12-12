@@ -1,9 +1,9 @@
-# Ketara — Fejlesztési backlog (alfa) v0.10
+# Ketara — Fejlesztési backlog (alfa) v0.11
 
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
-*Alapja: PRD v1.8, Folyamatok és képernyők v0.26, UX-terv v0.18, Tech terv v0.8.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes; új S13.3 — a `+ Új tányér` gomb alakja, és kész: ketara-app PR #20; 2026-12-12: új S13.4 — a fő képernyő neve, „Tányér-kalkulátor", és kész: ketara-app PR #21; új S13.5 — a „Kész" helyett „+ Új tányér", és kész: ketara-app PR #22; új S13.6 — a cél-sáv felül, egységes fejléc a Tányéron és a Tányérjaimban, és kész: ketara-app PR #23)*
+*Alapja: PRD v1.9, Folyamatok és képernyők v0.27, UX-terv v0.19, Tech terv v0.9.*
+*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes; új S13.3 — a `+ Új tányér` gomb alakja, és kész: ketara-app PR #20; 2026-12-12: új S13.4 — a fő képernyő neve, „Tányér-kalkulátor", és kész: ketara-app PR #21; új S13.5 — a „Kész" helyett „+ Új tányér", és kész: ketara-app PR #22; új S13.6 — a cél-sáv felül, egységes fejléc a Tányéron és a Tányérjaimban, és kész: ketara-app PR #23; új S13.7 — a bevezető megmutatja, hol indítható újra)*
 
 ---
 
@@ -796,6 +796,26 @@ Tech 14./9.*
     és 360 px, 100% és 200%: semmi nem vágódik le, a ⚙ a sáv jobb szélén, nincs vízszintes
     görgetés.
 
+- [ ] **S13.7 — A bevezető megmutatja, hol indítható újra** (PRD 6.8; F 3., 7.; UX 8.3; Tech
+  7.6) · *Kész, ha:* a túra 6. lépése után egy új, utolsó lépés (rövid túrán a 4.) kiemeli az
+  „Étkezési cél" sávot ezzel a szöveggel: „Ha újra megnéznéd ezt a bevezetőt: koppints az Étkezési célra, és a Keret alján ott a Bevezető újra gomb." (`Kezdjük`); a `Kihagyom` (és a
+  rendszer-visszalépés) után a mintatányér eltűnik, és ugyanez a buborék jelenik meg a sávon
+  `Értem` gombbal; tesztekkel. *Forrás: a felhasználó visszajelzése, 2026-12-12 (nem derült
+  ki, hol lehet újrajátszani); a felhasználó döntései: új utolsó lépés kiemeléssel, kihagyáskor
+  is.*
+  - [ ] T13.7.1 Új túralépés (`replay`) az `end` után; a teljes túra 7, a rövid 4 lépés; a
+    lépésszám („… a 7-ből", „… a 4-ből") ehhez igazodik. A 6. lépés gombja `Tovább`, a
+    szövegéből kikerül a „Keret alján" mondat; a 7. lépésen nincs `Kihagyom`.
+  - [ ] T13.7.2 Kihagyás utáni buborék: `Kihagyom` vagy rendszer-visszalépés → a túra véget ér
+    (a mintatányér eltűnik), aztán ugyanaz a kiemelés és szöveg az „Étkezési cél" sávon,
+    `Értem`, lépésszám nélkül („Bevezető"). `Értem` vagy vissza zárja, a fókusz a címre megy.
+    Csak a képernyő állapota (nincs tárolói írás); amíg látszik, tipp nem jön. Ha a túra más
+    okból ér véget (új Keret másik fülről), nincs buborék.
+  - [ ] T13.7.3 Szövegek a Folyamatok 7. szerint (`hu.ts`), felolvasva ugyanígy.
+  - [ ] T13.7.4 Tesztek: komponens (a 7. lépés célja és gombja, a teljes és a rövid túra
+    lépésszáma, a kihagyás utáni buborék és zárása, a fókusz, nincs tipp alatta), e2e (a túra
+    végigjárva és kihagyva, 320 px, 200%: a buborék és a kiemelt sáv nem takarja egymást).
+
 ---
 
 ## E14 — Interaktív bevezető
@@ -1028,3 +1048,4 @@ dönteni kell róluk.
 | 2026-12-12 | Új S13.4: a fő képernyő neve „Tányér-kalkulátor" (kis cím a fejléc fölött), a lapok vissza gombja „‹ Tányér-kalkulátor" | alfa-visszajelzés: a „Vissza" nem mondta meg, hova visz; a felhasználó döntései (a név a gombon és a fő képernyőn is; kis cím a fejléc fölött) |
 | 2026-12-12 | Új S13.5: a „Kész" helyett „+ Új tányér" a fő képernyőn; a „legutóbb használt" csak mentésre frissül | alfa-visszajelzés: a „Kész" hatása láthatatlan volt; a felhasználó döntései (név, kérdés nem mentett munkánál, csak a mentés jegyez meg) |
 | 2026-12-12 | Új S13.6: a cél-sáv felül, teljes szélességben a fő képernyőn és a Tányérjaimban, alatta a navigáció és a cím | a felhasználó visszajelzése: a két képernyő fejléce nem volt egységes; a döntést képernyőképek alapján hozta |
+| 2026-12-12 | Új S13.7: a bevezető végén és kihagyás után egy buborék megmutatja, hol indítható újra (az „Étkezési cél” sávon) | a felhasználó visszajelzése: nem derült ki, hol lehet újrajátszani; a döntései: új utolsó lépés kiemeléssel, kihagyáskor is |
