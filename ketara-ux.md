@@ -102,23 +102,22 @@ Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
   lap, vissza gombbal; a választó, a sor-műveletek, a csere és a mentés alsó lap.
 - **Nevek.** A fő képernyő neve **Tányér-kalkulátor** (a dokumentumokban röviden Tányér). A
   fejléc navigációs sorában félkövér címként áll, a Tányérjaim gomb mellett, ugyanúgy, mint a
-  Tányérjaimban a „Tányérjaim" cím a vissza gomb mellett (S13.6; S13.4-ben még kis, halvány
-  sor volt a fejléc fölött). A Tányérjaim, a Keret és a Saját alapanyag vissza gombja „‹ Tányér-kalkulátor", nem
-  „Vissza": alfa-visszajelzés szerint a „Vissza" nem mondta meg, hova visz. A képernyőolvasó is
-  ezt a nevet mondja. Ha 320 px-en, 200%-os betűvel nem fér a cím mellé, a gomb saját sorba
-  kerül, és tördelődik, nem vágódik le (backlog S13.4).
-- **A fejléc két sora (S13.6).** Felül a **cél-sáv** („Étkezési cél", alatta „Zs 45–70 g ·
-  SzH 5–10 g · F 20–25 g"), teljes szélességben, a ⚙ a jobb szélén; koppintásra a Keretet
-  nyitja. A ⚙ ikon csak jelzés, hogy a sáv szerkeszthető. Alatta a navigációs sor: a fő
-  képernyőn a **Tányérjaim** gomb és a „Tányér-kalkulátor" cím, a Tányérjaimban a „‹
-  Tányér-kalkulátor" gomb és a „Tányérjaim" cím. A két képernyő így egyforma: ugyanott a cél,
-  ugyanott a navigáció és a cím. A cél-sáv a Tányérjaimban is a Keretet nyitja, a Tányérjaim
-  helyére: a Keret „‹ Tányér-kalkulátor" gombja és a `Mentés` így oda visz vissza, ahova a
-  gomb neve mondja, a Tányérra (S13.4). A Keret és a
-  Saját alapanyag fejléce nem változik (a Keretben maga a cél szerkeszthető, a Saját
-  alapanyagnak nincs köze hozzá). Ha nincs mentett Keret, a cél-sáv nem látszik. 320 px-en,
-  200%-os betűvel a sáv értékei csak a „·" után törnek, a navigációs sor elemei egymás alá
-  kerülhetnek, semmi nem vágódik le.
+  Tányérjaimban a „Tányérjaim" cím a vissza gomb mellett (S13.6; S13.4-ben még kis, halvány sor
+  volt a fejléc fölött). A Tányérjaim, a Keret és a Saját alapanyag vissza gombja „‹
+  Tányér-kalkulátor", nem „Vissza": alfa-visszajelzés szerint a „Vissza" nem mondta meg, hova
+  visz. A képernyőolvasó is ezt a nevet mondja. Ha 320 px-en, 200%-os betűvel nem fér a cím
+  mellé, a gomb saját sorba kerül, és tördelődik, nem vágódik le (backlog S13.4).
+- **A fejléc két sora (S13.6).** Felül a **cél-sáv** („Étkezési cél", alatta „Zs 45–70 g · SzH
+  5–10 g · F 20–25 g"), teljes szélességben, a ⚙ a jobb szélén; koppintásra a Keretet nyitja. A
+  ⚙ ikon csak jelzés, hogy a sáv szerkeszthető. Alatta a navigációs sor: a fő képernyőn a
+  **Tányérjaim** gomb és a „Tányér-kalkulátor" cím, a Tányérjaimban a „‹ Tányér-kalkulátor" gomb
+  és a „Tányérjaim" cím. A két képernyő így egyforma: ugyanott a cél, ugyanott a navigáció és a
+  cím. A cél-sáv a Tányérjaimban is a Keretet nyitja, a Tányérjaim helyére: a Keret „‹
+  Tányér-kalkulátor" gombja és a `Mentés` így oda visz vissza, ahova a gomb neve mondja, a
+  Tányérra (S13.4). A Keret és a Saját alapanyag fejléce nem változik (a Keretben maga a cél
+  szerkeszthető, a Saját alapanyagnak nincs köze hozzá). Ha nincs mentett Keret, a cél-sáv nem
+  látszik. 320 px-en, 200%-os betűvel a sáv értékei csak a „·" után törnek, a navigációs sor
+  elemei egymás alá kerülhetnek, semmi nem vágódik le.
 
 ---
 
