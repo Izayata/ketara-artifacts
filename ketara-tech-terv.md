@@ -1,8 +1,8 @@
 # Ketara — Tech terv (alfa) v0.8
 
 *Élő dokumentum. Helyben frissül, ahogy a döntések megszületnek.*
-*Alapja: PRD v1.7, Folyamatok és képernyők v0.24, UX-terv v0.16, prototípus v1.1.*
-*Utolsó frissítés: 2026-11-15 (2. betűtípus: rendszerbetű; 8.1 a megoldó workerje is előre gyorsítótárban, a ketara-app PR #14 szerint; 8.3: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15; 2026-11-21: 5.4, 7.2, 7.6, 14.: interaktív bevezető, backlog E14; 2026-11-28: alapja frissítve, S13.1 a tech tervet nem érinti; 2026-11-29: alapja frissítve, S13.2 a tech tervet nem érinti; 2026-12-11: 7.2, 7.6: az E14 kódjának eltérései, ketara-app PR #19; 2026-12-12: alapja frissítve, S13.4 a tech tervet nem érinti)*
+*Alapja: PRD v1.8, Folyamatok és képernyők v0.25, UX-terv v0.17, prototípus v1.1.*
+*Utolsó frissítés: 2026-11-15 (2. betűtípus: rendszerbetű; 8.1 a megoldó workerje is előre gyorsítótárban, a ketara-app PR #14 szerint; 8.3: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15; 2026-11-21: 5.4, 7.2, 7.6, 14.: interaktív bevezető, backlog E14; 2026-11-28: alapja frissítve, S13.1 a tech tervet nem érinti; 2026-11-29: alapja frissítve, S13.2 a tech tervet nem érinti; 2026-12-11: 7.2, 7.6: az E14 kódjának eltérései, ketara-app PR #19; 2026-12-12: alapja frissítve, S13.4 a tech tervet nem érinti; 2026-12-12: 6.4, 7., 7.6: a „Kész" megszűnik, a `done` csak régi adatból olvasva, S13.5)*
 
 ---
 
@@ -282,12 +282,13 @@ legrosszabb esetet (8 alapanyag, több rögzítés, ⚠). Ha a cél nem teljesü
    Hogy a sorok sorrendjének felcserélése csak a döntetlen-szabály szerint hat, azt
    kézzel választott egységtesztek ellenőrzik (2., backlog T2.2.3 és T2.2.6), nem
    tulajdonság-teszt, mert véletlen tányéron a döntetlen ritka és nehezen jósolható.
-5. **Tartomány:** referencia-forrás sorrendje, „legutóbb használt" frissítése (Kész,
-   mentés; 0 g nem írja felül), Keret-ellenőrzés, saját alapanyag törlése tányérokból,
-   mentett tányér eltérés-vizsgálata.
+5. **Tartomány:** referencia-forrás sorrendje, „legutóbb használt" frissítése (csak mentés;
+   0 g nem írja felül, az új tányér sem), Keret-ellenőrzés, saját alapanyag törlése
+   tányérokból, mentett tányér eltérés-vizsgálata.
 6. **Végponttól végpontig** (Playwright, mobil nézet): első indítás → Keret → a bevezető
    túra (egy teszt végigmegy rajta, a többi `Kihagyom`-mal lép át, backlog T14.4.9) → 3
-   alapanyag → ✓ → Kész → újranyitás; ⚠ rögzítéssel és feloldással; offline újranyitás.
+   alapanyag → ✓ → mentés → `+ Új tányér` → újranyitás; ⚠ rögzítéssel és feloldással;
+   offline újranyitás.
 
 ## 7. Tárolás az eszközön
 
@@ -313,7 +314,7 @@ type StoredState = {
   customIngredients: CustomIngredient[]; // id: "u-" + crypto.randomUUID()
   plates: Plate[];                  // id, név, sorok: { ingredientId, grams }, usedAt
   lastUsed: Record<string, { grams: number; at: number }>; // ingredientId → gramm + mikor
-  currentPlate: CurrentPlate | null;// sorok rögzítéssel, honnan indult, Kész-e
+  currentPlate: CurrentPlate | null;// sorok rögzítéssel, honnan indult, régi Kész-állapot
   ui: { iosInstallHintDismissed: boolean };
 };
 ```
@@ -333,7 +334,9 @@ ismeretlen vagy nem szöveges elem, és az ismétlődések is.
   használták őket utoljára (`at`, `usedAt`, epoch ms). A választó „Legutóbb használt"
   chipjei és a Tányérjaim lista ez alapján rendeződik (UX 5., 7.).
 - **Az aktuális tányér** a sorokat és a rögzítéseket tárolja, a számolt grammokat nem: a
-  megoldó determinisztikus, újraszámolja őket. A `done` jelzi a Kész utáni állapotot (PRD 6.6).
+  megoldó determinisztikus, újraszámolja őket. A `done` a megszűnt Kész utáni állapot (PRD
+  6.6): a séma nem változik, az app már nem ír `true`-t, de a régi adatban talált `done:
+  true` betöltéskor még egyszer üres tányért ad (backlog S13.5).
 - **Sérült adat:** csak a hibás rész esik ki (egy sor, egy tányér, egy bejegyzés); a keret
   egészben marad vagy egészben kiesik. A sérült szöveg felülírás előtt a `ketara-damaged`
   kulcsra másolódik.
@@ -395,7 +398,7 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
     - A túra saját műveleteit (`tourStart` a `tourDone: true` írással, `tourStep`, `tourEnd`)
       maga a burkoló kezeli, nem az `appReducer`; a `tourEnd` a `tour`-t `null`-ra állítja.
   - **Tiltottak** (a túra alatt a felület nem kínálja őket; ha mégis érkeznek, a burkoló
-    változatlanul adja vissza az állapotot): `newPlate`, `openPlate`, `done`, `savePlate`,
+    változatlanul adja vissza az állapotot): `newPlate`, `openPlate`, `savePlate`,
     `updatePlate`, `renamePlate`, `deletePlate`, `addCustomIngredient`,
     `updateCustomIngredient`, `deleteCustomIngredient`, `undo`.
   - Így a felhasználó `currentPlate`-je a tárolóban és az állapotban is érintetlen marad, csak a
