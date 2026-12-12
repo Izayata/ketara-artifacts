@@ -1,7 +1,7 @@
-# Ketara — Folyamatok és képernyők v0.25
+# Ketara — Folyamatok és képernyők v0.26
 
 *Kísérőanyag a PRD v1.8-hoz. Minden döntés onnan származik.*
-*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1; 2026-11-29: 5.1–5.4, 6.4 drótvázai, 6.2, 7.: „g" minden makró-érték után, rövidítések Zs, SzH, F, felolvasott „gramm" és „kilokalória", PRD 6.1; 2026-12-11: 6.4 drótváz és 7.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 előtt: 6.4 drótváz és szöveg: `Bevezető újra`; 7.: a túra 3. lépésének és a 4. tippnek felolvasott változata „gramm"-mal, S13.2; 2026-12-12: 4., 5., 7.: a fő képernyő neve „Tányér-kalkulátor", a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4; 2026-12-12: 1., 2., 5., 6.1, 7.: a „Kész" helyett „+ Új tányér" a fő képernyőn, PRD 6.5, S13.5)*
+*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1; 2026-11-29: 5.1–5.4, 6.4 drótvázai, 6.2, 7.: „g" minden makró-érték után, rövidítések Zs, SzH, F, felolvasott „gramm" és „kilokalória", PRD 6.1; 2026-12-11: 6.4 drótváz és 7.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 előtt: 6.4 drótváz és szöveg: `Bevezető újra`; 7.: a túra 3. lépésének és a 4. tippnek felolvasott változata „gramm"-mal, S13.2; 2026-12-12: 4., 5., 7.: a fő képernyő neve „Tányér-kalkulátor", a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4; 2026-12-12: 1., 2., 5., 6.1, 7.: a „Kész" helyett „+ Új tányér" a fő képernyőn, PRD 6.5, S13.5; 2026-12-12: 4., 6.3, 7.: a cél-sáv felül a Tányéron és a Tányérjaimban, alatta a navigáció és a cím, S13.6)*
 
 ---
 
@@ -173,7 +173,7 @@ egyszer magától indul.
 
 | # | Képernyő | Egy mondatban |
 |---|---|---|
-| 1 | **Tányér-kalkulátor** (röviden: Tányér) | Itt történik minden: alapanyagok, adagok, eredmény, egy képernyőn. A neve kis címként a fejléc fölött áll. |
+| 1 | **Tányér-kalkulátor** (röviden: Tányér) | Itt történik minden: alapanyagok, adagok, eredmény, egy képernyőn. Fejléce, mint a Tányérjaimé: felül a cél-sáv, alatta a Tányérjaim gomb és a „Tányér-kalkulátor" cím. |
 | 2 | **Alapanyag-választó** | Alsó lap: keresés, kategóriák, legutóbbiak. |
 | 3 | **Saját alapanyag** | Név, kategória, 100 g tápérték. |
 | 4 | **Tányérjaim** | Kiindulópontok: mentett alapanyag-kombinációk, megnyitáskor újraszámolva. |
@@ -193,6 +193,7 @@ képernyő, hanem a Tányér és a választó fölötti réteg.
 │ Étkezési cél                  ⚙ │
 │ Zs 45–70 g · SzH 5–10 g ·        │
 │ F 20–25 g                        │
+│ Tányérjaim   Tányér-kalkulátor   │
 │ ──────────────────────────────── │
 │                                  │
 │   Még nincs alapanyag.           │
@@ -205,8 +206,9 @@ képernyő, hanem a Tányér és a választó fölötti réteg.
 └──────────────────────────────────┘
 ```
 
-A nagy `Tányérjaim` gomb **csak az üres tányéron** van. Máskor a Tányérjaim a fejléc bal
-oldalán érhető el, a cél-sáv a jobb oldalán (UX 3).
+A nagy `Tányérjaim` gomb **csak az üres tányéron** van. Máskor a Tányérjaim a fejléc második
+sorában érhető el, a „Tányér-kalkulátor" cím mellett; fölötte, teljes szélességben a cél-sáv,
+a ⚙ a jobb szélén (UX 3; S13.6).
 
 ### 5.2 Alulhatározott (1–2 alapanyag)
 
@@ -214,6 +216,7 @@ oldalán érhető el, a cél-sáv a jobb oldalán (UX 3).
 ┌─ Tányér-kalkulátor ──────────────┐
 │ Zs 45–70 g · SzH 5–10 g ·        │
 │ F 20–25 g                        │
+│ Tányérjaim   Tányér-kalkulátor   │
 │ ──────────────────────────────── │
 │ Tojás                   — g      │
 │ Brokkoli                — g      │
@@ -235,6 +238,7 @@ elromlott valami, hanem még nincs kész.
 ┌─ Tányér-kalkulátor ──────────────┐
 │ Zs 45–70 g · SzH 5–10 g ·        │
 │ F 20–25 g                        │
+│ Tányérjaim   Tányér-kalkulátor   │
 │ ──────────────────────────────── │
 │ Tojás       137 g (nyersen)   ◯  │
 │ Brokkoli    100 g (nyersen)   ◯  │
@@ -310,6 +314,7 @@ saját referenciájáról indul, nem a régi grammjáról.
 ┌─ Tányér-kalkulátor ──────────────┐
 │ Zs 45–70 g · SzH 5–10 g ·        │
 │ F 20–25 g                        │
+│ Tányérjaim   Tányér-kalkulátor   │
 │ ──────────────────────────────── │
 │ Tojás       240 g (nyersen)   🔒 │
 │ Brokkoli     48 g (nyersen)   ◯  │
@@ -473,6 +478,11 @@ sorral maradó megmarad, és hiányos állapotban nyílik (5.2).
 
 ```
 ┌─ Tányérjaim ─────────────────────┐
+│ Étkezési cél                  ⚙ │
+│ Zs 45–70 g · SzH 5–10 g ·        │
+│ F 20–25 g                        │
+│ ‹ Tányér-kalkulátor   Tányérjaim │
+│ ──────────────────────────────── │
 │ Csütörtöki csirkés               │
 │ csirkemell · cukkini · vaj       │
 │                                  │
@@ -552,7 +562,7 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 
 | Hol | Szöveg |
 |---|---|
-| Fő képernyő, cím a fejléc fölött | Tányér-kalkulátor |
+| Fő képernyő, cím a Tányérjaim gomb mellett | Tányér-kalkulátor |
 | Tányérjaim, Keret, Saját alapanyag: vissza gomb | ‹ Tányér-kalkulátor (a felolvasott név is „Tányér-kalkulátor") |
 | Tányér, üres | Még nincs alapanyag. Válassz legalább hármat, és kiszámolom az adagokat. |
 | Tányér, 2 alapanyag | Még egy alapanyag kell a számoláshoz. |
@@ -652,7 +662,7 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Keret, csak egy kcal-határ | Add meg mindkét határt, vagy hagyd üresen mindkettőt. |
 | Keret, étkezésszám | Írj be egy egész számot 1 és 10 között. |
 | Keret, arány ≤ 0 | Írj be egy 0-nál nagyobb számot, például 2-t. |
-| Tányér fejléce, a cél-sáv fölött | Étkezési cél |
+| Tányér és Tányérjaim fejléce, a cél-sáv első sora | Étkezési cél |
 | Tányér fejléce, cél-sáv (kiírva) | Zs {a–b} g · SzH {a–b} g · F {a–b} g |
 | Felolvasva: cél-sáv gombja | Étkezési cél, Keret: Zsír {a–b} gramm, Szénhidrát {a–b} gramm, Fehérje {a–b} gramm |
 | iOS-tipp (Tányér teteje és az első indítás Keretje, egyszer) | Tedd a kezdőképernyőre, különben az iPhone egy hét szünet után törölheti az adataidat. Megosztás → Főképernyőhöz adás. — Értem |
