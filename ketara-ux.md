@@ -417,7 +417,9 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
 - **A 7. lépés — hol indítható újra (S13.7):** a 6. lépés (záró szöveg, `Tovább`) után a túra az
   „Étkezési cél" sávot emeli ki (a fejléc teteje), a buborék alatta: a sávra koppintva nyílik a
   Keret, és annak alján a `Bevezető újra`. A sáv itt nem koppintható, csak a `Kezdjük`; a
-  mintatányér a `Kezdjük`-re tűnik el.
+  mintatányér a `Kezdjük`-re tűnik el. A rendszer-visszalépés ezen a lépésen olyan, mint a
+  `Kezdjük` (a szöveget már látta, nem jön újra). Ha a sáv nem látszik (a lap le van görgetve),
+  a lap a sávhoz görög.
 - **Kihagyás után:** `Kihagyom`-ra (vagy rendszer-visszalépésre) a túra véget ér, a mintatányér
   eltűnik, a felhasználó tányérja visszajön; utána ugyanez a buborék, ugyanazzal a kiemeléssel
   az „Étkezési cél" sávon, de `Értem` gombbal, `Kihagyom` nélkül, és a képernyőolvasó neve csak

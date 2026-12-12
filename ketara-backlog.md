@@ -935,7 +935,7 @@ telefonon) a felhasználó 2026-12-11-én rendben találta. Eltérések:*
     -zárás és lépésváltás után újraszámolja; teszt: a választó bezárása után a 2. lépés
     céleleme koppintható.
   - [x] T14.3.2 Fókusz és felolvasás: lépésváltáskor a fókusz a buborék szövegére kerül; a
-    buborék neve „Bevezető, {n}. lépés a {m}-ból" (rövid túrán m = 3). `Kihagyom` minden
+    buborék neve „Bevezető, {n}. lépés a {m}-ból" (rövid túrán m = 3; S13.7 óta 7 és 4: „a 7-ből", „a 4-ből"). `Kihagyom` minden
     lépésen elérhető, a záró lépés kivételével.
   - [x] T14.3.3 Rendszer-visszalépés (Tech 7.6): a túra induláskor saját history-réteget tesz
     le (`openLayer`). Nyitott lapnál (csak az 1. lépésben, a választó) a vissza a lapot zárja,

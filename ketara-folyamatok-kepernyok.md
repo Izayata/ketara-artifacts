@@ -676,7 +676,7 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | iOS-tipp, képernyőolvasónak (a nyíl helyett) | Tedd a kezdőképernyőre, különben az iPhone egy hét szünet után törölheti az adataidat. Megosztás, majd Főképernyőhöz adás. |
 | iOS-tipp sávjának neve (képernyőolvasó) | Tipp |
 | Túra, minden lépésen (a 7. kivételével) | Kihagyom |
-| Túra, buborék neve (képernyőolvasó) | Bevezető, {n}. lépés a {m}-ból |
+| Túra, buborék neve (képernyőolvasó) | Bevezető, {n}. lépés a {m}-ből/-ból (a szám hangrendje szerint: „a 7-ből”, „a 4-ből”) |
 | Túra 1. (Tányér) | Rakjunk össze egy mintatányért. Koppints a + Alapanyag gombra. |
 | Túra 1. (választó) | Pipáld ki ezt a hármat: {a}, {b}, {c}. Aztán koppints a Hozzáadás gombra. |
 | Túra 1., a választó sorának címe | Bevezető |

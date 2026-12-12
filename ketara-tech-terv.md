@@ -451,8 +451,10 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
   „hol indítható újra" buborék a Tányér képernyő helyi állapota (nem a reducer `tour`-ja, nincs
   tárolói írás): a `tour` már `null`, a felhasználó tányérja látszik, a buborék a túra
   rétegével (`TourLayer`) az „Étkezési cél" sávra mutat, és saját history-réteget tesz le,
-  amelyet az `Értem` vagy a vissza vesz le. A túra más okból (`external` új Kerettel) ért vége
-  után nincs buborék.
+  amelyet az `Értem` vagy a vissza vesz le (a túra rétegének leszedése után nyílik, nem
+  ugyanabban a `popstate`-ben, különben az a pop ezt is levágná). A `replay` lépésen a vissza
+  olyan, mint a `Kezdjük`: nincs utána buborék. A túra más okból (`external` új Kerettel) ért
+  vége után sincs buborék.
 - **Bezárás a túra közben:** mivel a `tourDone` már `true`, újranyitáskor nem indul túra, és a
   felhasználó tányérja ott van, ahol hagyta. Ez a kihagyással egyenértékű.
 - **Két fül (7.3):** a másik fül a `storage` eseményből vagy betöltéskor `tourDone: true`-t
