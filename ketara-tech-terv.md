@@ -1,8 +1,8 @@
-# Ketara — Tech terv (alfa) v0.8
+# Ketara — Tech terv (alfa) v0.9
 
 *Élő dokumentum. Helyben frissül, ahogy a döntések megszületnek.*
-*Alapja: PRD v1.8, Folyamatok és képernyők v0.26, UX-terv v0.18, prototípus v1.1.*
-*Utolsó frissítés: 2026-11-15 (2. betűtípus: rendszerbetű; 8.1 a megoldó workerje is előre gyorsítótárban, a ketara-app PR #14 szerint; 8.3: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15; 2026-11-21: 5.4, 7.2, 7.6, 14.: interaktív bevezető, backlog E14; 2026-11-28: alapja frissítve, S13.1 a tech tervet nem érinti; 2026-11-29: alapja frissítve, S13.2 a tech tervet nem érinti; 2026-12-11: 7.2, 7.6: az E14 kódjának eltérései, ketara-app PR #19; 2026-12-12: alapja frissítve, S13.4 a tech tervet nem érinti; 2026-12-12: 6.4, 7., 7.6: a „Kész" megszűnik, a `done` csak régi adatból olvasva, S13.5)*
+*Alapja: PRD v1.9, Folyamatok és képernyők v0.27, UX-terv v0.19, prototípus v1.1.*
+*Utolsó frissítés: 2026-12-12 (7.6: a túra 7. lépése, `replay`, és a kihagyás utáni buborék, S13.7). Előtte 2026-11-15 (2. betűtípus: rendszerbetű; 8.1 a megoldó workerje is előre gyorsítótárban, a ketara-app PR #14 szerint; 8.3: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15; 2026-11-21: 5.4, 7.2, 7.6, 14.: interaktív bevezető, backlog E14; 2026-11-28: alapja frissítve, S13.1 a tech tervet nem érinti; 2026-11-29: alapja frissítve, S13.2 a tech tervet nem érinti; 2026-12-11: 7.2, 7.6: az E14 kódjának eltérései, ketara-app PR #19; 2026-12-12: alapja frissítve, S13.4 a tech tervet nem érinti; 2026-12-12: 6.4, 7., 7.6: a „Kész" megszűnik, a `done` csak régi adatból olvasva, S13.5)*
 
 ---
 
@@ -446,6 +446,13 @@ megvédi az adatot attól, hogy a böngésző helyhiány miatt törölje. iOS-en
   utána veszi le a túra a saját rétegét. A lap rétege a túráé fölött van; fordított sorrendben
   a `history.ts` a túra rétegével együtt a lapét is levágná a `onPop` hívása nélkül, és a lap
   history-bejegyzés nélkül nyitva ragadna, a pipái pedig már a felhasználó tányérjára hatnának.
+- **Hol indítható újra (S13.7):** a `TourStep` új utolsó értéke `replay` (az `end` után; a
+  rövid túrán `add`, `result`, `end`, `replay`). A `Kihagyom` és a rendszer-visszalépés után a
+  „hol indítható újra" buborék a Tányér képernyő helyi állapota (nem a reducer `tour`-ja, nincs
+  tárolói írás): a `tour` már `null`, a felhasználó tányérja látszik, a buborék a túra
+  rétegével (`TourLayer`) az „Étkezési cél" sávra mutat, és saját history-réteget tesz le,
+  amelyet az `Értem` vagy a vissza vesz le. A túra más okból (`external` új Kerettel) ért vége
+  után nincs buborék.
 - **Bezárás a túra közben:** mivel a `tourDone` már `true`, újranyitáskor nem indul túra, és a
   felhasználó tányérja ott van, ahol hagyta. Ez a kihagyással egyenértékű.
 - **Két fül (7.3):** a másik fül a `storage` eseményből vagy betöltéskor `tourDone: true`-t

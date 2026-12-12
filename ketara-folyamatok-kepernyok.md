@@ -1,7 +1,7 @@
-# Ketara — Folyamatok és képernyők v0.26
+# Ketara — Folyamatok és képernyők v0.27
 
-*Kísérőanyag a PRD v1.8-hoz. Minden döntés onnan származik.*
-*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1; 2026-11-29: 5.1–5.4, 6.4 drótvázai, 6.2, 7.: „g" minden makró-érték után, rövidítések Zs, SzH, F, felolvasott „gramm" és „kilokalória", PRD 6.1; 2026-12-11: 6.4 drótváz és 7.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 előtt: 6.4 drótváz és szöveg: `Bevezető újra`; 7.: a túra 3. lépésének és a 4. tippnek felolvasott változata „gramm"-mal, S13.2; 2026-12-12: 4., 5., 7.: a fő képernyő neve „Tányér-kalkulátor", a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4; 2026-12-12: 1., 2., 5., 6.1, 7.: a „Kész" helyett „+ Új tányér" a fő képernyőn, PRD 6.5, S13.5; 2026-12-12: 4., 5., 6.3, 7.: a cél-sáv felül a Tányéron és a Tányérjaimban, alatta a navigáció és a cím, S13.6)*
+*Kísérőanyag a PRD v1.9-hez. Minden döntés onnan származik.*
+*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1; 2026-11-29: 5.1–5.4, 6.4 drótvázai, 6.2, 7.: „g" minden makró-érték után, rövidítések Zs, SzH, F, felolvasott „gramm" és „kilokalória", PRD 6.1; 2026-12-11: 6.4 drótváz és 7.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 előtt: 6.4 drótváz és szöveg: `Bevezető újra`; 7.: a túra 3. lépésének és a 4. tippnek felolvasott változata „gramm"-mal, S13.2; 2026-12-12: 4., 5., 7.: a fő képernyő neve „Tányér-kalkulátor", a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4; 2026-12-12: 1., 2., 5., 6.1, 7.: a „Kész" helyett „+ Új tányér" a fő képernyőn, PRD 6.5, S13.5; 2026-12-12: 4., 5., 6.3, 7.: a cél-sáv felül a Tányéron és a Tányérjaimban, alatta a navigáció és a cím, S13.6; 2026-12-12: 3., 7.: a túra 7. lépése és a kihagyás utáni buborék: hol indítható újra, PRD 6.8, S13.7)*
 
 ---
 
@@ -131,7 +131,7 @@ flowchart TD
     G -- "Igen, így van" --> J
     G -- "Javítom" --> B
     F3 -- nem --> J
-    J["Vezetett első tányér (túra, 6 lépés)<br/>mintatányéron, a saját Kerettel"]
+    J["Vezetett első tányér (túra, 7 lépés)<br/>mintatányéron, a saját Kerettel"]
     J -- "Kezdjük vagy Kihagyom" --> K["Tányér: üres, vagy a felhasználó saját tányérja"]
 ```
 
@@ -148,7 +148,8 @@ célt, mielőtt továbbenged.** Négy éve fejből tudja, mennyi jön ki egy ét
 számunk más, azonnal látja, és rögtön kiderül, hogy félreértettük a papírt.
 
 **Vezetett első tányér** (PRD 6.8, UX 8.3). A Keret után a Tányéron indul, elsötétített
-képernyővel; mindig csak a következő elem koppintható, és minden lépésen ott a `Kihagyom`.
+képernyővel; mindig csak a következő elem koppintható, és minden lépésen ott a `Kihagyom` (a
+7. kivételével).
 
 | # | A felhasználó | A buborék |
 |---|---|---|
@@ -157,13 +158,16 @@ képernyővel; mindig csak a következő elem koppintható, és minden lépésen
 | 3 | a fehérjeforrás grammjába beírja a megadott értéket | megnevezi az alapanyagot és a számot |
 | 4 | elolvassa, `Tovább` | a beírás rögzít, a lakat mutatja; a ⚠ panel: mi lóg ki, miért, mi lenne feloldva |
 | 5 | `{Alapanyag} feloldása` | felszólít a feloldásra |
-| 6 | `Kezdjük` | újra ✓; a mintatányér eltűnik, jöhet a saját |
+| 6 | elolvassa, `Tovább` | újra ✓; ez csak minta volt, eltűnik |
+| 7 | `Kezdjük` | kiemeli az „Étkezési cél" sávot: innen, a Keret aljáról indítható újra; a mintatányér eltűnik, jöhet a saját |
 
 A mintatányér a gondozott lista jelöltjei közül az első, amelyen a felhasználó Keretével a ✓ és
-a rögzítésből jövő ⚠ is megmutatható; ha egyik sem ilyen, **rövid túra** jön (1., 2., 6. lépés)
+a rögzítésből jövő ⚠ is megmutatható; ha egyik sem ilyen, **rövid túra** jön (1., 2., 6., 7. lépés)
 az első jelölttel, rögzítés nélkül. A félbehagyott saját tányér a túra alatt nem látszik, de
 érintetlen, és utána ott van. A túra a Keret aljáról (`Bevezető újra`, csak mentett Kerettel)
-bármikor újraindítható; ha egyszer elindult, magától nem jön vissza, akkor sem, ha az app
+bármikor újraindítható. `Kihagyom` (vagy a rendszer-visszalépés) után a mintatányér azonnal
+eltűnik, a saját tányér visszajön, és az „Étkezési cél" sávon megjelenik a 7. lépés buboréka
+lépésszám nélkül, `Értem` gombbal. Ha egyszer elindult, magától nem jön vissza, akkor sem, ha az app
 közben bezárult. Aki a bevezető előtt kezdte használni az appot, annál a következő megnyitáskor
 egyszer magától indul.
 
@@ -671,7 +675,7 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | iOS-tipp (Tányér teteje és az első indítás Keretje, egyszer) | Tedd a kezdőképernyőre, különben az iPhone egy hét szünet után törölheti az adataidat. Megosztás → Főképernyőhöz adás. — Értem |
 | iOS-tipp, képernyőolvasónak (a nyíl helyett) | Tedd a kezdőképernyőre, különben az iPhone egy hét szünet után törölheti az adataidat. Megosztás, majd Főképernyőhöz adás. |
 | iOS-tipp sávjának neve (képernyőolvasó) | Tipp |
-| Túra, minden lépésen (a záró kivételével) | Kihagyom |
+| Túra, minden lépésen (a 7. kivételével) | Kihagyom |
 | Túra, buborék neve (képernyőolvasó) | Bevezető, {n}. lépés a {m}-ból |
 | Túra 1. (Tányér) | Rakjunk össze egy mintatányért. Koppints a + Alapanyag gombra. |
 | Túra 1. (választó) | Pipáld ki ezt a hármat: {a}, {b}, {c}. Aztán koppints a Hozzáadás gombra. |
@@ -684,8 +688,11 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Túra 3., felolvasva (a fenti három) | ugyanaz, de a beírandó szám „{n} gramm, nyersen" (pl. „… írd be: 230 gramm, nyersen.") |
 | Túra 4. | A beírt gramm rögzít: a lakat mutatja, ezt a Ketara nem mozdítja. Ezzel a rögzítéssel nem jön ki: a panel megmondja, mi lóg ki, miért, és mi lenne, ha feloldanád. — Tovább |
 | Túra 5. | Oldd fel a rögzítést ezzel a gombbal: {Alapanyag} feloldása. |
-| Túra 6. | A makrók és az arány újra rendben. Ennyi az alap. Ez csak minta volt, eltüntetem. A Keret alján bármikor újranézheted. — Kezdjük |
-| Túra 6., rövid túra | Ennyi az alap. Ez csak minta volt, eltüntetem. A Keret alján bármikor újranézheted. — Kezdjük |
+| Túra 6. | A makrók és az arány újra rendben. Ennyi az alap. Ez csak minta volt, eltüntetem. — Tovább |
+| Túra 6., rövid túra | Ennyi az alap. Ez csak minta volt, eltüntetem. — Tovább |
+| Túra 7. (az „Étkezési cél" kiemelve) | Ha újra megnéznéd ezt a bevezetőt: koppints az Étkezési célra, és a Keret alján ott a Bevezető újra gomb. — Kezdjük |
+| Kihagyás után, az „Étkezési cél" sávon | Ha újra megnéznéd ezt a bevezetőt: koppints az Étkezési célra, és a Keret alján ott a Bevezető újra gomb. — Értem |
+| Kihagyás utáni buborék neve (képernyőolvasó) | Bevezető |
 | Keret, a túra újraindítása | Bevezető újra |
 | Tipp 1 — sor-műveletek | Koppints a névre: csere vagy törlés. — Értem |
 | Tipp 2 — mentés | Ha gyakran eszed, mentsd el. Legközelebb a mai célra újraszámolva nyílik. — Értem |
