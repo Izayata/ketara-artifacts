@@ -748,23 +748,27 @@ Tech 14./9.*
   alfa-visszajelzés, 2026-12-12 (a tesztelő nem értette, mit csinál a „Kész"); a felhasználó
   döntései: a név „+ Új tányér", nem mentett munkánál kérdés, csak a mentés jegyez meg.*
   - [ ] T13.5.1 Eredménypanel: a `Kész` helyén `+ Új tányér`, ugyanazzal a megjelenéssel (✓
-    és kiértékelés: elsődleges; ⚠: a panel alján fixen, a mentés helye mellett); az 1–2
-    alapanyagos tányérnál is (a „Még egy alapanyag kell…" sor alatt), üres tányérnál nem. A
-    „Megjegyeztem. Legközelebb ebből indulok." szöveg megszűnik. 320 px-en, 200%-os betűvel
-    sem vágódik le, és nincs vízszintes görgetés.
+    és ✓-kiértékelés: elsődleges; ⚠ és ⚠-kiértékelés: a panel alján fixen, a mentés helye
+    mellett); az 1–2 alapanyagos tányérnál is, másodlagosként (a „Még egy/két alapanyag
+    kell…" sor alatt), üres tányérnál nem. A „Megjegyeztem. Legközelebb ebből indulok."
+    szöveg megszűnik. 320 px-en, 200%-os betűvel sem vágódik le, és nincs vízszintes
+    görgetés.
   - [ ] T13.5.2 Művelet: ugyanaz, mint a Tányérjaim `+ Új tányér` gombja (`newPlate`); nem
-    mentett munkánál a „A mostani tányér nincs elmentve. Lecseréled?" lap (Lecserélem /
-    Mégse), Mégse után semmi nem változik. Ürítés után a fókusz a képernyő címén
-    („Tányér-kalkulátor").
+    mentett munkánál az „A mostani tányér nincs elmentve. Lecseréled?" lap (Lecserélem /
+    Mégse), Mégse után semmi nem változik. Fókusz (UX 4.8): a lap nyitásakor a lapon,
+    `Mégse` után a `+ Új tányér`-on, ürítés után a képernyő címén („Tányér-kalkulátor");
+    ahol eddig a `Kész` kapta (mentés, frissítés, eltűnt mentőgomb), most a `+ Új tányér`.
   - [ ] T13.5.3 Adat: a `done` művelet megszűnik; a „legutóbb használt" csak mentésre
     (Tányér mentése, {Név} frissítése, Mentés új néven) frissül. A `CurrentPlate.done` mező
     marad (nincs séma-változás), az app nem ír `true`-t; a régi adatban talált `done: true`
-    betöltéskor még egyszer üres tányért ad (Tech 7.).
-  - [ ] T13.5.4 Bevezető: az `+ Új tányér` a túra alatt nem koppintható (mint eddig a
+    betöltéskor még egyszer üres tányért ad (Tech 7.), egy régi fülből érkező is. A
+    `hasUnsavedWork` `done`-ága marad (a `done: true` tányéron nincs nem mentett munka).
+  - [ ] T13.5.4 Bevezető: a `+ Új tányér` a túra alatt nem koppintható (mint eddig a
     `Kész`); a 2. tipp az első mentésig jön (PRD 6.8/2), a „Kész"-re utaló feltétel kimarad.
   - [ ] T13.5.5 Tesztek: egység (a `newPlate` nem írja a „legutóbb használt"-at; a régi
     `done: true` egyszer üres tányért ad), komponens (a gomb helye és megjelenése ✓, ⚠,
-    kiértékelés és 1–2 alapanyag esetén; a kérdés nem mentett munkánál; Mégse), e2e (az 1. és
+    kiértékelés és 1–2 alapanyag esetén; a kérdés nem mentett munkánál; Mégse; a fókusz
+    mentés után és a kérdés körül), e2e (az 1. és
     2. folyamat a `Kész` nélkül; 320 px, 200%); a `Kész`-re épülő meglévő tesztek átírva.
 
 ---

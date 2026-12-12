@@ -58,13 +58,15 @@ flowchart TD
     K --> R
     R -- "Tányér mentése" --> S[Név megadása] --> T["Mentve: a grammok lesznek<br/>a legutóbb használt mennyiségek"]
     R -- "+ Új tányér" --> U{"Van nem mentett munka?"}
-    U -- igen --> V["Lecseréled?<br/>Lecserélem / Mégse"] --> W[Üres tányér]
+    U -- igen --> V{"Lecseréled?"}
+    V -- Lecserélem --> W[Üres tányér]
+    V -- Mégse --> R
     U -- nem --> W
 ```
 
 **Nincs „Kész".** Ő dönti el, mit eszik meg, nem a szoftver: ha elfogadja a 6,6 g túllépést,
 az app nem áll az útjába — csak egyszer, világosan megmondja, mi a helyzet. A grammokat csak
-a mentés jegyzi meg (PRD 6.3); az `+ Új tányér` ✓ és ⚠ esetén is ott van, kiüríti a
+a mentés jegyzi meg (PRD 6.3); a `+ Új tányér` ✓ és ⚠ esetén is ott van, kiüríti a
 tányért, nem mentett munkánál előbb rákérdez, és semmit nem jegyez meg (PRD 6.5). A korábbi
 „Kész" az alfa-visszajelzés szerint érthetetlen volt: a hatása láthatatlan maradt.
 
@@ -268,13 +270,14 @@ tároltaktól:
 
 A két mentőgomb akkor jelenik meg, ha **a sorok halmaza** (csere, hozzáadás, törlés) **vagy
 bármelyik kiírt gramm** eltér a tárolttól; a frissítés az összetételt is felülírja. Ha nem
-tér el, nincs mentőgomb, csak az `+ Új tányér`. A horgony így csak akkor mozdul, ha ő mozdítja. Nem
-sodródik el csendben, és nem is ragad be véglegesen egy elavult összetételbe.
+tér el, nincs mentőgomb, csak a `+ Új tányér`. A horgony így csak akkor mozdul, ha ő
+mozdítja. Nem sodródik el csendben, és nem is ragad be véglegesen egy elavult összetételbe.
 
-**`+ Új tányér`** mindig ott van, amint van legalább egy alapanyag (a 2. folyamatban, 5.2-ben
-is). Kiüríti a tányért; ha nem mentett munka van rajta, előbb a Tányérjaimból ismert kérdés:
-*„A mostani tányér nincs elmentve. Lecseréled?"* (Lecserélem / Mégse). Semmit nem jegyez
-meg: a „legutóbb használt" mennyiségek csak mentéskor frissülnek (PRD 6.3, 6.5).
+**`+ Új tányér`** mindig ott van, amint van legalább egy alapanyag (az 1–2 alapanyagos
+állapotban, 5.2-ben is). Kiüríti a tányért; ha nem mentett munka van rajta, előbb a
+Tányérjaimból ismert kérdés: *„A mostani tányér nincs elmentve. Lecseréled?"* (Lecserélem /
+Mégse). Semmit nem jegyez meg: a „legutóbb használt" mennyiségek csak mentéskor frissülnek
+(PRD 6.3, 6.5).
 
 **Mentéskor a 0 g-os sor kimarad** a tányérból (PRD 6.5); a mentés lapja ezt kiírja:
 *„Kimarad a tányérból, mert 0 g: {Alapanyag}."*
@@ -339,7 +342,7 @@ Négy dolog, ami itt szándékos:
 - **Az előzetes megmondja, hová vezet a feloldás** — itt a sávba; ha az sem elég, azt
   mondja ki. Enélkül a felhasználó vaktában
   nyomkod, és pontosan azt csinálja, amit ma is: próbálgat 10 percig.
-- **Az `+ Új tányér` ott van.** A ⚠ nem zsákutca: a tányér így is megehető, és bármikor
+- **A `+ Új tányér` ott van.** A ⚠ nem zsákutca: a tányér így is megehető, és bármikor
   újrakezdhető. Nem kérdezünk rá kétszer.
 - **A brokkoli 48 g-ra csökken.** A megoldó ⚠ esetén előbb az arányt tartja, aztán a
   kilógást csökkenti (PRD 6.3): a brokkoli is hoz fehérjét, ezért addig megy le, amíg a
@@ -382,7 +385,7 @@ címsor; utána az ok, az előzetes, a gombok.
 Ez nem hibaállapot: **kiértékelés.** „Ezt akarom enni — jó lesz?" Legitim kérdés, és a
 termék válaszol rá.
 
-A kiértékelésnek is van ✓/⚠ címsora, és alatta ugyanúgy ott a mentés helye és az `+ Új tányér`
+A kiértékelésnek is van ✓/⚠ címsora, és alatta ugyanúgy ott a mentés helye és a `+ Új tányér`
 (PRD 6.2). A makrósor (UX 4.4) itt is látszik.
 
 **Melyik feloldást ajánlja:** a megoldó egyenként kipróbálja mindhárom feloldást. Egyik

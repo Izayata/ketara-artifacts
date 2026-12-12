@@ -282,12 +282,13 @@ legrosszabb esetet (8 alapanyag, több rögzítés, ⚠). Ha a cél nem teljesü
    Hogy a sorok sorrendjének felcserélése csak a döntetlen-szabály szerint hat, azt
    kézzel választott egységtesztek ellenőrzik (2., backlog T2.2.3 és T2.2.6), nem
    tulajdonság-teszt, mert véletlen tányéron a döntetlen ritka és nehezen jósolható.
-5. **Tartomány:** referencia-forrás sorrendje, „legutóbb használt" frissítése (csak
-   mentés; 0 g nem írja felül, az új tányér sem), Keret-ellenőrzés, saját alapanyag törlése tányérokból,
-   mentett tányér eltérés-vizsgálata.
+5. **Tartomány:** referencia-forrás sorrendje, „legutóbb használt" frissítése (csak mentés;
+   0 g nem írja felül, az új tányér sem), Keret-ellenőrzés, saját alapanyag törlése
+   tányérokból, mentett tányér eltérés-vizsgálata.
 6. **Végponttól végpontig** (Playwright, mobil nézet): első indítás → Keret → a bevezető
    túra (egy teszt végigmegy rajta, a többi `Kihagyom`-mal lép át, backlog T14.4.9) → 3
-   alapanyag → ✓ → mentés → `+ Új tányér` → újranyitás; ⚠ rögzítéssel és feloldással; offline újranyitás.
+   alapanyag → ✓ → mentés → `+ Új tányér` → újranyitás; ⚠ rögzítéssel és feloldással;
+   offline újranyitás.
 
 ## 7. Tárolás az eszközön
 
@@ -333,9 +334,9 @@ ismeretlen vagy nem szöveges elem, és az ismétlődések is.
   használták őket utoljára (`at`, `usedAt`, epoch ms). A választó „Legutóbb használt"
   chipjei és a Tányérjaim lista ez alapján rendeződik (UX 5., 7.).
 - **Az aktuális tányér** a sorokat és a rögzítéseket tárolja, a számolt grammokat nem: a
-  megoldó determinisztikus, újraszámolja őket. A `done` a megszűnt Kész utáni állapot (PRD 6.6): a séma nem változik, az app már nem ír
-  `true`-t, de a régi adatban talált `done: true` betöltéskor még egyszer üres tányért ad
-  (backlog S13.5).
+  megoldó determinisztikus, újraszámolja őket. A `done` a megszűnt Kész utáni állapot (PRD
+  6.6): a séma nem változik, az app már nem ír `true`-t, de a régi adatban talált `done:
+  true` betöltéskor még egyszer üres tányért ad (backlog S13.5).
 - **Sérült adat:** csak a hibás rész esik ki (egy sor, egy tányér, egy bejegyzés); a keret
   egészben marad vagy egészben kiesik. A sérült szöveg felülírás előtt a `ketara-damaged`
   kulcsra másolódik.

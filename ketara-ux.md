@@ -2,7 +2,7 @@
 
 *Kísérőanyag a PRD v1.8-hoz és a Folyamatok és képernyők v0.25-höz. A viselkedést azok
 rögzítik; ez a dokumentum azt írja le, **hogyan érzi és kezeli** a felhasználó.*
-*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; 2026-11-29: 3., 4.4, 6., 9., 10., 11.: „g" a makró-értékek után, Zs, SzH, F, felolvasott mértékegységek; 2026-12-11: 4.4, 9.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 kód: 8.3, a 3. lépés kiemelése a mező hibasorával; 8.3: a buborék helye, ha a célelem nem gördíthető, PR #19; 7.: a `+ Új tányér` közönséges gomb, nem tölti ki a képernyő alját, S13.3, PR #20; 2026-12-12: 3., 4.1: a fő képernyő neve „Tányér-kalkulátor" a fejléc fölött, a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4; 2026-12-12: 3., 4.5–4.8, 5., 8.2, 8.3: a „Kész" helyett „+ Új tányér", S13.5)*
+*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; 2026-11-29: 3., 4.4, 6., 9., 10., 11.: „g" a makró-értékek után, Zs, SzH, F, felolvasott mértékegységek; 2026-12-11: 4.4, 9.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 kód: 8.3, a 3. lépés kiemelése a mező hibasorával; 8.3: a buborék helye, ha a célelem nem gördíthető, PR #19; 7.: a `+ Új tányér` közönséges gomb, nem tölti ki a képernyő alját, S13.3, PR #20; 2026-12-12: 3., 4.1: a fő képernyő neve „Tányér-kalkulátor" a fejléc fölött, a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4; 2026-12-12: 2., 4.5–4.8, 5., 8.2, 8.3, 11.: a „Kész" helyett „+ Új tányér", S13.5)*
 
 A v0.1 három nyitott kérdésére a felhasználó 2026-09-27-én válaszolt; a v0.3 a PRD v1.0
 fiókját és nyilvános weboldalát követi (10. fejezet). A v0.4 a PRD v1.1 átnézéséből jövő
@@ -23,8 +23,8 @@ a rövidítéseket Zs, SzH, F-re cseréli, és a képernyőolvasónak „gramm"-
 Tányérjaim `+ Új tányér` gombját a többi gomb alakjára hozza (7.; backlog S13.3). A v0.16
 (2026-12-12) nevet ad a fő képernyőnek, „Tányér-kalkulátor", kis címként a fejléc fölött, és a
 lapok vissza gombja ezt mondja a „Vissza" helyett (3., 4.1; backlog S13.4). A v0.17
-(2026-12-12) a „Kész" helyére `+ Új tányér`-t tesz, amely kiüríti a tányért (4.5–4.8, 5.,
-8.3; backlog S13.5).
+(2026-12-12) a „Kész" helyére `+ Új tányér`-t tesz, amely kiüríti a tányért (2., 4.5–4.8, 5.,
+8.2, 8.3; backlog S13.5).
 Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
 
 ---
@@ -78,7 +78,8 @@ Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
   oldal adatait (PRD 6.6). Szöveg: Folyamatok 7.
 - **Az utolsó tányér megmarad.** Ha a felhasználó bezárja az appot főzés közben, és
   újranyitja, ugyanaz a tányér várja, ugyanazokkal a rögzítésekkel. Ez az **aktuális
-  tányér**-t csak egy új tányér törli (PRD 6.6). A mentett tányér ettől függetlenül rögzítés nélkül nyílik.
+  tányér**-t csak egy új tányér törli (PRD 6.6). A mentett tányér ettől függetlenül rögzítés
+  nélkül nyílik.
 
 ---
 
@@ -201,8 +202,9 @@ venne el, mint amennyit hoz.
 ```
 
 - Zöld pipa, de a panel háttere semleges. A ✓ a nyugalmi állapot, nem ünneplés.
-- Gombok: `Tányér mentése` (másodlagos) és `+ Új tányér` (elsődleges, a korábbi `Kész`
-  helyén és megjelenésével; backlog S13.5).
+- Gombok: `Tányér mentése` (másodlagos) és `+ Új tányér` (elsődleges). Az `+ Új tányér` a
+  korábbi `Kész` helyét és megjelenését kapja, hogy a panel elrendezése ne változzon: a ✓
+  után a következő mozdulat jellemzően az új tányér (backlog S13.5).
 - Mentett tányérból indulva, ha az összetétel vagy bármelyik gramm eltér: `{Név} frissítése`
   és `Mentés új néven` a `Tányér mentése` helyén. Ha nem tér el: nincs mentés-gomb, csak az
   `+ Új tányér`.
@@ -223,7 +225,7 @@ Olvasási sorrend, ahogy a Folyamatok 5.4 rögzíti, vizuális hierarchiával:
    (az utóbbiak szöveges gombok, nem rejtve, de nem is versenyeznek a feloldással). A mentés
    helye ugyanúgy viselkedik, mint ✓ esetén (4.5): új tányérnál `Tányér mentése`;
    megváltozott mentett tányérnál `{Név} frissítése` és `Mentés új néven`; változatlannál
-   nincs mentőgomb. Az `+ Új tányér` mindig ott van.
+   nincs mentőgomb. A `+ Új tányér` mindig ott van.
 
 - **Hol vannak a gombok** (ketara-app PR #10): csak az elsődleges gomb, a mentés helye és a
   `+ Új tányér` áll fixen a panel alján. A többi lépés (`Rögzítések feloldása`, `+ Alapanyag`,
@@ -232,9 +234,9 @@ Olvasási sorrend, ahogy a Folyamatok 5.4 rögzíti, vizuális hierarchiával:
   sorrend ezért: szöveg → előzetesek → a többi lépés → elsődleges → mentés → `+ Új tányér`.
 - Nagy betűméretnél, ha a ⚠ címsor nem fér ki a makrósor alatt, a szövegrész a címsornál
   kezdődik; a makrósor egy görgetéssel feljebb van. ✓ esetén mindig a makrósorral kezdődik.
-- **A mentés helye** (ketara-app PR #11): ✓ és ⚠ esetén is fixen az `+ Új tányér` mellett áll,
+- **A mentés helye** (ketara-app PR #11): ✓ és ⚠ esetén is fixen a `+ Új tányér` mellett áll,
   amíg a panel elbírja. Hosszú tányérnévnél vagy nagy betűméretnél kis képernyőn a görgethető
-  szövegrész végére kerül, így az `+ Új tányér` mindig egészben látszik, legalább 44 px. A döntés
+  szövegrész végére kerül, így a `+ Új tányér` mindig egészben látszik, legalább 44 px. A döntés
   új tartalomnál, valódi méretváltozásnál és betűméret-váltásnál (átméretezés nélkül is) újra
   megszületik; a fókuszban lévő mentőgomb áthelyezés után is fókuszban marad.
 
@@ -250,7 +252,7 @@ Olvasási sorrend, ahogy a Folyamatok 5.4 rögzíti, vizuális hierarchiával:
 A Folyamatok 5.5 szerint kiértékelés, ✓ vagy ⚠ címsorral. ⚠ esetén a sorok a 4.6
 sorrendjében jönnek, alatta „Nincs mit kiszámolni — minden adag rögzítve.", a makrósor
 (4.4), az előzetes(ek) („Ha feloldod: …", „Ha feloldod mindet: …"), a feloldó gomb(ok),
-végül a mentés helye és az `+ Új tányér`, mint 4.5-ben. A gombok helye a 4.6 szerint: a
+végül a mentés helye és a `+ Új tányér`, mint 4.5-ben. A gombok helye a 4.6 szerint: a
 `Rögzítések feloldása` az előzetesek után a görgethető részben, az egyedi feloldás fixen
 alul.
 
@@ -269,8 +271,13 @@ alul.
   munkánál előbb ugyanaz a kérdés jön, mint a Tányérjaimban (8.2): „A mostani tányér nincs
   elmentve. Lecseréled?" (Lecserélem / Mégse). Semmit nem jegyez meg: a „legutóbb használt"
   mennyiségeket csak a mentés írja (PRD 6.3). Az 1–2 alapanyagos tányérnál (Folyamatok 5.2)
-  is ott van, a „Még egy alapanyag kell…" sor alatt; üres tányérnál nincs. Ürítés után a
-  fókusz a képernyő címére kerül.
+  is ott van, a „Még egy/két alapanyag kell…" sor alatt, másodlagos gombként (ott nincs
+  elsődleges lépés, és nem versenyez a `+ Alapanyag`-gal); üres tányérnál nincs. ⚠ esetén
+  (kiértékelésnél is) a panel alján fixen, a korábbi `Kész` megjelenésével.
+- **Fókusz:** ahol eddig a `Kész` kapta a fókuszt (mentés és frissítés után, és ha a mentés
+  lapja azért zárul, mert a gombja eltűnt), most a `+ Új tányér` kapja. A „Lecseréled?" lap
+  nyitásakor a fókusz a lapon van; `Mégse` után vissza a `+ Új tányér`-ra, `Lecserélem` után
+  a képernyő címére („Tányér-kalkulátor").
 
 ---
 
@@ -503,10 +510,10 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
   Fiók blokk) sosem került bele, és a v1.2 óta a termékben sincs. A végfelhasználó a prototípus
   viselkedését 2026-10-08-án elfogadta; a v1.1 változásait (fent) azóta nem látta.
 - Az interaktív bevezető (8.3, 8.4) nincs benne; azt az app maga mutatja meg (backlog E14).
-- A 2026-11-28-i makró-sorrend (kalória, zsír, szénhidrát, fehérje; „Kalória (nem kötelező)";
-  kcal a makrósor elején, backlog S13.1) sincs benne: a prototípus a régi sorrendet mutatja.
-  Az elfogadott v1.1-es állapot marad; a mérvadó az app és ez a terv. A 2026-11-29-i „g" a
-  makró-értékek után és a Zs, SzH, F rövidítés (backlog S13.2) szintén nincs benne. A
-  2026-12-12-i „Tányér-kalkulátor" cím és vissza gomb (backlog S13.4) sincs benne: a
-  prototípusban nincs cím, és a lapokon „Vissza" áll. A „Kész" helyetti `+ Új tányér` (backlog S13.5) sincs
-  benne.
+- A 2026-11-28-i makró-sorrend (kalória, zsír, szénhidrát, fehérje; „Kalória (nem
+  kötelező)"; kcal a makrósor elején, backlog S13.1) sincs benne: a prototípus a régi
+  sorrendet mutatja. Az elfogadott v1.1-es állapot marad; a mérvadó az app és ez a terv. A
+  2026-11-29-i „g" a makró-értékek után és a Zs, SzH, F rövidítés (backlog S13.2) szintén
+  nincs benne. A 2026-12-12-i „Tányér-kalkulátor" cím és vissza gomb (backlog S13.4) sincs
+  benne: a prototípusban nincs cím, és a lapokon „Vissza" áll. A „Kész" helyetti `+ Új
+  tányér` (backlog S13.5) sincs benne.

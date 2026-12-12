@@ -167,7 +167,7 @@ felhasználó döntése, 2026-09-27): ha a rögzítések miatt kevés mennyiség
 így nincs sávon belüli tányér, azt a ⚠ kezeli.
 Ha minden alapanyag rögzített, a termék nem old meg, csak kiértékel: megmondja, hol tart
 a sávokhoz képest. A kiértékelés is ✓ vagy ⚠ címsort kap, és ugyanúgy ott van alatta a
-mentés helye és az `+ Új tányér` (6.5).
+mentés helye és a `+ Új tányér` (6.5).
 **Felső korlát:** egy tányéron legfeljebb **8 alapanyag** lehet. A választó a nyolcadik
 után nem enged többet: *„Egy tányéron legfeljebb 8 alapanyag lehet."*
 
@@ -224,7 +224,9 @@ A referencia forrása, ebben a sorrendben:
 2. egyébként amennyit a felhasználó **legutóbb** használt ebből az alapanyagból. A
    „legutóbb használt" **csak mentésre** frissül (Tányér mentése, {Név} frissítése, Mentés
    új néven); a sima újraszámolás és az új tányér nem írja felül, így a referencia nem
-   sodródik, és a próbálgatás sem íródik be (a felhasználó döntése, 2026-12-12).
+   sodródik, és a próbálgatás sem íródik be (a felhasználó döntése, 2026-12-12). Ára: aki
+   soha nem ment, annál a referencia mindig az alapérték marad (3.), a megoldó nem tanul a
+   mennyiségeiből; a 2. tipp (6.8) ezért kínálja fel a mentést.
    0 g-os sor nem írja felül a „legutóbb használt" értéket;
 3. ha nincs ilyen, az alapanyag **egyedi felülírása**, végül a **kategória alapértéke**.
 
@@ -314,7 +316,7 @@ amennyit az arány kér (39 g):
     adja belőle, és kategórián belüli cserét javasol, a csere-választót azon a soron nyitva;
   - ha egyik kategória mintaalapanyaga sem csökkenti a kilógást: a zsákutca szövege (7.).
 - A termék egyszer, világosan megmondja a kilógást, és nem kérdez rá kétszer: a felhasználó
-  dönti el, mit eszik meg. A mentés helye és az `+ Új tányér` ⚠ esetén is ott van.
+  dönti el, mit eszik meg. A mentés helye és a `+ Új tányér` ⚠ esetén is ott van.
 - Ha a ⚠ oka a kerekítés (6.3), a szöveg ezt mondja ki.
 
 ### 6.5 Mentés
@@ -344,7 +346,7 @@ ezeket együtt. A rögzítéseket **nem** tárolja: a rögzítés aznapi, ízlé
 
 **A mentés helye** a kimenet alatt: új tányérnál *„Tányér mentése"*; mentett tányérból
 indulva, ha eltér a tárolttól, *„{Név} frissítése"* és *„Mentés új néven"*; ha nem tér el,
-nincs mentőgomb. Az `+ Új tányér` mindig ott van mellette.
+nincs mentőgomb. A `+ Új tányér` mindig ott van mellette.
 
 **Tányér frissítése:** ha mentett tányérból indult, és **a sorok halmaza** (csere,
 hozzáadás, törlés) **vagy bármelyik kiírt (egész) gramm** eltér a tárolttól, a mentés helyén
@@ -460,7 +462,7 @@ A „Bevezető újra" csak a túrát indítja újra; a már látott tippeket nem
 | A feloldás sem elég | Kimondja, hogy ebből a készletből nem jön ki. Nem küldi a felhasználót vakon próbálgatni. |
 | A megoldás negatív mennyiséget adna | Nem mutatunk mínuszt. Sávon belüli megoldásban minden nem rögzített alapanyag legalább 1 g. 0 g csak akkor jelenik meg, ha másképp nem közelíthető a sáv; az ⚠ akkor is, ha minden makró a sávon belül van (6.3): „0 g-ra szorult: {Alapanyag}. Ebben a tányérban nem fér el — cseréld vagy vedd ki." |
 | A kerekítés kiléptet, ±2 g sem segít | ⚠, a szöveg a kerekítést nevezi meg okként (6.3). |
-| Minden alapanyag rögzítve | Nem old meg, kiértékel: hol tart a sávokhoz képest, ✓/⚠ címsorral, a mentés helye és az `+ Új tányér` alatta. |
+| Minden alapanyag rögzítve | Nem old meg, kiértékel: hol tart a sávokhoz képest, ✓/⚠ címsorral, a mentés helye és a `+ Új tányér` alatta. |
 | A 9. alapanyag | Nem kerül fel: „Egy tányéron legfeljebb 8 alapanyag lehet." |
 | Saját alapanyag értelmetlen tápértékkel | Ellenőrzés: 100 g-ban a zsír+szénhidrát+fehérje nem haladhatja meg a 100 g-ot. |
 | Lehetetlen keret (alsó > felső, vagy a zsírsáv teteje < {min} × fehérjesáv alja) | Nem menti. Megnevezi a hibás sort. |
@@ -721,7 +723,7 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 | 2026-11-21 | **Interaktív bevezető (6.8):** vezetett első tányér mintatányéron a saját Kerettel, hat lépés, amit a felhasználó csinál meg; `Kihagyom`, újraindítás a Keretről; meglévő felhasználóknál egyszer magától indul; hat egyszeri helyi tipp; a túrán kiemelés, a tippek nem takarnak | a felhasználó döntései (interjú, backlog E14); az app eddig semmit nem magyarázott el, a külső tesztelők nem ismerik |
 | 2026-11-28 | **A makrók sorrendje mindenhol: kalória, zsír, szénhidrát, fehérje**; a Keret kalóriasora „Kalória (nem kötelező)"; a makrósor elején a tányér kalóriája, kcal-sáv nélkül is | alfa-visszajelzés: a felhasználó papírja és megszokása ezt a sorrendet követi; elöl álló kalóriánál a puszta súgó nem elég, hogy üresen hagyható |
 | 2026-11-29 | **Mértékegységek és rövidítések:** kiírva „kcal" és „g" (minden makró-érték után), felolvasva „kilokalória" és „gramm" (a ⚠ sorokban és a kalóriasorban is; az előnézetek és listák nem); rövidítések Zs, SzH, F (a CH és a Fe helyett) | a felhasználó döntései: a makrósorból hiányzott a „g", a felolvasás vegyes volt; az SzH és az F a magyar szóból jön |
-| 2026-12-12 | **A „Kész" gomb helyett „+ Új tányér"** a fő képernyőn (kiüríti a tányért, nem mentett munkánál a Tányérjaimból ismert kérdéssel); a „legutóbb használt" csak mentésre frissül | alfa-visszajelzés: a „Kész" hatása láthatatlan volt, a tesztelők nem értették; a felhasználó döntései (név, kérdés, csak a mentés jegyez meg) |
+| 2026-12-12 | **A „Kész" gomb helyett „+ Új tányér"** a fő képernyőn (kiüríti a tányért, nem mentett munkánál a Tányérjaimból ismert kérdéssel); a „legutóbb használt" csak mentésre frissül | alfa-visszajelzés: a „Kész" hatása láthatatlan volt, a tesztelők nem értették; a felhasználó döntései (név, kérdés, csak a mentés jegyez meg). Visszavonja a 2026-10-24-i döntést („a legutóbb használt a Kész-re is frissül"): aki nem ment, annál a megoldó az alapértékből indul |
 
 ## Javítások
 
