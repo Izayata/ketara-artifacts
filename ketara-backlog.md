@@ -781,7 +781,9 @@ Tech 14./9.*
   (`ux/s13-6/` a projektfájlokban).*
   - [ ] T13.6.1 Közös cél-sáv gomb (a fő képernyő mai gombjából): teljes szélesség, ⚙ a jobb
     szélen, a felolvasott neve marad („Étkezési cél, Keret: …"); a sáv értékei csak a „·"
-    után törnek. Mentett Keret nélkül nem jelenik meg.
+    után törnek. Mentett Keret nélkül nem jelenik meg. A Tányérjaimból a Keret a Tányérjaim
+    helyére nyílik, így a Keret vissza gombja és `Mentés`-e a Tányérra visz (a gomb neve ezt
+    mondja, S13.4).
   - [ ] T13.6.2 Fő képernyő: a fejléc fölötti kis, halvány cím (S13.4) megszűnik; a
     „Tányér-kalkulátor" `h1` a Tányérjaim gomb mellé kerül, a lapok címével azonos stílusban.
     A fókusz-visszaállítás (`header h1`) továbbra is erre megy.

@@ -663,8 +663,8 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Keret, étkezésszám | Írj be egy egész számot 1 és 10 között. |
 | Keret, arány ≤ 0 | Írj be egy 0-nál nagyobb számot, például 2-t. |
 | Tányér és Tányérjaim fejléce, a cél-sáv első sora | Étkezési cél |
-| Tányér fejléce, cél-sáv (kiírva) | Zs {a–b} g · SzH {a–b} g · F {a–b} g |
-| Felolvasva: cél-sáv gombja | Étkezési cél, Keret: Zsír {a–b} gramm, Szénhidrát {a–b} gramm, Fehérje {a–b} gramm |
+| Tányér és Tányérjaim fejléce, cél-sáv (kiírva) | Zs {a–b} g · SzH {a–b} g · F {a–b} g |
+| Felolvasva: cél-sáv gombja (Tányér és Tányérjaim) | Étkezési cél, Keret: Zsír {a–b} gramm, Szénhidrát {a–b} gramm, Fehérje {a–b} gramm |
 | iOS-tipp (Tányér teteje és az első indítás Keretje, egyszer) | Tedd a kezdőképernyőre, különben az iPhone egy hét szünet után törölheti az adataidat. Megosztás → Főképernyőhöz adás. — Értem |
 | iOS-tipp, képernyőolvasónak (a nyíl helyett) | Tedd a kezdőképernyőre, különben az iPhone egy hét szünet után törölheti az adataidat. Megosztás, majd Főképernyőhöz adás. |
 | iOS-tipp sávjának neve (képernyőolvasó) | Tipp |

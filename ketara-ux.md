@@ -112,7 +112,9 @@ Kattintható prototípus: `ux/prototipus/ketara-prototipus.html`.
   nyitja. A ⚙ ikon csak jelzés, hogy a sáv szerkeszthető. Alatta a navigációs sor: a fő
   képernyőn a **Tányérjaim** gomb és a „Tányér-kalkulátor" cím, a Tányérjaimban a „‹
   Tányér-kalkulátor" gomb és a „Tányérjaim" cím. A két képernyő így egyforma: ugyanott a cél,
-  ugyanott a navigáció és a cím. A cél-sáv a Tányérjaimban is a Keretet nyitja. A Keret és a
+  ugyanott a navigáció és a cím. A cél-sáv a Tányérjaimban is a Keretet nyitja, a Tányérjaim
+  helyére: a Keret „‹ Tányér-kalkulátor" gombja és a `Mentés` így oda visz vissza, ahova a
+  gomb neve mondja, a Tányérra (S13.4). A Keret és a
   Saját alapanyag fejléce nem változik (a Keretben maga a cél szerkeszthető, a Saját
   alapanyagnak nincs köze hozzá). Ha nincs mentett Keret, a cél-sáv nem látszik. 320 px-en,
   200%-os betűvel a sáv értékei csak a „·" után törnek, a navigációs sor elemei egymás alá
