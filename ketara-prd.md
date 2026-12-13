@@ -1,9 +1,9 @@
-# Ketara — PRD v1.8
+# Ketara — PRD v1.9
 
 *Élő dokumentum. Helyben frissül, ahogy a döntések megszületnek.*
 *Kísérőanyag: `ketara-folyamatok-kepernyok.md` — folyamatok, képernyők, szövegek.*
 *Tech terv: `ketara-tech-terv.md`.*
-*Utolsó frissítés: 2026-12-12 (4., 6.2, 6.3, 6.4, 6.5, 6.6, 6.8, 7., 11.: a „Kész" gomb helyett „+ Új tányér" a fő képernyőn; a „legutóbb használt" csak mentésre frissül; backlog S13.5). Előtte 2026-11-29 (6.1, 6.3, 6.4, 7.: mértékegységek — kiírva „kcal" és „g" minden makró-érték után, felolvasva „kilokalória" és „gramm"; rövidítések Zs, SzH, F). Előtte 2026-11-28 (1., 4., 6.1, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; a kalória „nem kötelező” jelölése — alfa-visszajelzés). Előtte 2026-11-21 (4/15, 6.6, 6.8, 7., 9.12: interaktív bevezető — vezetett első tányér és helyi tippek)*
+*Utolsó frissítés: 2026-12-12 (6.8, 7.: a bevezető végén, és kihagyáskor is, egy buborék megmutatja, hol indítható újra; backlog S13.7). Előtte 2026-12-12 (4., 6.2, 6.3, 6.4, 6.5, 6.6, 6.8, 7., 11.: a „Kész" gomb helyett „+ Új tányér" a fő képernyőn; a „legutóbb használt" csak mentésre frissül; backlog S13.5). Előtte 2026-11-29 (6.1, 6.3, 6.4, 7.: mértékegységek — kiírva „kcal" és „g" minden makró-érték után, felolvasva „kilokalória" és „gramm"; rövidítések Zs, SzH, F). Előtte 2026-11-28 (1., 4., 6.1, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; a kalória „nem kötelező” jelölése — alfa-visszajelzés). Előtte 2026-11-21 (4/15, 6.6, 6.8, 7., 9.12: interaktív bevezető — vezetett első tányér és helyi tippek)*
 
 ---
 
@@ -412,19 +412,23 @@ ritkább funkció először előjön.
 - **Mintatányér a saját Kerettel:** tojás, brokkoli, olaj (a lista gondozója cserélheti), a
   felhasználó saját sávjaival számolva. Ha a felhasználó Keretével ebből a készletből nem
   mutatható meg a ✓ és a rögzítésből jövő ⚠, a termék a következő jelöltet próbálja; ha
-  egyik sem jó, **rövid túra** jön a rögzítés és a feloldás bemutatása nélkül (1., 2. és 6.
-  lépés), az első jelölt alapanyagaival, rögzítés nélkül.
-- **Hat lépés, mindegyiket a felhasználó csinálja meg;** a túra csak a mozdulata után lép
+  egyik sem jó, **rövid túra** jön a rögzítés és a feloldás bemutatása nélkül (1., 2., 6. és
+  7. lépés), az első jelölt alapanyagaival, rögzítés nélkül.
+- **Hét lépés, mindegyiket a felhasználó csinálja meg;** a túra csak a mozdulata után lép
   tovább: (1) a három alapanyag kiválasztása, (2) a grammok, a ✓ és a makrósor, (3) a
   fehérjeforrás grammjának beírása (rögzítés), olyan értékkel, amely biztosan kilépteti a
   fehérjesávból, és a ⚠ címsora a fehérjéről szól, (4) a ⚠ panel: címsor, ok, előzetes,
-  (5) feloldás → ✓, (6) záró szöveg.
+  (5) feloldás → ✓, (6) záró szöveg, (7) hol indítható újra: a túra kiemeli az „Étkezési
+  cél" sávot (onnan nyílik a Keret, és annak alján a `Bevezető újra`).
 - **A mintatányér nem a felhasználó adata:** a végén eltűnik, nem frissíti a „legutóbb
   használt" mennyiségeket, nem kerül a Tányérjaim közé. Ha a túra indulásakor volt aktuális
   tányér, az érintetlen marad: a túra alatt nem látszik, utána ugyanúgy ott van, a
   rögzítésekkel együtt.
-- **Kihagyás és újranézés:** minden lépésen `Kihagyom` (a záró lépésen nincs, ott a
-  `Kezdjük` zár). Ha egyszer elindult, magától nem jön vissza (akkor sem, ha az app közben
+- **Kihagyás és újranézés:** minden lépésen `Kihagyom` (a 7. lépésen nincs, ott a
+  `Kezdjük` zár). Kihagyáskor (és a rendszer-visszalépéssel, ami ugyanaz) a mintatányér
+  azonnal eltűnik, a felhasználó tányérja visszajön, és utána ugyanaz a „hol indítható
+  újra" buborék jelenik meg az „Étkezési cél" sávon, kiemeléssel, `Értem` gombbal: aki
+  kihagyta, az is tudja, hol nézheti meg később (2026-12-12). Ha egyszer elindult, magától nem jön vissza (akkor sem, ha az app közben
   bezárult); a Keret alján a `Bevezető újra` gomb bármikor újraindítja, ha a Keret el van
   mentve.
 - **Kiemelés:** a túra alatt a képernyő elsötétül, csak a következő lépés eleme koppintható.
@@ -724,9 +728,12 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 | 2026-11-28 | **A makrók sorrendje mindenhol: kalória, zsír, szénhidrát, fehérje**; a Keret kalóriasora „Kalória (nem kötelező)"; a makrósor elején a tányér kalóriája, kcal-sáv nélkül is | alfa-visszajelzés: a felhasználó papírja és megszokása ezt a sorrendet követi; elöl álló kalóriánál a puszta súgó nem elég, hogy üresen hagyható |
 | 2026-11-29 | **Mértékegységek és rövidítések:** kiírva „kcal" és „g" (minden makró-érték után), felolvasva „kilokalória" és „gramm" (a ⚠ sorokban és a kalóriasorban is; az előnézetek és listák nem); rövidítések Zs, SzH, F (a CH és a Fe helyett) | a felhasználó döntései: a makrósorból hiányzott a „g", a felolvasás vegyes volt; az SzH és az F a magyar szóból jön |
 | 2026-12-12 | **A „Kész" gomb helyett „+ Új tányér"** a fő képernyőn (kiüríti a tányért, nem mentett munkánál a Tányérjaimból ismert kérdéssel); a „legutóbb használt" csak mentésre frissül | alfa-visszajelzés: a „Kész" hatása láthatatlan volt, a tesztelők nem értették; a felhasználó döntései (név, kérdés, csak a mentés jegyez meg). Visszavonja a 2026-10-24-i döntést („a legutóbb használt a Kész-re is frissül"): aki nem ment, annál a megoldó az alapértékből indul |
+| 2026-12-12 | **A bevezető megmutatja, hol indítható újra (6.8):** új 7. lépés (a rövid túrán a 4.), amely kiemeli az „Étkezési cél" sávot; ugyanez a buborék kihagyáskor is, `Értem` gombbal | a felhasználó visszajelzése: nem derült ki, hol lehet újrajátszani; a záró szöveg a „Keret"-et nevezte meg, ami a fő képernyőn nem látszik |
 
 ## Javítások
 
+- **v1.9 (2026-12-12):** 6.8: a túra 7. lépése (hol indítható újra, az „Étkezési cél" sáv
+  kiemelésével), és kihagyáskor ugyanez a buborék `Értem` gombbal; döntésnapló-sor.
 - **v1.7 (2026-11-29):** 6.1: új szabály a rövidítésekről (Zs, SzH, F) és a mértékegységekről
   (kiírva „kcal", „g"; felolvasva „kilokalória", „gramm"); 6.1, 6.3, 6.4, 7. és a lezárt kérdések: a „CH" és a
   „Fe" kiírva vagy az új rövidítéssel, a 6.4 példa értékei „g"-vel; döntésnapló-sor.
