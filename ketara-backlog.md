@@ -1,9 +1,9 @@
-# Ketara — Fejlesztési backlog (alfa) v0.11
+# Ketara — Fejlesztési backlog (alfa) v0.12
 
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
 *Alapja: PRD v1.9, Folyamatok és képernyők v0.27, UX-terv v0.19, Tech terv v0.9.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes; új S13.3 — a `+ Új tányér` gomb alakja, és kész: ketara-app PR #20; 2026-12-12: új S13.4 — a fő képernyő neve, „Tányér-kalkulátor", és kész: ketara-app PR #21; új S13.5 — a „Kész" helyett „+ Új tányér", és kész: ketara-app PR #22; új S13.6 — a cél-sáv felül, egységes fejléc a Tányéron és a Tányérjaimban, és kész: ketara-app PR #23; új S13.7 — a bevezető megmutatja, hol indítható újra, és kész: ketara-app PR #24)*
+*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes; új S13.3 — a `+ Új tányér` gomb alakja, és kész: ketara-app PR #20; 2026-12-12: új S13.4 — a fő képernyő neve, „Tányér-kalkulátor", és kész: ketara-app PR #21; új S13.5 — a „Kész" helyett „+ Új tányér", és kész: ketara-app PR #22; új S13.6 — a cél-sáv felül, egységes fejléc a Tányéron és a Tányérjaimban, és kész: ketara-app PR #23; új S13.7 — a bevezető megmutatja, hol indítható újra, és kész: ketara-app PR #24; 2026-12-13: új S13.8 — a kereső egyetlen fókuszkerete, és kész: ketara-app PR #25)*
 
 ---
 
@@ -815,6 +815,14 @@ Tech 14./9.*
   - [x] T13.7.4 Tesztek: komponens (a 7. lépés célja és gombja, a teljes és a rövid túra
     lépésszáma, a kihagyás utáni buborék és zárása, a fókusz, nincs tipp alatta), e2e (a túra
     végigjárva és kihagyva, 320 px, 200%: a buborék és a kiemelt sáv nem takarja egymást).
+- [x] **S13.8 — A kereső fókuszkor egy keretet kap, nem kettőt** (UX 5.) · *Kész, ha:* az
+  Alapanyag-lap keresőjébe koppintva vagy Tab-bal lépve csak a teljes sáv (nagyítóval együtt)
+  kap keretet, a mező maga nem; tesztekkel. *Forrás: a felhasználó jelzése, 2026-12-13 (két
+  kiemelés látszik); a felhasználó döntése: csak a külső keret marad.*
+  - [x] T13.8.1 Ok: az app közös `input:focus-visible` kerete (index.css, a buildben a modulok
+    után) azonos erősségű, mint a `.search input { outline: none }`, ezért nyert. Javítás:
+    `.search input:focus-visible { outline: none }` (ketara-app PR #25).
+  - [x] T13.8.2 e2e: koppintásra és Tab-ra a mezőnek nincs kerete, a sávnak van.
 
 ---
 
@@ -1049,3 +1057,4 @@ dönteni kell róluk.
 | 2026-12-12 | Új S13.5: a „Kész" helyett „+ Új tányér" a fő képernyőn; a „legutóbb használt" csak mentésre frissül | alfa-visszajelzés: a „Kész" hatása láthatatlan volt; a felhasználó döntései (név, kérdés nem mentett munkánál, csak a mentés jegyez meg) |
 | 2026-12-12 | Új S13.6: a cél-sáv felül, teljes szélességben a fő képernyőn és a Tányérjaimban, alatta a navigáció és a cím | a felhasználó visszajelzése: a két képernyő fejléce nem volt egységes; a döntést képernyőképek alapján hozta |
 | 2026-12-12 | Új S13.7: a bevezető végén és kihagyás után egy buborék megmutatja, hol indítható újra (az „Étkezési cél” sávon) | a felhasználó visszajelzése: nem derült ki, hol lehet újrajátszani; a döntései: új utolsó lépés kiemeléssel, kihagyáskor is |
+| 2026-12-13 | Új S13.8: a kereső fókuszkor csak a külső keretet kapja | a felhasználó jelzése: két kiemelés látszott; a döntése: csak a külső keret marad |
