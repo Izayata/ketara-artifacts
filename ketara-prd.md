@@ -620,7 +620,7 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 | 9.6 | Saját alapanyagot és saját tányért is menteni akar | **a felhasználó mondta** | magas | — |
 | 9.7 | Rögzített adag köré akarja számoltatni a többit | **a felhasználó mondta** | magas | — |
 | 9.8 | A makrók **egyenletesen** oszlanak el az étkezések között | **a felhasználó megerősítette** (napi makró ÷ étkezésszám) | magas | — |
-| 9.9 | v1-ben 40–60 alapanyag elég (a méret eldöntött, az elégségesség nem) | becslés | közepes | megfigyelés / megkérdezés: hányszor nyúl a „Saját alapanyag" felé az első héten |
+| 9.9 | v1-ben kb. 150 alapanyag elég (a méret eldöntött, az elégségesség nem) | becslés | közepes | megfigyelés / megkérdezés: hányszor nyúl a „Saját alapanyag" felé az első héten |
 | 9.10 | A rögzített mennyiség ízlés szerinti választás („ennyi tojást akarok"), nem a hűtőben lévő darab súlya | **a felhasználó megerősítette** | magas | — |
 | 9.11 | A mentés nála **szándékos gesztus**, nem „hátha jó lesz" — ezért érdemes a tárolt összetételt horgonynak tekinteni | a 08-29/A opció (a mentett tányér grammjai a referencia) választásából | közepes | megfigyelés / megkérdezés: hány tányért ment el az első héten, és hányat használ újra |
 | 9.12 | A vezetett első tányér után egy új felhasználó segítség nélkül össze tud állítani egy tányért, és egy ⚠-ból ki tud jutni | tervezői következtetés; a projektgazda tanítás nélkül is érti az appot, a tesztelők nem | közepes | felhasználói teszt (S12.3): a tesztelő a túra után magyarázat nélkül összeállít egy saját tányért; hol akad el |
