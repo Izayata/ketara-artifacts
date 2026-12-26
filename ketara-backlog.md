@@ -282,7 +282,8 @@ Forrás: PRD 4.2, 6.1, 6.3; Tech 5.*
   - [ ] T3.4.3 👤 Magyar név és tárgyeset; egyedi alapérték-felülírás, ahol a kategória
     alapértéke nyilvánvalóan rossz (pl. saláta 50 g).
   - [ ] T3.4.4 👤 Kategóriánként egy mintaalapanyag (`sample`) kijelölése (a ⚠-tippekhez, PRD 6.4).
-  - [ ] T3.4.5 👤 Vonalkódok szövegként (8 vagy 13 számjegy; egy sorhoz több is); a 2-vel kezdődő
+  - [ ] T3.4.5 👤 Vonalkódok szövegként (8 vagy 13 számjegy); minden
+    vonalkódos termék saját sor, márkával a nevében; több kód csak kiszerelésekhez; a 2-vel kezdődő
     13 jegyű (kimért áru) kimarad. Címkés soroknál a szénhidrát és a rost külön, ahogy a
     csomagoláson áll (Tech 5.1). A fájlba írás előtt az S15.2 kell.
 
@@ -1031,7 +1032,7 @@ telefonon) a felhasználó 2026-12-11-én rendben találta. Eltérések:*
 dokumentumok jóváhagyása után indul.*
 
 *A felhasználó döntése (2026-12-26): beolvasás és beírás is kell; ismeretlen kód →
-felvitel sajátként. Jóváhagyásra vár: csomagolt termékek vegyesen (közös sor vagy saját sor).*
+felvitel sajátként; minden vonalkódos termék saját sort kap a listában.*
 
 - [ ] **S15.1 — Próba valódi telefonon** (Tech 8.4) · *Kész, ha:* a dekóder a buildelt appban, a
   CSP mellett, repülőgép-módban is olvas egy EAN-13 kódot iPhone-on (böngészőből és a

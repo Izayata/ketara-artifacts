@@ -126,7 +126,7 @@ A felhasználó által kért hat mező mellé a PRD további mezőket követel m
 | `accusative` | string, a név tárgyesete, pl. „tojást" | igen | a mondatok („137 g tojást", Folyamatok 7.) helyes magyarsága; a prototípus is tárolja |
 | `defaultGrams` | szám, opcionális | nem | PRD 6.3: egyedi (gondozói) alapérték-felülírás, pl. saláta 50 g |
 | `sample` | `true`, opcionális | kategóriánként pontosan egy | PRD 6.4: kategóriánként egy mintaalapanyag a rögzítés nélküli ⚠-tippekhez |
-| `barcodes` | string-lista, pl. `["5991234567890"]`, opcionális | nem | PRD 6.2: 8 vagy 13 számjegy, **szövegként** (a kezdő 0 számít); egy sornak több is lehet |
+| `barcodes` | string-lista, pl. `["5991234567890"]`, opcionális | nem | PRD 6.2: 8 vagy 13 számjegy, **szövegként** (a kezdő 0 számít); egy sornak több is lehet, ha ugyanannak a terméknek több kiszerelése van |
 | `source` | `{ "db": "usda-fdc", "fdcId": 171287 }` vagy `{ "db": "label", "carbohydrate": 1.5, "fibre": 0.5, "checked": "2026-12-26" }` | igen | PRD 4.2: minden szám visszakereshető. USDA: nyers értékek. `label`: a csomagolás szénhidrátja és rostja külön, ahogy oda van írva, és az ellenőrzés napja; ha a címkén nincs rost, `fibre: null` |
 | `retired` | `true`, opcionális | nem | 5.2: kivezetett tétel, a választóban nem jelenik meg |
 

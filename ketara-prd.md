@@ -56,9 +56,10 @@ telefon, a saját dietetikusi papírjával.
    tojás, sajtok, alacsony szénhidráttartalmú zöldségek; a gabonaköret és a gyümölcs
    kategória is megmarad. Kevés tétel, szűk kör — ez könnyíti az összeállítást. Nem
    korlátozódik magyar alapanyagokra: a lista alapanyag szerint épül, nem konyha szerint.
-   **Csomagolt termékek** is lehetnek benne (E15): ha a márkák értékei alig térnek el (vaj, olaj),
-   egy közös sor kap több vonalkódot; ha a termék eltér (sajt, kolbász), saját sort kap, a
-   címke értékeivel, ahogy a terméket árulják. A 40–60 az USDA-forrású sorokra vonatkozik, a
+   **Csomagolt termékek** is lehetnek benne (E15): minden vonalkódos termék **saját sort** kap, a
+   márkával a nevében („Vaj (A márka)", „Vaj (B márka)") és a saját címkéje értékeivel, ahogy a
+   terméket árulják. Ugyanannak a terméknek a különböző kiszerelései egy sorban vannak, több
+   vonalkóddal. A vonalkód nélküli alapanyag (pl. tojás) név szerint kereshető. A 40–60 az USDA-forrású sorokra vonatkozik, a
    címkés sorok ezen felül jönnek.
    Minden sor a hat **kategória** egyikébe tartozik (6.3), és opcionálisan egyedi
    (gondozói) alapérték-felülírást kaphat. Ezt a lista gondozója állítja be, a
@@ -653,7 +654,7 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 | **sáv** | egy makró alsó és felső határa |
 | **étkezési cél** | a napi sáv étkezésszámmal osztott része |
 | **alapanyag** | amiből számolunk; 100 g-ra vetített tápértékkel, nyers súlyra |
-| **vonalkód** | a csomagolás 8 vagy 13 jegyű száma; egy alapanyaghoz több is tartozhat, de egy kód a gondozott listában csak egy alapanyagé |
+| **vonalkód** | a csomagolás 8 vagy 13 jegyű száma; egy alapanyaghoz több is tartozhat (kiszerelések), de egy kód a gondozott listában csak egy alapanyagé |
 | **adag** | egy alapanyag kiszámolt mennyisége grammban |
 | **tányér** | alapanyagok mentett kombinációja, egyedi névvel; a tárolt grammok **horgonyok, nem kész válaszok** — minden használatnál újraszámolódnak |
 | **csere** | egy alapanyag helyettesítése másikkal azonos kategórián belül; leveszi a rögzítést. A „Másik kategóriából…" nem csere, hanem törlés + hozzáadás |
@@ -760,7 +761,7 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 | 2026-12-12 | **A bevezető megmutatja, hol indítható újra (6.8):** új 7. lépés (a rövid túrán a 4.), amely kiemeli az „Étkezési cél" sávot; ugyanez a buborék kihagyáskor is, `Értem` gombbal | a felhasználó visszajelzése: nem derült ki, hol lehet újrajátszani; a záró szöveg a „Keret"-et nevezte meg, ami a fő képernyőn nem látszik |
 | 2026-12-26 | **Vonalkód a választóban (6.2):** beolvasás kamerával és keresés beírt számmal; a korábbi kizárás (5.) csak a külső adatbázisra marad | a felhasználó döntése |
 | 2026-12-26 | **Ismeretlen vonalkód → felvitel sajátként**, kitöltött kóddal | a felhasználó döntése: hálózat nélkül működik, és a következő beolvasás már megtalálja |
-| 2026-12-26 | **Csomagolt termékek vegyesen** (közös sor több kóddal, vagy saját sor a címkéről) | **javaslat, a felhasználó jóváhagyására vár** |
+| 2026-12-26 | **Minden vonalkódos termék saját sort kap** a listában, a címkéje értékeivel; a vonalkód nélküli alapanyag nem beolvasható | a felhasználó döntése: a beolvasás pontosan azt a terméket adja, amelyik a kézben van |
 
 ## Javítások
 
