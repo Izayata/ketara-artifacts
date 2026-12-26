@@ -57,8 +57,8 @@ telefon, a saját dietetikusi papírjával.
    kategória is megmarad. Kevés tétel, szűk kör — ez könnyíti az összeállítást. Nem
    korlátozódik magyar alapanyagokra: a lista alapanyag szerint épül, nem konyha szerint.
    **Csomagolt termékek** is lehetnek benne (E15): minden vonalkódos termék **saját sort** kap, a
-   márkával a nevében („Vaj (A márka)", „Vaj (B márka)") és a saját címkéje értékeivel, ahogy a
-   terméket árulják. Ugyanannak a terméknek a különböző kiszerelései egy sorban vannak, több
+   saját címkéje értékeivel, ahogy a terméket árulják. A név közös lehet („Vaj"), a **márka**
+   külön mező, és a név mellett látszik; a név és a márka együtt egyedi. Ugyanannak a terméknek a különböző kiszerelései egy sorban vannak, több
    vonalkóddal. A vonalkód nélküli alapanyag (pl. tojás) név szerint kereshető. A 40–60 az USDA-forrású sorokra vonatkozik, a
    címkés sorok ezen felül jönnek.
    Minden sor a hat **kategória** egyikébe tartozik (6.3), és opcionálisan egyedi
@@ -177,6 +177,11 @@ a sávokhoz képest. A kiértékelés is ✓ vagy ⚠ címsort kap, és ugyanúg
 mentés helye és a `+ Új tányér` (6.5).
 **Felső korlát:** egy tányéron legfeljebb **8 alapanyag** lehet. A választó a nyolcadik
 után nem enged többet: *„Egy tányéron legfeljebb 8 alapanyag lehet."*
+
+**Márka (E15).** Ahol az alapanyag listában vagy sorban áll (választó, csere, a tányér sora), a
+márka kisebb betűvel a név mellett vagy alatt látszik. A kereső a márkát is nézi. Mondatokban csak a
+név áll („31 g vajat"); ha a tányéron két azonos nevű alapanyag van, a márka zárójelben
+odakerül, hogy ne lehessen összekeverni őket.
 
 **Vonalkód (E15).** A választó keresője mellett egy gomb a kamerát nyitja; a vonalkód a keresőbe
 be is írható.
@@ -344,9 +349,9 @@ amennyit az arány kér (39 g):
 ### 6.5 Mentés
 **Saját alapanyag:** név + kategória + 100 g tápérték, nyers súlyra. A szénhidrát itt is
 rosttal együtt értendő; mivel a magyar csomagolás rost nélkül adja meg, a szénhidrát mező
-alatt egy sor emlékeztet, hogy a külön feltüntetett rostot adja hozzá. Vonalkódja is lehet
-(nem kötelező, egy darab, 6.2). Bekerül a listába, név és vonalkód szerint kereshető.
-Szerkeszthető (név, kategória, tápérték, vonalkód) és törölhető. Ha a törölt alapanyag
+alatt egy sor emlékeztet, hogy a külön feltüntetett rostot adja hozzá. Márkája és vonalkódja is lehet
+(egyik sem kötelező; vonalkódból egy, 6.2). A név a márkával együtt egyedi. Bekerül a listába, név és vonalkód szerint kereshető.
+Szerkeszthető (név, márka, kategória, tápérték, vonalkód) és törölhető. Ha a törölt alapanyag
 mentett tányérokban szerepel, a megerősítő kérdés felsorolja őket; törléskor a sor kikerül
 belőlük. Az így üressé váló tányér törlődik; a 3-nál kevesebb sorral maradó tányér megmarad,
 és hiányos állapotban nyílik (a hiányzó alapanyagokat kéri).
@@ -761,6 +766,7 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 | 2026-12-12 | **A bevezető megmutatja, hol indítható újra (6.8):** új 7. lépés (a rövid túrán a 4.), amely kiemeli az „Étkezési cél" sávot; ugyanez a buborék kihagyáskor is, `Értem` gombbal | a felhasználó visszajelzése: nem derült ki, hol lehet újrajátszani; a záró szöveg a „Keret"-et nevezte meg, ami a fő képernyőn nem látszik |
 | 2026-12-26 | **Vonalkód a választóban (6.2):** beolvasás kamerával és keresés beírt számmal; a korábbi kizárás (5.) csak a külső adatbázisra marad | a felhasználó döntése |
 | 2026-12-26 | **Ismeretlen vonalkód → felvitel sajátként**, kitöltött kóddal | a felhasználó döntése: hálózat nélkül működik, és a következő beolvasás már megtalálja |
+| 2026-12-26 | **A márka külön mező:** a név lehet azonos, a márka mellette látszik | a felhasználó kérése |
 | 2026-12-26 | **Minden vonalkódos termék saját sort kap** a listában, a címkéje értékeivel; a vonalkód nélküli alapanyag nem beolvasható | a felhasználó döntése: a beolvasás pontosan azt a terméket adja, amelyik a kézben van |
 
 ## Javítások

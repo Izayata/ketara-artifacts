@@ -126,6 +126,7 @@ A felhasználó által kért hat mező mellé a PRD további mezőket követel m
 | `accusative` | string, a név tárgyesete, pl. „tojást" | igen | a mondatok („137 g tojást", Folyamatok 7.) helyes magyarsága; a prototípus is tárolja |
 | `defaultGrams` | szám, opcionális | nem | PRD 6.3: egyedi (gondozói) alapérték-felülírás, pl. saláta 50 g |
 | `sample` | `true`, opcionális | kategóriánként pontosan egy | PRD 6.4: kategóriánként egy mintaalapanyag a rögzítés nélküli ⚠-tippekhez |
+| `brand` | string, opcionális, pl. „A márka" | nem | PRD 6.2: a név mellett látszik; a `name` + `brand` pár egyedi |
 | `barcodes` | string-lista, pl. `["5991234567890"]`, opcionális | nem | PRD 6.2: 8 vagy 13 számjegy, **szövegként** (a kezdő 0 számít); egy sornak több is lehet, ha ugyanannak a terméknek több kiszerelése van |
 | `source` | `{ "db": "usda-fdc", "fdcId": 171287 }` vagy `{ "db": "label", "carbohydrate": 1.5, "fibre": 0.5, "checked": "2026-12-26" }` | igen | PRD 4.2: minden szám visszakereshető. USDA: nyers értékek. `label`: a csomagolás szénhidrátja és rostja külön, ahogy oda van írva, és az ellenőrzés napja; ha a címkén nincs rost, `fibre: null` |
 | `retired` | `true`, opcionális | nem | 5.2: kivezetett tétel, a választóban nem jelenik meg |
@@ -221,7 +222,7 @@ semmit telepítenie, a következő megnyitáskor már az új érték él. Kódot
 - az `id`-k egyediek, `kebab-case`-ek, és **egy korábbi változatban szereplő id nem tűnt
   el** (a szkript a `main` ág fájljával veti össze);
 - a kategória létezik; kategóriánként pontosan egy nem kivezetett `sample`;
-- a nevek egyediek (kis- és nagybetűtől függetlenül);
+- a név a márkával együtt egyedi (kis- és nagybetűtől függetlenül; E15);
 - vonalkód (E15): csak számjegy, 8 vagy 13 jegy, jó ellenőrző szám, nem 02 / 20–29 kezdetű 13
   jegyű (kimért áru), és egy kód csak egy sorban szerepel, a kivezetetteket is beleértve;
 - `label` forrásnál a `carbohydrate` = címke szénhidrátja + rostja (0,05 g tűréssel);
@@ -338,9 +339,9 @@ mint minden hiányzó mező, az üres állapot értékét kapja (`false`), hogy 
 rekord helyén is új felhasználó, túrával induljon (ketara-app PR #19), a `tipsSeen`-ből kiesik minden
 ismeretlen vagy nem szöveges elem, és az ismétlődések is.
 
-**v3 (backlog E15):** `schemaVersion: 3`; a `CustomIngredient` opcionális `barcode: string` mezőt
-kap (8 vagy 13 számjegy). A v2 → v3 migráció nem ír át adatot. A verzió azért nő, mert egy nyitva
-maradt régi app különben csendben eldobná a vonalkódokat a következő írásnál. Hibás `barcode`
+**v3 (backlog E15):** `schemaVersion: 3`; a `CustomIngredient` opcionális `barcode: string`
+(8 vagy 13 számjegy) és `brand: string` mezőt kap. A v2 → v3 migráció nem ír át adatot. A verzió azért nő, mert egy nyitva
+maradt régi app különben csendben eldobná a vonalkódokat és a márkákat a következő írásnál. Hibás `barcode`
 betöltéskor kiesik, az alapanyag marad.
 
 - **Időbélyegek:** a „legutóbb használt" értékek és a tányérok azt is tárolják, mikor

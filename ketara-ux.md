@@ -313,6 +313,8 @@ alul.
   átkerül a névmezőbe (Folyamatok 6.1).
 - ⚠-ból nyitva („Kevés a zsír") a lap a Zsiradék kategóriával kinyitva nyílik, fölötte
   egy sor: „A zsírhoz ezek segítenek a legtöbbet."
+- **Márka:** a chipben a név után, kisebb, halványabb betűvel („Vaj · A márka"); a tányér sorában
+  a név alatt. Hosszú márkanév tördelődik, nem vágódik le.
 - **Vonalkód gomb** a kereső jobb szélén, 48 × 48 px, saját ikonnal, a kereső keretén kívül (a
   fókuszkeret csak a keresőé, S13.8). Ha az eszközön nincs kamera, a gomb nem látszik. A túra
   1. lépésében a keresővel együtt halvány és nem aktív.
@@ -346,6 +348,7 @@ alul.
   ellenőrzés gépelés közben. A halvány `Mentés` megnyomása minden hibát megmutat, és az első
   javítandó mezőre visz (mint a Keretnél). Üres makrómező hiba: a 0-t is be kell írni.
 - A kiválasztott kategória pipát is kap, nem csak színt (9.).
+- `Márka (nem kötelező)` a név alatt; a névvel együtt egyedi.
 - `Vonalkód (nem kötelező)` az utolsó mező, számbillentyűzettel; beolvasásból kitöltve érkezik.
 - Szerkesztés és törlés: a választóban minden saját alapanyag mellett „…" gomb (ketara-app
   PR #12). `Szerkesztés` → ugyanez a lap, kitöltve. `Törlés`: ha mentett tányér használja,

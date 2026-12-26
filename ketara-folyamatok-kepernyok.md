@@ -476,6 +476,9 @@ A ▥ gomb nyitja, a választó fölött. Az első alkalommal a telefon engedél
 │ Név                              │
 │ [ Anyu túrója                  ] │
 │                                  │
+│ Márka (nem kötelező)             │
+│ [                              ] │
+│                                  │
 │ Kategória                        │
 │ Fehérjeforrás · Gabonaköret      │
 │ Zöldség · Zsiradék · Gyümölcs    │
@@ -506,6 +509,9 @@ nélkül adja meg. Ezért a szénhidrát mező alatt mindig ott áll egy másodl
 
 **Ellenőrzés:** zsír + szénhidrát + fehérje ≤ 100 g. Ha nem, a szöveg: *„100 grammban ennyi nem
 fér el. Nézd meg a csomagolást."* Nem „érvénytelen bevitel".
+
+**Márka.** A választóban, a cserében és a tányér során a név mellett látszik, kisebb betűvel
+(„Vaj · A márka"). Két azonos nevű alapanyag különböző márkával megengedett.
 
 **Vonalkód.** Beolvasásból vagy beírt kódból érkezve ki van töltve, és átírható. Ellenőrzés: 8, 12
 vagy 13 számjegy, jó ellenőrző számmal, nem kimért áru kódja, és nem másik alapanyagé.
@@ -676,9 +682,11 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Csere-kérdés lap neve (felolvasva) | Tányér lecserélése |
 | Saját alapanyag törlése, tányérban használt | {Alapanyag} — ezekben a tányérokban szerepel: {tányérok}. Törléskor kikerül belőlük. — Törlöm / Mégse |
 | Saját alapanyag törlése, tányérban nem használt | (kérdés nélkül) Törölve: {Alapanyag}. Visszavonás |
-| Saját alapanyag lap, címkék | Név · Kategória · 100 grammban, nyersen · Zsír · Szénhidrát · Fehérje · Vonalkód (nem kötelező) · Mentés |
+| Saját alapanyag lap, címkék | Név · Márka (nem kötelező) · Kategória · 100 grammban, nyersen · Zsír · Szénhidrát · Fehérje · Vonalkód (nem kötelező) · Mentés |
 | Saját alapanyag, üres név | Írj be egy nevet. |
-| Saját alapanyag, foglalt név | Már van ilyen nevű alapanyag. |
+| Saját alapanyag, foglalt név (márkával együtt) | Már van ilyen nevű alapanyag. |
+| Alapanyag márkával, listában és sorban | {Alapanyag} · {Márka} (felolvasva: „{Alapanyag}, {Márka}") |
+| Alapanyag márkával, mondatban | {Alapanyag}; ha a tányéron két azonos nevű van: {Alapanyag} ({Márka}) |
 | Saját alapanyag, nincs kategória | Válassz kategóriát. |
 | Saját alapanyag, üres makrómező | Írd be a csomagolásról. Ha nincs benne, írj 0-t. |
 | Saját alapanyag, nem szám | Csak számot írj be. |

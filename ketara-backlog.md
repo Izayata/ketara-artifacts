@@ -283,7 +283,7 @@ Forrás: PRD 4.2, 6.1, 6.3; Tech 5.*
     alapértéke nyilvánvalóan rossz (pl. saláta 50 g).
   - [ ] T3.4.4 👤 Kategóriánként egy mintaalapanyag (`sample`) kijelölése (a ⚠-tippekhez, PRD 6.4).
   - [ ] T3.4.5 👤 Vonalkódok szövegként (8 vagy 13 számjegy); minden
-    vonalkódos termék saját sor, márkával a nevében; több kód csak kiszerelésekhez; a 2-vel kezdődő
+    vonalkódos termék saját sor, a márka külön oszlopban; több kód csak kiszerelésekhez; a 2-vel kezdődő
     13 jegyű (kimért áru) kimarad. Címkés soroknál a szénhidrát és a rost külön, ahogy a
     csomagoláson áll (Tech 5.1). A fájlba írás előtt az S15.2 kell.
 
@@ -1032,7 +1032,8 @@ telefonon) a felhasználó 2026-12-11-én rendben találta. Eltérések:*
 dokumentumok jóváhagyása után indul.*
 
 *A felhasználó döntése (2026-12-26): beolvasás és beírás is kell; ismeretlen kód →
-felvitel sajátként; minden vonalkódos termék saját sort kap a listában.*
+felvitel sajátként; minden vonalkódos termék saját sort kap a listában;
+a név lehet azonos, a márka külön mező.*
 
 - [ ] **S15.1 — Próba valódi telefonon** (Tech 8.4) · *Kész, ha:* a dekóder a buildelt appban, a
   CSP mellett, repülőgép-módban is olvas egy EAN-13 kódot iPhone-on (böngészőből és a
@@ -1043,9 +1044,12 @@ felvitel sajátként; minden vonalkódos termék saját sort kap a listában.*
 - [ ] **S15.2 — Vonalkód és címkés forrás a listában** (Tech 5.1, 5.5) · *Kész, ha:* a
   `validate-data` az új mezőket ellenőrzi, a `data/README.md` leírja; tesztekkel.
   - [ ] T15.2.1 `src/domain/barcode.ts`: normalizálás, ellenőrző szám, kimért áru; egységtesztek.
-  - [ ] T15.2.2 `barcodes` és `source.db: "label"` a típusban és az ellenőrzésben.
+  - [ ] T15.2.2 `brand` (a név + márka egyedi), `barcodes` és `source.db: "label"` a típusban és az ellenőrzésben.
 - [ ] **S15.3 — Keresés beírt vonalkóddal** (F 6.1) · *Kész, ha:* a teljes kód megtalálja a gondozott
   és a saját alapanyagot; a hiányos, a hibás, a kimért és az ismeretlen kód a saját szövegét kapja.
+- [ ] **S15.6 — Márka a név mellett** (PRD 6.2; F 6.1, 6.2, 7.; UX 5., 6.) · *Kész, ha:* a választó,
+  a csere és a tányér sora mutatja a márkát, a kereső megtalálja, a saját alapanyagon megadható,
+  és két azonos nevű alapanyag a mondatokban is megkülönböztethető. Az S15.4 előtt.
 - [ ] **S15.4 — Vonalkód a saját alapanyagon** (F 6.2; Tech 7.2) · *Kész, ha:* a mező menthető,
   szerkeszthető, foglalt kódnál szól; a v2 → v3 migráció tesztelve.
 - [ ] **S15.5 — Beolvasás kamerával** (F 6.1b; UX 5.1) · *Kész, ha:* az ismert, az ismeretlen, a
