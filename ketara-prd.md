@@ -1,9 +1,9 @@
-# Ketara — PRD v1.9
+# Ketara — PRD v1.10
 
 *Élő dokumentum. Helyben frissül, ahogy a döntések megszületnek.*
 *Kísérőanyag: `ketara-folyamatok-kepernyok.md` — folyamatok, képernyők, szövegek.*
 *Tech terv: `ketara-tech-terv.md`.*
-*Utolsó frissítés: 2026-12-12 (6.8, 7.: a bevezető végén, és kihagyáskor is, egy buborék megmutatja, hol indítható újra; backlog S13.7). Előtte 2026-12-12 (4., 6.2, 6.3, 6.4, 6.5, 6.6, 6.8, 7., 11.: a „Kész" gomb helyett „+ Új tányér" a fő képernyőn; a „legutóbb használt" csak mentésre frissül; backlog S13.5). Előtte 2026-11-29 (6.1, 6.3, 6.4, 7.: mértékegységek — kiírva „kcal" és „g" minden makró-érték után, felolvasva „kilokalória" és „gramm"; rövidítések Zs, SzH, F). Előtte 2026-11-28 (1., 4., 6.1, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; a kalória „nem kötelező” jelölése — alfa-visszajelzés). Előtte 2026-11-21 (4/15, 6.6, 6.8, 7., 9.12: interaktív bevezető — vezetett első tányér és helyi tippek)*
+*Utolsó frissítés: 2026-12-26 (4., 5., 6.2, 6.5, 6.6, 7., 10., 11.: vonalkód — beolvasás kamerával és keresés beírt számmal; csomagolt termékek a listában; backlog E15). Előtte 2026-12-12 (6.8, 7.: a bevezető végén, és kihagyáskor is, egy buborék megmutatja, hol indítható újra; backlog S13.7). Előtte 2026-12-12 (4., 6.2, 6.3, 6.4, 6.5, 6.6, 6.8, 7., 11.: a „Kész" gomb helyett „+ Új tányér" a fő képernyőn; a „legutóbb használt" csak mentésre frissül; backlog S13.5). Előtte 2026-11-29 (6.1, 6.3, 6.4, 7.: mértékegységek — kiírva „kcal" és „g" minden makró-érték után, felolvasva „kilokalória" és „gramm"; rövidítések Zs, SzH, F). Előtte 2026-11-28 (1., 4., 6.1, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; a kalória „nem kötelező” jelölése — alfa-visszajelzés). Előtte 2026-11-21 (4/15, 6.6, 6.8, 7., 9.12: interaktív bevezető — vezetett első tányér és helyi tippek)*
 
 ---
 
@@ -49,13 +49,18 @@ telefon, a saját dietetikusi papírjával.
    szénhidrát- és fehérjesáv (alsó és felső határ), a **napi étkezések száma**, valamint az
    étkezésenkénti zsír–fehérje arány. A keret ritkán változik. A Keret képernyő
    szerkeszthető, de a termék nem kínálja ismétlődő feladatként.
-2. **Alapanyaglista** — v1-ben kb. 40–60 kézzel gondozott alapanyag, 100 g-ra vetített
+2. **Alapanyaglista** — v1-ben kb. 150 kézzel gondozott, keto-súlypontú alapanyag (kb. 80 alap és kb. 70 csomagolt), 100 g-ra vetített
    tápértékkel, **nyers súlyra**. A tápértékek forrása az **USDA FoodData Central**
    (közkincs, nyers értékek); a neveket magyarra fordítjuk. A szénhidrát **rosttal együtt**
    értendő (az USDA „by difference” értéke), mert az orvos így számol. Összetétele **keto-súlypontú**: zsiradékok, húsok,
    tojás, sajtok, alacsony szénhidráttartalmú zöldségek; a gabonaköret és a gyümölcs
    kategória is megmarad. Kevés tétel, szűk kör — ez könnyíti az összeállítást. Nem
    korlátozódik magyar alapanyagokra: a lista alapanyag szerint épül, nem konyha szerint.
+   **Csomagolt termékek** is lehetnek benne (E15): minden vonalkódos termék **saját sort** kap, a
+   saját címkéje értékeivel, ahogy a terméket árulják. A név közös lehet („Vaj"), a **márka**
+   külön mező, és a név mellett látszik; a név és a márka együtt egyedi. Ugyanannak a terméknek a különböző kiszerelései egy sorban vannak, több
+   vonalkóddal. A vonalkód nélküli alapanyag (pl. tojás) név szerint kereshető. A címke szénhidrátjához a rostot hozzáadjuk;
+   ahol a címkén nincs rost, ott 0-nak számít, külön jelzés nélkül.
    Minden sor a hat **kategória** egyikébe tartozik (6.3), és opcionálisan egyedi
    (gondozói) alapérték-felülírást kaphat. Ezt a lista gondozója állítja be, a
    felhasználó nem.
@@ -84,13 +89,15 @@ telefon, a saját dietetikusi papírjával.
 15. **Interaktív bevezető** — a Keret után egy mintatányéron végigvezet a lényegen
     (választó, grammok, rögzítés, ⚠, feloldás), a ritkább funkciókról pedig az első
     alkalomkor egy-egy tipp szól (6.8).
+16. **Vonalkód** — az alapanyag a választóban a telefon kamerájával beolvasott vagy a keresőbe
+    beírt vonalkóddal is megtalálható (6.2). Hálózat nélkül is működik.
 
 ## 5. Out of scope — és miért
 
 | Kimarad | Miért |
 |---|---|
 | Napi naplózás, étkezésnyilvántartás | Étkezésenként dolgozunk. A napkövetés külön termék, és ott a KalóriaBázis 150 000 tétellel és félmillió felhasználóval van jelen. |
-| Vonalkód, Open Food Facts integráció | A gondozott lista lefedi a főzős életet. Az OFF adatait önkéntesek viszik fel, pontosságra nincs garancia — dietetikusi sávnál ez érzékeny. |
+| Open Food Facts vagy más külső termékadatbázis | A vonalkód (4/16) csak a gondozott listában és a saját alapanyagok közt keres. A külső keresés hálózatot kérne, és a beolvasott kód elhagyná az eszközt (6.6). Az OFF adatait önkéntesek viszik fel, pontosságra nincs garancia — dietetikusi sávnál ez érzékeny. |
 | Célkalkulátor (BMR/TDEE) | A számokat a dietetikus adja. Fél terméknyi munka megspórolva. |
 | Edző / kliens szerepek, közös vagy megosztott használat | Másik termék. Egy eszköz, egy ember. |
 | Fiók, belépés, szinkron, szerver, adatbázis | A termék iránti igény még nincs igazolva; a háttérrendszer építése és üzemeltetése ennek kockázatos és drága előfeltétele. Az adat az eszközön marad (6.6). Ha az igény igazolódik, újra napirendre kerül. |
@@ -170,6 +177,26 @@ a sávokhoz képest. A kiértékelés is ✓ vagy ⚠ címsort kap, és ugyanúg
 mentés helye és a `+ Új tányér` (6.5).
 **Felső korlát:** egy tányéron legfeljebb **8 alapanyag** lehet. A választó a nyolcadik
 után nem enged többet: *„Egy tányéron legfeljebb 8 alapanyag lehet."*
+
+**Márka (E15).** Ahol az alapanyag listában vagy sorban áll (választó, csere, a tányér sora), a
+márka kisebb betűvel a név mellett vagy alatt látszik. A kereső a márkát is nézi. Mondatokban csak a
+név áll („31 g vajat"); ha a tányéron két azonos nevű alapanyag van, a márka zárójelben
+odakerül, hogy ne lehessen összekeverni őket.
+
+**Vonalkód (E15).** A választó keresője mellett egy gomb a kamerát nyitja; a vonalkód a keresőbe
+be is írható.
+- **Hol keres:** a gondozott lista nem kivezetett soraiban és a saját alapanyagokban. Ha mindkettőben
+  megvan, beolvasásnál a saját nyer (a felhasználó azt vitte fel tudatosan); a beírt keresés mindkettőt mutatja.
+- **Találat beolvasásnál:** az alapanyag felkerül a tányérra, mintha a felhasználó koppintott
+  volna rá. Ha már rajta van, vagy a tányér tele van, a termék ezt mondja meg.
+- **Nincs találat:** a termék felajánlja, hogy a felhasználó sajátként vigye fel; a vonalkód már
+  ki van töltve, a tápértéket a csomagolásról írja be. A következő beolvasás már megtalálja.
+- **Milyen kód:** a boltok 8 és 13 jegyű kódja (EAN-8, EAN-13), és a 12 jegyű amerikai (UPC-A),
+  amely elé 0 kerül. Az utolsó számjegy ellenőrző szám: az elírást ez fogja meg.
+- **Kimért áru:** a 02-vel és 20–29-cel kezdődő 13 jegyű kódot a bolt adja, és gyakran a súly is
+  benne van, ezért nem azonosítja a terméket. Ezt a termék megmondja, és név szerinti keresést kér.
+- **A kamera képe nem hagyja el az eszközt,** és nem tárolódik. Ha nincs kamera vagy nincs
+  engedély, a beírás ugyanazt tudja.
 
 ### 6.2b Alapanyag cseréje
 **A felhasználó:** egy soron a cserét választja.
@@ -322,8 +349,9 @@ amennyit az arány kér (39 g):
 ### 6.5 Mentés
 **Saját alapanyag:** név + kategória + 100 g tápérték, nyers súlyra. A szénhidrát itt is
 rosttal együtt értendő; mivel a magyar csomagolás rost nélkül adja meg, a szénhidrát mező
-alatt egy sor emlékeztet, hogy a külön feltüntetett rostot adja hozzá. Bekerül a listába,
-kereshető. Szerkeszthető (név, kategória, tápérték) és törölhető. Ha a törölt alapanyag
+alatt egy sor emlékeztet, hogy a külön feltüntetett rostot adja hozzá. Márkája és vonalkódja is lehet
+(egyik sem kötelező; vonalkódból egy, 6.2). A név a márkával együtt egyedi. Bekerül a listába, név és vonalkód szerint kereshető.
+Szerkeszthető (név, márka, kategória, tápérték, vonalkód) és törölhető. Ha a törölt alapanyag
 mentett tányérokban szerepel, a megerősítő kérdés felsorolja őket; törléskor a sor kikerül
 belőlük. Az így üressé váló tányér törlődik; a 3-nál kevesebb sorral maradó tányér megmarad,
 és hiányos állapotban nyílik (a hiányzó alapanyagokat kéri).
@@ -373,7 +401,7 @@ eszközt.
   együtt. Csak egy új tányér törli (`+ Új tányér` a fő képernyőn vagy a Tányérjaimban), vagy
   egy mentett tányér megnyitása váltja le. A korábbi „Kész" utáni állapotot (a következő
   megnyitás üres tányérral indul) a régi adatnál még egyszer tiszteletben tartja.
-- **Hálózat nélkül is működik**: a megoldó, a gondozott lista és az adatok az eszközön
+- **Hálózat nélkül is működik**: a megoldó, a gondozott lista, a vonalkód-olvasó és az adatok az eszközön
   vannak. A konyhában ez nem luxus.
 - **Egy eszköz, egy böngésző.** Másik eszközön vagy másik böngészőben a Ketara üresen
   indul; az adatok nem költöznek át.
@@ -469,6 +497,11 @@ A „Bevezető újra" csak a túrát indítja újra; a már látott tippeket nem
 | Minden alapanyag rögzítve | Nem old meg, kiértékel: hol tart a sávokhoz képest, ✓/⚠ címsorral, a mentés helye és a `+ Új tányér` alatta. |
 | A 9. alapanyag | Nem kerül fel: „Egy tányéron legfeljebb 8 alapanyag lehet." |
 | Saját alapanyag értelmetlen tápértékkel | Ellenőrzés: 100 g-ban a zsír+szénhidrát+fehérje nem haladhatja meg a 100 g-ot. |
+| Beolvasott vagy beírt vonalkód nincs a listában | Felajánlja a felvitelt sajátként, kitöltött vonalkóddal (6.2). |
+| Beírt vonalkód hiányos vagy elírt | Megmondja, nem kínál felvitelt. |
+| Kimért áru bolti címkéje (02, 20–29 kezdet, 13 jegy) | Megmondja, hogy ez nem azonosítja a terméket; név szerint kell keresni. |
+| Nincs kamera-engedély vagy nincs kamera | Megmondja, és a vonalkód beírását ajánlja. |
+| Saját alapanyag olyan vonalkóddal, amely már egy másik alapanyagé | Nem menti, megnevezi a másikat. |
 | Lehetetlen keret (alsó > felső, vagy a zsírsáv teteje < {min} × fehérjesáv alja) | Nem menti. Megnevezi a hibás sort. |
 | Gyanúsan alacsony vagy szűk keret (6.1 helykitöltő küszöbei) | A termék nem hajtja végre szó nélkül. Egyszer visszakérdez; igen után elfogadja. |
 | A makrók sávon belül, a kcal nem | ✓ marad, alatta egy sor: „Kalória: {n} kcal-lal a sáv {fölött / alatt}." A megoldó előbb kcal-ban is megfelelő megoldást keres (6.1). |
@@ -587,7 +620,7 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 | 9.6 | Saját alapanyagot és saját tányért is menteni akar | **a felhasználó mondta** | magas | — |
 | 9.7 | Rögzített adag köré akarja számoltatni a többit | **a felhasználó mondta** | magas | — |
 | 9.8 | A makrók **egyenletesen** oszlanak el az étkezések között | **a felhasználó megerősítette** (napi makró ÷ étkezésszám) | magas | — |
-| 9.9 | v1-ben 40–60 alapanyag elég (a méret eldöntött, az elégségesség nem) | becslés | közepes | megfigyelés / megkérdezés: hányszor nyúl a „Saját alapanyag" felé az első héten |
+| 9.9 | v1-ben kb. 150 alapanyag elég (a méret eldöntött, az elégségesség nem) | becslés | közepes | megfigyelés / megkérdezés: hányszor nyúl a „Saját alapanyag" felé az első héten |
 | 9.10 | A rögzített mennyiség ízlés szerinti választás („ennyi tojást akarok"), nem a hűtőben lévő darab súlya | **a felhasználó megerősítette** | magas | — |
 | 9.11 | A mentés nála **szándékos gesztus**, nem „hátha jó lesz" — ezért érdemes a tárolt összetételt horgonynak tekinteni | a 08-29/A opció (a mentett tányér grammjai a referencia) választásából | közepes | megfigyelés / megkérdezés: hány tányért ment el az első héten, és hányat használ újra |
 | 9.12 | A vezetett első tányér után egy új felhasználó segítség nélkül össze tud állítani egy tányért, és egy ⚠-ból ki tud jutni | tervezői következtetés; a projektgazda tanítás nélkül is érti az appot, a tesztelők nem | közepes | felhasználói teszt (S12.3): a tesztelő a túra után magyarázat nélkül összeállít egy saját tányért; hol akad el |
@@ -609,6 +642,7 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 - Tárolás az eszközön — a mentett tányér a horgony; ha minden megnyitáskor elveszne, a horgony is
 
 **Dísz** — jó, de nem szükséges:
+- Vonalkód (4/16) — gyorsabb, mint név szerint keresni, de az ígéret nélküle is teljesül; a felhasználó kérésére bekerül
 - Tányérok rendezése mappákba, kedvencek
 - Előzmények, statisztika, grafikonok
 - Sötét mód, témák
@@ -625,6 +659,7 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 | **sáv** | egy makró alsó és felső határa |
 | **étkezési cél** | a napi sáv étkezésszámmal osztott része |
 | **alapanyag** | amiből számolunk; 100 g-ra vetített tápértékkel, nyers súlyra |
+| **vonalkód** | a csomagolás 8 vagy 13 jegyű száma; egy alapanyaghoz több is tartozhat (kiszerelések), de egy kód a gondozott listában csak egy alapanyagé |
 | **adag** | egy alapanyag kiszámolt mennyisége grammban |
 | **tányér** | alapanyagok mentett kombinációja, egyedi névvel; a tárolt grammok **horgonyok, nem kész válaszok** — minden használatnál újraszámolódnak |
 | **csere** | egy alapanyag helyettesítése másikkal azonos kategórián belül; leveszi a rögzítést. A „Másik kategóriából…" nem csere, hanem törlés + hozzáadás |
@@ -729,6 +764,12 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 | 2026-11-29 | **Mértékegységek és rövidítések:** kiírva „kcal" és „g" (minden makró-érték után), felolvasva „kilokalória" és „gramm" (a ⚠ sorokban és a kalóriasorban is; az előnézetek és listák nem); rövidítések Zs, SzH, F (a CH és a Fe helyett) | a felhasználó döntései: a makrósorból hiányzott a „g", a felolvasás vegyes volt; az SzH és az F a magyar szóból jön |
 | 2026-12-12 | **A „Kész" gomb helyett „+ Új tányér"** a fő képernyőn (kiüríti a tányért, nem mentett munkánál a Tányérjaimból ismert kérdéssel); a „legutóbb használt" csak mentésre frissül | alfa-visszajelzés: a „Kész" hatása láthatatlan volt, a tesztelők nem értették; a felhasználó döntései (név, kérdés, csak a mentés jegyez meg). Visszavonja a 2026-10-24-i döntést („a legutóbb használt a Kész-re is frissül"): aki nem ment, annál a megoldó az alapértékből indul |
 | 2026-12-12 | **A bevezető megmutatja, hol indítható újra (6.8):** új 7. lépés (a rövid túrán a 4.), amely kiemeli az „Étkezési cél" sávot; ugyanez a buborék kihagyáskor is, `Értem` gombbal | a felhasználó visszajelzése: nem derült ki, hol lehet újrajátszani; a záró szöveg a „Keret"-et nevezte meg, ami a fő képernyőn nem látszik |
+| 2026-12-26 | **Vonalkód a választóban (6.2):** beolvasás kamerával és keresés beírt számmal; a korábbi kizárás (5.) csak a külső adatbázisra marad | a felhasználó döntése |
+| 2026-12-26 | **Ismeretlen vonalkód → felvitel sajátként**, kitöltött kóddal | a felhasználó döntése: hálózat nélkül működik, és a következő beolvasás már megtalálja |
+| 2026-12-26 | **Kis keto-lista:** a 4656 tételes bolti gyűjtésből csak kb. 150 kerül be | a felhasználó döntése: böngészhető és kézzel ellenőrizhető marad; ami kimarad, sajátként vihető fel |
+| 2026-12-26 | **A címkén nem szereplő rost 0-nak számít**, jelzés nélkül | a felhasználó döntése; a kis lista ilyen tételei főleg húsok és tejtermékek, ahol a rost közel nulla |
+| 2026-12-26 | **A márka külön mező:** a név lehet azonos, a márka mellette látszik | a felhasználó kérése |
+| 2026-12-26 | **Minden vonalkódos termék saját sort kap** a listában, a címkéje értékeivel; a vonalkód nélküli alapanyag nem beolvasható | a felhasználó döntése: a beolvasás pontosan azt a terméket adja, amelyik a kézben van |
 
 ## Javítások
 

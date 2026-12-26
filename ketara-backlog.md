@@ -1,9 +1,9 @@
-# Ketara — Fejlesztési backlog (alfa) v0.12
+# Ketara — Fejlesztési backlog (alfa) v0.13
 
 *Élő dokumentum. A pipák a haladást mutatják; egy ticket akkor kész, ha a kódja a
 `main`-en van, és a CI zöld.*
-*Alapja: PRD v1.9, Folyamatok és képernyők v0.27, UX-terv v0.19, Tech terv v0.9.*
-*Utolsó frissítés: 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes; új S13.3 — a `+ Új tányér` gomb alakja, és kész: ketara-app PR #20; 2026-12-12: új S13.4 — a fő képernyő neve, „Tányér-kalkulátor", és kész: ketara-app PR #21; új S13.5 — a „Kész" helyett „+ Új tányér", és kész: ketara-app PR #22; új S13.6 — a cél-sáv felül, egységes fejléc a Tányéron és a Tányérjaimban, és kész: ketara-app PR #23; új S13.7 — a bevezető megmutatja, hol indítható újra, és kész: ketara-app PR #24; 2026-12-13: új S13.8 — a kereső egyetlen fókuszkerete, és kész: ketara-app PR #25)*
+*Alapja: PRD v1.10, Folyamatok és képernyők v0.28, UX-terv v0.20, Tech terv v0.10.*
+*Utolsó frissítés: 2026-12-26 (új E15 — Vonalkód; S3.4: vonalkód és címkés sorok; S3.4 kész, az S15.2 és az S15.6 részben: ketara-app PR #26). Előtte 2026-11-14 (E5 kész: ketara-app PR #7; E6 kész: PR #8; E7 kész és M3: PR #9; E8 kész: PR #10; E9 kész: PR #11; E10 kész: PR #12; 2026-11-15: E11 kész: PR #14, #15; 2026-11-21: új E14 — Interaktív bevezető; 2026-11-28: E13 első storyja, S13.1 — a makrók sorrendje; 2026-11-29: S13.1 kész: ketara-app PR #16; új S13.2, és a felolvasott mértékegységek köre a felhasználó döntése szerint; 2026-12-11: T13.2.3 az „Egy étkezésre" blokk soronként egy értékkel; S13.2 kész: ketara-app PR #17; E14 előtt: T14.6.1 a túra 3. lépésének és a 4. tippnek felolvasott változata, F 7.; E14 kész (a T14.6.2 kivételével): ketara-app PR #19; T14.6.2 kész, az E14 teljes; új S13.3 — a `+ Új tányér` gomb alakja, és kész: ketara-app PR #20; 2026-12-12: új S13.4 — a fő képernyő neve, „Tányér-kalkulátor", és kész: ketara-app PR #21; új S13.5 — a „Kész" helyett „+ Új tányér", és kész: ketara-app PR #22; új S13.6 — a cél-sáv felül, egységes fejléc a Tányéron és a Tányérjaimban, és kész: ketara-app PR #23; új S13.7 — a bevezető megmutatja, hol indítható újra, és kész: ketara-app PR #24; 2026-12-13: új S13.8 — a kereső egyetlen fókuszkerete, és kész: ketara-app PR #25)*
 
 ---
 
@@ -38,6 +38,7 @@
 | E12 | Alfa-kiadás és teszt | E6–E11; S12.3: E14 | 9 |
 | E13 | Alfa-javítások (az S12.2-ből és az alfa-visszajelzésekből) | E12; S13.1: E6–E10 | 9; S13.1 az E14 előtt |
 | E14 | Interaktív bevezető: vezetett első tányér és helyi tippek | E7–E11, S13.1 | 9 előtt (a külső tesztelők előtt) |
+| E15 | Vonalkód: beolvasás és keresés | E3, E7, E10, E11 | 9 után |
 
 **Mérföldkövek**
 
@@ -272,15 +273,20 @@ Forrás: PRD 4.2, 6.1, 6.3; Tech 5.*
     felülírás); a hiányzó `source.fdcId` mezők jelölése, hogy a végleges lista pótolja.
   - [x] T3.3.2 Rövid leírás a repóban (`data/README.md`): a mezők, a szabályok (id soha nem
     változik, törlés helyett `retired`, verzióemelés), hogyan futtasd a validálást.
-- [ ] **S3.4 — A végleges alapanyaglista 👤** (PRD 4.2) · *Kész, ha:* 40–60 tétel, USDA FDC
-  forrással, a validálás figyelmeztetés nélkül zöld, a lista PR-ral a `main`-en.
-  - [ ] T3.4.1 👤 A tételek kiválasztása: keto-súlypont, mind a hat kategória lefedve.
-  - [ ] T3.4.2 👤 Tápértékek a USDA FoodData Centralból, nyers értékek, 100 g-ra; `fdcId` minden
+- [x] **S3.4 — A végleges alapanyaglista 👤** (PRD 4.2) · *Kész, ha:* kb. 150 tétel (kb. 80 alap USDA FDC
+  forrással, kb. 70 csomagolt a címkéről, E15), a validálás figyelmeztetés nélkül zöld, a lista PR-ral a `main`-en.
+  - [x] T3.4.1 👤 A tételek kiválasztása: keto-súlypont, mind a hat kategória lefedve.
+  - [x] T3.4.2 👤 Tápértékek a USDA FoodData Centralból, nyers értékek, 100 g-ra; `fdcId` minden
     tételnél. A `carbohydrate` = „Carbohydrate, by difference” változatlanul (rosttal
     együtt, Tech 5.1). Olyan rekordot válassz, amelyben ez megvan.
-  - [ ] T3.4.3 👤 Magyar név és tárgyeset; egyedi alapérték-felülírás, ahol a kategória
+  - [x] T3.4.3 👤 Magyar név és tárgyeset; egyedi alapérték-felülírás, ahol a kategória
     alapértéke nyilvánvalóan rossz (pl. saláta 50 g).
-  - [ ] T3.4.4 👤 Kategóriánként egy mintaalapanyag (`sample`) kijelölése (a ⚠-tippekhez, PRD 6.4).
+  - [x] T3.4.4 👤 Kategóriánként egy mintaalapanyag (`sample`) kijelölése (a ⚠-tippekhez, PRD 6.4).
+  - [x] T3.4.5 👤 Vonalkódok szövegként (8 vagy 13 számjegy); minden
+    vonalkódos termék saját sor, a márka külön oszlopban; több kód csak kiszerelésekhez; a 2-vel kezdődő
+    13 jegyű (kimért áru) kimarad. Címkés soroknál a szénhidrát és a rost külön, ahogy a
+    csomagoláson áll (Tech 5.1). A fájlba írás előtt az S15.2 kell.
+  - *Kész: ketara-app PR #26 (2026-12-27), 151 tétel: 83 alap, 68 csomagolt.*
 
 ---
 
@@ -627,7 +633,7 @@ Tech 14./9.*
 
 - [ ] **S12.1 — Kiadás előtti ellenőrzés** · *Kész, ha:* minden pont kipipálva.
   - [ ] T12.1.1 A dietetikusi pontok (S0.3) bekerültek a `config.json`-ba és a szövegekbe.
-  - [ ] T12.1.2 A végleges alapanyaglista (S3.4) a `main`-en.
+  - [x] T12.1.2 A végleges alapanyaglista (S3.4) a `main`-en.
   - [ ] T12.1.3 Kézi próba valódi telefonon: iPhone Safari (telepítve és nem), Android Chrome;
     offline; két fül.
   - [ ] T12.1.4 Verzió `0.1.0` címkével (git tag) és rövid változásnaplóval.
@@ -1020,6 +1026,43 @@ telefonon) a felhasználó 2026-12-11-én rendben találta. Eltérések:*
 
 ---
 
+## E15 — Vonalkód
+
+*Cél: a felhasználó a csomagolt terméket beolvasva vagy a számát beírva is megtalálja. Forrás: PRD
+4/16, 6.2, 6.5; F 6.1, 6.1b, 6.2, 7.; UX 5., 5.1, 6.; Tech 5.1, 5.5, 7.2, 8.4. A kódolás a
+dokumentumok jóváhagyása után indul.*
+
+*A felhasználó döntése (2026-12-26): beolvasás és beírás is kell; ismeretlen kód →
+felvitel sajátként; minden vonalkódos termék saját sort kap a listában;
+a név lehet azonos, a márka külön mező.*
+
+- [ ] **S15.1 — Próba valódi telefonon** (Tech 8.4) · *Kész, ha:* a dekóder a buildelt appban, a
+  CSP mellett, repülőgép-módban is olvas egy EAN-13 kódot iPhone-on (böngészőből és a
+  kezdőképernyőről) és Androidon.
+  - [ ] T15.1.1 `zxing-wasm` a buildben: `locateFile`, `wasm` a gyorsítótárban, CSP.
+  - [ ] T15.1.2 👤 Kipróbálás a saját telefonodon. Ha a kezdőképernyőről nem megy, a beírás marad,
+    és újra egyeztetünk.
+- [ ] **S15.2 — Vonalkód és címkés forrás a listában** (Tech 5.1, 5.5) · *Kész, ha:* a
+  `validate-data` az új mezőket ellenőrzi, a `data/README.md` leírja; tesztekkel.
+  - [ ] T15.2.1 `src/domain/barcode.ts`: normalizálás, ellenőrző szám, kimért áru; egységtesztek.
+    (Az ellenőrző szám és a kimért áru szabálya már kész a `src/data/validate.ts`-ben, PR #26;
+    az S15.3 emeli át közös helyre, a normalizálással.)
+  - [x] T15.2.2 `brand` (a név + márka egyedi), `barcodes` és `source.db: "label"` a típusban és az ellenőrzésben.
+- [ ] **S15.3 — Keresés beírt vonalkóddal** (F 6.1) · *Kész, ha:* a teljes kód megtalálja a gondozott
+  és a saját alapanyagot; a hiányos, a hibás, a kimért és az ismeretlen kód a saját szövegét kapja.
+- [ ] **S15.6 — Márka a név mellett** (PRD 6.2; F 6.1, 6.2, 7.; UX 5., 6.) · *Kész, ha:* a választó,
+  a csere és a tányér sora mutatja a márkát, a kereső megtalálja, a saját alapanyagon megadható,
+  és két azonos nevű alapanyag a mondatokban is megkülönböztethető. Az S15.4 előtt.
+  - [x] T15.6.1 A gondozott listán: választó, csere, tányér, kereső, mondatok (ketara-app PR #26).
+  - [ ] T15.6.2 Márka a saját alapanyagon.
+- [ ] **S15.4 — Vonalkód a saját alapanyagon** (F 6.2; Tech 7.2) · *Kész, ha:* a mező menthető,
+  szerkeszthető, foglalt kódnál szól; a v2 → v3 migráció tesztelve.
+- [ ] **S15.5 — Beolvasás kamerával** (F 6.1b; UX 5.1) · *Kész, ha:* az ismert, az ismeretlen, a
+  már tányéron lévő és a tele tányéros eset is működik; engedély nélkül a beírás felé visz; a
+  kamera minden bezáráskor leáll; e2e álkamerával. Függ: S15.1–S15.4.
+
+---
+
 ## Nyitott pontok a dokumentumok között
 
 Ezeket a backlog írásakor vettem észre; egyik sem blokkolja az indulást, de a ticketeknél
@@ -1058,3 +1101,4 @@ dönteni kell róluk.
 | 2026-12-12 | Új S13.6: a cél-sáv felül, teljes szélességben a fő képernyőn és a Tányérjaimban, alatta a navigáció és a cím | a felhasználó visszajelzése: a két képernyő fejléce nem volt egységes; a döntést képernyőképek alapján hozta |
 | 2026-12-12 | Új S13.7: a bevezető végén és kihagyás után egy buborék megmutatja, hol indítható újra (az „Étkezési cél” sávon) | a felhasználó visszajelzése: nem derült ki, hol lehet újrajátszani; a döntései: új utolsó lépés kiemeléssel, kihagyáskor is |
 | 2026-12-13 | Új S13.8: a kereső fókuszkor csak a külső keretet kapja | a felhasználó jelzése: két kiemelés látszott; a döntése: csak a külső keret marad |
+| 2026-12-26 | Új E15 — Vonalkód: beolvasás kamerával és keresés beírt számmal | a felhasználó döntése; az alapanyaglista összeállításakor merült fel |

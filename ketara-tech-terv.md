@@ -1,8 +1,8 @@
-# Ketara — Tech terv (alfa) v0.9
+# Ketara — Tech terv (alfa) v0.10
 
 *Élő dokumentum. Helyben frissül, ahogy a döntések megszületnek.*
-*Alapja: PRD v1.9, Folyamatok és képernyők v0.27, UX-terv v0.19, prototípus v1.1.*
-*Utolsó frissítés: 2026-12-12 (7.6: a túra 7. lépése, `replay`, és a kihagyás utáni buborék, S13.7). Előtte 2026-11-15 (2. betűtípus: rendszerbetű; 8.1 a megoldó workerje is előre gyorsítótárban, a ketara-app PR #14 szerint; 8.3: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15; 2026-11-21: 5.4, 7.2, 7.6, 14.: interaktív bevezető, backlog E14; 2026-11-28: alapja frissítve, S13.1 a tech tervet nem érinti; 2026-11-29: alapja frissítve, S13.2 a tech tervet nem érinti; 2026-12-11: 7.2, 7.6: az E14 kódjának eltérései, ketara-app PR #19; 2026-12-12: alapja frissítve, S13.4 a tech tervet nem érinti; 2026-12-12: 6.4, 7., 7.6: a „Kész" megszűnik, a `done` csak régi adatból olvasva, S13.5)*
+*Alapja: PRD v1.10, Folyamatok és képernyők v0.28, UX-terv v0.20, prototípus v1.1.*
+*Utolsó frissítés: 2026-12-26 (5.1, 5.5, 7.2, 8.1, 8.4, 10.: vonalkód, backlog E15). Előtte 2026-12-12 (7.6: a túra 7. lépése, `replay`, és a kihagyás utáni buborék, S13.7). Előtte 2026-11-15 (2. betűtípus: rendszerbetű; 8.1 a megoldó workerje is előre gyorsítótárban, a ketara-app PR #14 szerint; 8.3: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15; 2026-11-21: 5.4, 7.2, 7.6, 14.: interaktív bevezető, backlog E14; 2026-11-28: alapja frissítve, S13.1 a tech tervet nem érinti; 2026-11-29: alapja frissítve, S13.2 a tech tervet nem érinti; 2026-12-11: 7.2, 7.6: az E14 kódjának eltérései, ketara-app PR #19; 2026-12-12: alapja frissítve, S13.4 a tech tervet nem érinti; 2026-12-12: 6.4, 7., 7.6: a „Kész" megszűnik, a `done` csak régi adatból olvasva, S13.5)*
 
 ---
 
@@ -123,15 +123,20 @@ A felhasználó által kért hat mező mellé a PRD további mezőket követel m
 | `fat` | szám, g / 100 g, nyersen | igen | felhasználó |
 | `carbohydrate` | szám, g / 100 g, nyersen, **rosttal együtt** (5.1) | igen | felhasználó |
 | `category` | a hat kategória-azonosító egyike (5.4) | igen | PRD 4.2, 6.3: minden alapanyag pontosan egy kategóriába tartozik; a csere és az alapérték ebből jön |
-| `accusative` | string, a név tárgyesete, pl. „tojást" | igen | a mondatok („137 g tojást", Folyamatok 7.) helyes magyarsága; a prototípus is tárolja |
+| `accusative` | string, a név tárgyesete, pl. „tojást" | alap tételnél igen | a mondatok („137 g tojást", Folyamatok 7.) helyes magyarsága; a prototípus is tárolja |
 | `defaultGrams` | szám, opcionális | nem | PRD 6.3: egyedi (gondozói) alapérték-felülírás, pl. saláta 50 g |
 | `sample` | `true`, opcionális | kategóriánként pontosan egy | PRD 6.4: kategóriánként egy mintaalapanyag a rögzítés nélküli ⚠-tippekhez |
-| `source` | `{ "db": "usda-fdc", "fdcId": 171287 }` | igen | PRD 4.2: a tápérték forrása az USDA FoodData Central, nyers értékek; így minden szám visszakereshető |
+| `brand` | string, opcionális, pl. „A márka" | nem | PRD 6.2: a név mellett látszik; a `name` + `brand` pár egyedi |
+| `barcodes` | string-lista, pl. `["5991234567890"]`, opcionális | nem | PRD 6.2: 8 vagy 13 számjegy, **szövegként** (a kezdő 0 számít); egy sornak több is lehet, ha ugyanannak a terméknek több kiszerelése van |
+| `source` | `{ "db": "usda-fdc", "fdcId": 171287 }` vagy `{ "db": "label", "carbohydrate": 1.5, "fibre": 0.5, "checked": "2026-12-26" }` | igen | PRD 4.2: minden szám visszakereshető. USDA: nyers értékek. `label`: a csomagolás szénhidrátja és rostja külön, ahogy oda van írva, és az ellenőrzés napja; ha a címkén nincs rost, `fibre: null`, és 0-val számolunk |
 | `retired` | `true`, opcionális | nem | 5.2: kivezetett tétel, a választóban nem jelenik meg |
 
 A szénhidrát **rosttal együtt** értendő, mert az orvos / dietetikus a rosttal együtti
 szénhidrátot nézi (a felhasználó döntése, 2026-11-13). A listába ezért az USDA
 **„Carbohydrate, by difference"** értéke kerül változatlanul (ez a rostot tartalmazza).
+
+Címkéről felvett sornál (`source.db: "label"`) a `carbohydrate` a címke szénhidrátjának és
+rostjának összege, mert az EU-s címke rost nélkül adja meg (E15).
 
 **Figyelem, saját alapanyag:** a magyar és az EU-s csomagolásokon a „Szénhidrát" sor
 **rost nélkül** szerepel, a rost (ha fel van tüntetve) külön sorban. Ha a felhasználó a
@@ -217,8 +222,12 @@ semmit telepítenie, a következő megnyitáskor már az új érték él. Kódot
 - az `id`-k egyediek, `kebab-case`-ek, és **egy korábbi változatban szereplő id nem tűnt
   el** (a szkript a `main` ág fájljával veti össze);
 - a kategória létezik; kategóriánként pontosan egy nem kivezetett `sample`;
-- a nevek egyediek (kis- és nagybetűtől függetlenül);
-- figyelmeztetés (nem hiba): kcal-eltérés 15% fölött; 40 alatti vagy 60 feletti tételszám.
+- a név a márkával együtt egyedi (kis- és nagybetűtől függetlenül; E15);
+- vonalkód (E15): csak számjegy, 8 vagy 13 jegy, jó ellenőrző szám, nem 02 / 20–29 kezdetű 13
+  jegyű (kimért áru), és egy kód csak egy sorban szerepel, a kivezetetteket is beleértve;
+- `label` forrásnál a `carbohydrate` = címke szénhidrátja + rostja (0,05 g tűréssel);
+- figyelmeztetés (nem hiba): kcal-eltérés 15% és 12 kcal fölött (`label` sornál a rost 2 kcal/g-mal, ahogy
+  az EU-s címke számol); 100 alatti vagy 200 feletti tételszám.
 
 ## 6. A megoldó
 
@@ -329,6 +338,11 @@ sérült-adat szabály (fent) rájuk is áll: a nem logikai `tourDone` `true` le
 mint minden hiányzó mező, az üres állapot értékét kapja (`false`), hogy egy nem olvasható
 rekord helyén is új felhasználó, túrával induljon (ketara-app PR #19), a `tipsSeen`-ből kiesik minden
 ismeretlen vagy nem szöveges elem, és az ismétlődések is.
+
+**v3 (backlog E15):** `schemaVersion: 3`; a `CustomIngredient` opcionális `barcode: string`
+(8 vagy 13 számjegy) és `brand: string` mezőt kap. A v2 → v3 migráció nem ír át adatot. A verzió azért nő, mert egy nyitva
+maradt régi app különben csendben eldobná a vonalkódokat és a márkákat a következő írásnál. Hibás `barcode`
+betöltéskor kiesik, az alapanyag marad.
 
 - **Időbélyegek:** a „legutóbb használt" értékek és a tányérok azt is tárolják, mikor
   használták őket utoljára (`at`, `usedAt`, epoch ms). A választó „Legutóbb használt"
@@ -560,6 +574,26 @@ iOS-en saját, üres tárolóval indul. Bezárás után egyik helyen sem jön vi
 > Megosztás → Főképernyőhöz adás.
 > [ Értem ]
 
+### 8.4 Vonalkód-olvasó (E15)
+
+- **Dekóder:** `zxing-wasm` (MIT), csak az olvasó rész, a buildbe csomagolva. A böngészők saját
+  `BarcodeDetector`-a nem elég: iOS-en alapból ki van kapcsolva. Minden eszközön ugyanaz a dekóder
+  fut, így a viselkedés is ugyanaz.
+- **Méret:** a 3.1.9-es verzió olvasója 959 kB (gzip 416 kB). Csak a kamera első nyitásakor
+  töltődik a memóriába, de a service worker előre gyorsítótárazza (a `globPatterns` kiegészül a
+  `wasm`-mal), hogy hálózat nélkül is menjen.
+- **Saját címről:** a csomag alapból egy CDN-ről töltené a `.wasm`-ot; a `locateFile` felülírásával
+  a build saját fájlját kapja, különben a CSP tiltja.
+- **CSP:** a `script-src` a `'wasm-unsafe-eval'`-lal bővül. Ez csak a WebAssembly fordítását
+  engedi, a JavaScript `eval`-t nem.
+- **Kamera:** `getUserMedia`, hátsó kamera, csak koppintásra; bezáráskor és háttérbe kerüléskor
+  minden sáv leáll. Kép nem tárolódik és nem megy sehova.
+- **Tiszta logika** a `src/domain/barcode.ts`-ben (normalizálás, ellenőrző szám, kimért áru), a
+  keresés a `src/state/picker.ts`-ben; ugyanazt használja a beolvasás, a beírás, az űrlap és a
+  `validate-data`.
+- **Kockázat:** a kezdőképernyőre tett iOS-appban a kamera korábban többször hibázott (WebKit 185448,
+  215884: útvonalváltás után újra engedélyt kért). Ezért az első lépés egy próba valódi telefonon.
+
 ## 9. Útvonalak és navigáció
 
 A GitHub Pages nem tud minden útvonalat az `index.html`-re irányítani, ezért egy
@@ -594,7 +628,7 @@ A Vite `base` beállítása `/ketara-app/` (a Pages alútvonala). Saját domainn
 - **Akadálymentesség:** valódi gombok és címkék, a ✓/⚠ nem csak színnel jelezve, 44 px-es
   érintési célok.
 - **Biztonság:** nincs külső szkript, betűtípus vagy hívás; `Content-Security-Policy`
-  meta-tag `default-src 'self'`-fel.
+  meta-tag `default-src 'self'`-fel (a vonalkód-olvasó kiegészítése: 8.4).
 - A vizuális irány, a tokenek és a komponensek a UX 9. és a prototípus szerint.
 
 ## 11. Build, CI és deploy
@@ -681,6 +715,7 @@ listájával is tesztelhető, amíg az nincs kész.
 | 2026-11-13 | A listát a felhasználó állítja össze | a felhasználó döntése; a terv formátumot és ellenőrzést ad |
 | 2026-11-13 | Egyszeri iOS-tipp a kezdőképernyőről | az iOS 7 napos törlése a legvalószínűbb adatvesztés, és export nincs |
 | 2026-11-15 | Az iOS-tipp minden iOS-böngészőben (kivéve az alkalmazásba építetteket), és az első Kereten is | iOS 16.4 óta minden böngésző a kezdőképernyőre tud tenni; a telepített app üres tárolóval indul; a felhasználó döntése (ketara-app PR #15) |
+| 2026-12-26 | Vonalkód-olvasó: `zxing-wasm` a buildben, minden eszközön | iOS-en nincs használható beépített olvasó; hálózat nélkül is működik; terv, a felhasználó felülbírálhatja |
 | 2026-11-13 | Terv magyarul, kód angolul | a felhasználó jóváhagyta |
 | 2026-11-13 | Szénhidrát rosttal együtt: USDA „by difference" változatlanul | az orvos a rosttal együtti CH-t nézi (a korábbi „rost nélkül" döntést aznap felülírta) |
 | 2026-11-13 | Egyelőre nincs saját domain | a felhasználó döntése; költözéskor a tesztelők adatai a régi címen maradnak (12.) |

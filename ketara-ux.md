@@ -1,8 +1,8 @@
-# Ketara — UX-terv v0.19
+# Ketara — UX-terv v0.20
 
-*Kísérőanyag a PRD v1.9-hez és a Folyamatok és képernyők v0.27-hez. A viselkedést azok
+*Kísérőanyag a PRD v1.10-hez és a Folyamatok és képernyők v0.28-hoz. A viselkedést azok
 rögzítik; ez a dokumentum azt írja le, **hogyan érzi és kezeli** a felhasználó.*
-*Utolsó frissítés: 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; 2026-11-29: 3., 4.4, 6., 9., 10., 11.: „g" a makró-értékek után, Zs, SzH, F, felolvasott mértékegységek; 2026-12-11: 4.4, 9.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 kód: 8.3, a 3. lépés kiemelése a mező hibasorával; 8.3: a buborék helye, ha a célelem nem gördíthető, PR #19; 7.: a `+ Új tányér` közönséges gomb, nem tölti ki a képernyő alját, S13.3, PR #20; 2026-12-12: 3., 4.1: a fő képernyő neve „Tányér-kalkulátor" a fejléc fölött, a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4; 2026-12-12: 2., 4.5–4.8, 5., 8.2, 8.3, 11.: a „Kész" helyett „+ Új tányér", S13.5; 2026-12-12: 3., 4.1, 7.: a cél-sáv felül, teljes szélességben a fő képernyőn és a Tányérjaimban, alatta a navigációs sor, S13.6; 2026-12-12: 8.3: a túra 7. lépése és a kihagyás utáni buborék, S13.7)*
+*Utolsó frissítés: 2026-12-26 (5., 5.1, 6., 10., 11.: vonalkód, backlog E15). Előtte 2026-11-14 (4.6, 4.7: a gombok helye a panelen, ketara-app PR #10 szerint; 4.6, 4.8, 7.: a mentés helye és a Tányérjaim, PR #11 szerint; 6.: saját alapanyag, PR #12 szerint; 2026-11-15: 2., 8.1: az iOS-tipp minden iOS-böngészőben és az első Kereten is, PR #15 szerint; 2026-11-21: 8.1, 8.3, 8.4: interaktív bevezető és helyi tippek; 2026-11-28: 3., 4.4, 6., 8.1, 11.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje; 2026-11-29: 3., 4.4, 6., 9., 10., 11.: „g" a makró-értékek után, Zs, SzH, F, felolvasott mértékegységek; 2026-12-11: 4.4, 9.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 kód: 8.3, a 3. lépés kiemelése a mező hibasorával; 8.3: a buborék helye, ha a célelem nem gördíthető, PR #19; 7.: a `+ Új tányér` közönséges gomb, nem tölti ki a képernyő alját, S13.3, PR #20; 2026-12-12: 3., 4.1: a fő képernyő neve „Tányér-kalkulátor" a fejléc fölött, a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4; 2026-12-12: 2., 4.5–4.8, 5., 8.2, 8.3, 11.: a „Kész" helyett „+ Új tányér", S13.5; 2026-12-12: 3., 4.1, 7.: a cél-sáv felül, teljes szélességben a fő képernyőn és a Tányérjaimban, alatta a navigációs sor, S13.6; 2026-12-12: 8.3: a túra 7. lépése és a kihagyás utáni buborék, S13.7)*
 
 A v0.1 három nyitott kérdésére a felhasználó 2026-09-27-én válaszolt; a v0.3 a PRD v1.0
 fiókját és nyilvános weboldalát követi (10. fejezet). A v0.4 a PRD v1.1 átnézéséből jövő
@@ -303,7 +303,7 @@ alul.
   közben a lap mögött már számol. Ha a tányéron 8 alapanyag van, a többi tétel halvány, és
   egy sor mondja: „Egy tányéron legfeljebb 8 alapanyag lehet."
 - **A kereső nem kap automatikusan fókuszt.** A billentyűzet eltakarná a Legutóbb használt
-  sort és a kategóriákat, pedig a 40–60 tételes listában a felhasználó többnyire nem keres,
+  sort és a kategóriákat, pedig a kategóriákra bontott listában a felhasználó többnyire nem keres,
   hanem választ. Egy koppintás a keresőre elég.
 - Legutóbb használt: legfeljebb 8 chip, a mentések alapján (PRD 6.3).
 - Kategória koppintásra helyben kinyílik (nem új lap), így a vissza-lépés nem kell.
@@ -313,6 +313,22 @@ alul.
   átkerül a névmezőbe (Folyamatok 6.1).
 - ⚠-ból nyitva („Kevés a zsír") a lap a Zsiradék kategóriával kinyitva nyílik, fölötte
   egy sor: „A zsírhoz ezek segítenek a legtöbbet."
+- **Márka:** a chipben a név után, kisebb, halványabb betűvel („Vaj · A márka"); a tányér sorában
+  a név alatt. Hosszú márkanév tördelődik, nem vágódik le.
+- **Vonalkód gomb** a kereső jobb szélén, 48 × 48 px, saját ikonnal, a kereső keretén kívül (a
+  fókuszkeret csak a keresőé, S13.8). Ha az eszközön nincs kamera, a gomb nem látszik. A túra
+  1. lépésében a keresővel együtt halvány és nem aktív.
+- A kereső szöveges billentyűzettel nyílik: a legtöbben nevet írnak, a számsor onnan is elérhető.
+
+### 5.1 Vonalkód beolvasása (alsó lap a választó fölött)
+
+- Csak a gombra indul a kamera, soha nem magától; a hátsó kamera, élő kép, vékony kerettel.
+- Találatkor nincs külön „OK": a lap bezárul, a tétel pipát kap, és egy sor megnevezi. Egy
+  téves tétel a pipára koppintva lekerül.
+- Az üzenetek és a kamera hibája nyugodt szöveg, nem piros, mindig a következő lépéssel (1/3. elv).
+  A képernyőolvasó is megkapja őket.
+- `Beírom inkább` végig látszik: fényes fólián vagy gyűrött csomagoláson a beolvasás nem megy.
+- 320 px-en és 200%-os betűvel a kép kisebb lesz, a gombok maradnak láthatók.
 
 ---
 
@@ -332,6 +348,8 @@ alul.
   ellenőrzés gépelés közben. A halvány `Mentés` megnyomása minden hibát megmutat, és az első
   javítandó mezőre visz (mint a Keretnél). Üres makrómező hiba: a 0-t is be kell írni.
 - A kiválasztott kategória pipát is kap, nem csak színt (9.).
+- `Márka (nem kötelező)` a név alatt; a névvel együtt egyedi.
+- `Vonalkód (nem kötelező)` az utolsó mező, számbillentyűzettel; beolvasásból kitöltve érkezik.
 - Szerkesztés és törlés: a választóban minden saját alapanyag mellett „…" gomb (ketara-app
   PR #12). `Szerkesztés` → ugyanez a lap, kitöltve. `Törlés`: ha mentett tányér használja,
   előbb a kérdés (8.2); ha nem, kérdés nélkül, visszavonással. A választó mindkét esetben
@@ -512,6 +530,7 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
 | Kihagyható-e, újranézhető-e? (2026-11-21) | Minden lépésen `Kihagyom`; újra a Keret aljáról (8.1) |
 | Hogy néz ki? (2026-11-21) | A túrán kiemelés sötét fátyollal; a tippek nem takarnak, nem sötétítenek (8.3, 8.4) |
 | Milyen sorrendben jönnek a makrók? (2026-11-28) | Kalória, zsír, szénhidrát, fehérje, mindenhol (alfa-visszajelzés; 3., 4.4, 6., 8.1) |
+| Hogyan található meg egy csomagolt termék? (2026-12-26) | Beolvasott vagy beírt vonalkóddal is, a választóban (5., 5.1) |
 | Hogyan látszik, hogy a kalória nem kötelező? (2026-11-28) | A sor nevében: „Kalória (nem kötelező)"; a súgó marad (8.1) |
 | Mutassa-e a makrósor a kalóriát? (2026-11-28) | Igen, elöl, kcal-sáv nélkül is: „kcal · Zs · CH · Fe · arány" (4.4) |
 | Mikor jelez a kalória? (2026-11-28, review) | Ha a kiírt egész kcal a sáv kerekített határain kívül esik; a kcal-sor ugyanezt a különbséget mondja (4.4, F 5.3) |
@@ -545,4 +564,5 @@ A PRD 6.8 és a Folyamatok 3. szerint. Nem új képernyő: a Tányér és a vál
   2026-11-29-i „g" a makró-értékek után és a Zs, SzH, F rövidítés (backlog S13.2) szintén
   nincs benne. A 2026-12-12-i „Tányér-kalkulátor" cím és vissza gomb (backlog S13.4) sincs
   benne: a prototípusban nincs cím, és a lapokon „Vissza" áll. A „Kész" helyetti `+ Új
-  tányér` (backlog S13.5) sincs benne, és a felül álló cél-sáv (backlog S13.6) sem.
+  tányér` (backlog S13.5) sincs benne, és a felül álló cél-sáv (backlog S13.6) meg a
+  vonalkód (backlog E15) sem.
