@@ -1,7 +1,7 @@
-# Ketara — Folyamatok és képernyők v0.27
+# Ketara — Folyamatok és képernyők v0.28
 
-*Kísérőanyag a PRD v1.9-hez. Minden döntés onnan származik.*
-*Utolsó frissítés: 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1; 2026-11-29: 5.1–5.4, 6.4 drótvázai, 6.2, 7.: „g" minden makró-érték után, rövidítések Zs, SzH, F, felolvasott „gramm" és „kilokalória", PRD 6.1; 2026-12-11: 6.4 drótváz és 7.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 előtt: 6.4 drótváz és szöveg: `Bevezető újra`; 7.: a túra 3. lépésének és a 4. tippnek felolvasott változata „gramm"-mal, S13.2; 2026-12-12: 4., 5., 7.: a fő képernyő neve „Tányér-kalkulátor", a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4; 2026-12-12: 1., 2., 5., 6.1, 7.: a „Kész" helyett „+ Új tányér" a fő képernyőn, PRD 6.5, S13.5; 2026-12-12: 4., 5., 6.3, 7.: a cél-sáv felül a Tányéron és a Tányérjaimban, alatta a navigáció és a cím, S13.6; 2026-12-12: 3., 7.: a túra 7. lépése és a kihagyás utáni buborék: hol indítható újra, PRD 6.8, S13.7)*
+*Kísérőanyag a PRD v1.10-hez. Minden döntés onnan származik.*
+*Utolsó frissítés: 2026-12-26 (6.1, 6.1b, 6.2, 7.: vonalkód, PRD 6.2, backlog E15). Előtte 2026-11-14 (Keret-szövegek a ketara-app PR #8, tányér-, csere- és választó-szövegek a PR #9, ⚠ panel-szövegek a PR #10, mentés- és Tányérjaim-szövegek a PR #11, saját alapanyag-szövegek a PR #12, az iOS-tipp felolvasott szövegei a PR #14 szerint; 2026-11-15: az iOS-tipp helye az első Kereten is, PR #15; 2026-11-21: 3. és 7.: interaktív bevezető, PRD 6.8; 2026-11-28: 5., 5.3 (a kcal-sor egész számokkal), 6.2, 6.4, 7.: a makrók sorrendje kalória, zsír, szénhidrát, fehérje, PRD 6.1; 2026-11-29: 5.1–5.4, 6.4 drótvázai, 6.2, 7.: „g" minden makró-érték után, rövidítések Zs, SzH, F, felolvasott „gramm" és „kilokalória", PRD 6.1; 2026-12-11: 6.4 drótváz és 7.: az „Egy étkezésre" blokk soronként egy értékkel; 2026-12-11, E14 előtt: 6.4 drótváz és szöveg: `Bevezető újra`; 7.: a túra 3. lépésének és a 4. tippnek felolvasott változata „gramm"-mal, S13.2; 2026-12-12: 4., 5., 7.: a fő képernyő neve „Tányér-kalkulátor", a lapok vissza gombja „‹ Tányér-kalkulátor", S13.4; 2026-12-12: 1., 2., 5., 6.1, 7.: a „Kész" helyett „+ Új tányér" a fő képernyőn, PRD 6.5, S13.5; 2026-12-12: 4., 5., 6.3, 7.: a cél-sáv felül a Tányéron és a Tányérjaimban, alatta a navigáció és a cím, S13.6; 2026-12-12: 3., 7.: a túra 7. lépése és a kihagyás utáni buborék: hol indítható újra, PRD 6.8, S13.7)*
 
 ---
 
@@ -414,7 +414,7 @@ feloldás sem elég. Ha valamelyik egyedül sávba hozna, csak az az egy gomb á
 
 ```
 ┌─ Alapanyag ──────────────── ✕ ──┐
-│ [🔍 keresés                    ] │
+│ [🔍 név vagy vonalkód  ] [ ▥ ] │
 │ ──────────────────────────────── │
 │ Legutóbb használt                │
 │  Csirkemell · Tojás · Brokkoli   │
@@ -440,6 +440,35 @@ van, többet nem enged: *„Egy tányéron legfeljebb 8 alapanyag lehet."*
 Nincs találat esetén: *„Nincs ilyen a listában. Felviszed sajátként?"* — és a beírt szöveg
 átkerül a névmezőbe. Ne kelljen újra begépelni.
 
+**Beírt vonalkód.** Ha a beírt szöveg csak számjegy (szóköz és kötőjel nem számít), a kereső a
+nevek mellett a vonalkódokat is nézi, teljes egyezésre. 4 számjegytől, amíg a kód nem teljes, a
+„nincs ilyen" helyett ez áll: *„Írd be a vonalkód összes számát."* Teljes, de ismeretlen kódnál a
+szöveg a vonalkódra szól, és a gomb a Vonalkód mezőbe viszi a számot, nem a névbe.
+
+### 6.1b Vonalkód beolvasása
+
+```
+┌─ Vonalkód ───────────────── ✕ ──┐
+│ ┌──────────────────────────────┐ │
+│ │        (kamerakép)           │ │
+│ │   ┌──────────────────────┐   │ │
+│ │   │  ▌▌▐ ▌▐▐▌ ▌▐ ▌▌▐▌    │   │ │
+│ │   └──────────────────────┘   │ │
+│ └──────────────────────────────┘ │
+│ Tartsd a vonalkódot a keretbe.   │
+│ [ Beírom inkább                ] │
+└──────────────────────────────────┘
+```
+
+A ▥ gomb nyitja, a választó fölött. Az első alkalommal a telefon engedélyt kér a kamerához.
+
+- **Ismert kód:** a lap bezárul, az alapanyag pipát kap, a tányérra kerül, és egy sor megnevezi.
+  Vissza a választóba, így rögtön jöhet a következő.
+- **Ismeretlen kód:** a kamera leáll, a lapon a „nincs ilyen" szöveg, `+ Saját alapanyag` és
+  `Újra` gomb.
+- **`Beírom inkább`:** bezárja a lapot, és a keresőre viszi a fókuszt.
+- **✕, vissza, háttérbe küldött app:** a kamera leáll.
+
 ### 6.2 Saját alapanyag
 
 ```
@@ -459,6 +488,9 @@ Nincs találat esetén: *„Nincs ilyen a listában. Felviszed sajátként?"* �
 │  van a rost, add hozzá.          │
 │ Fehérje     [ 13 ] g             │
 │                                  │
+│ Vonalkód (nem kötelező)          │
+│ [ 5991234567890                ] │
+│                                  │
 │ [ Mentés                       ] │
 └──────────────────────────────────┘
 ```
@@ -474,6 +506,9 @@ nélkül adja meg. Ezért a szénhidrát mező alatt mindig ott áll egy másodl
 
 **Ellenőrzés:** zsír + szénhidrát + fehérje ≤ 100 g. Ha nem, a szöveg: *„100 grammban ennyi nem
 fér el. Nézd meg a csomagolást."* Nem „érvénytelen bevitel".
+
+**Vonalkód.** Beolvasásból vagy beírt kódból érkezve ki van töltve, és átírható. Ellenőrzés: 8, 12
+vagy 13 számjegy, jó ellenőrző számmal, nem kimért áru kódja, és nem másik alapanyagé.
 
 **Szerkesztés és törlés.** A saját alapanyag a választóban a „…" menüből szerkeszthető
 (ugyanez a lap, kitöltve) és törölhető. Ha mentett tányér használja, törlés előtt alsó lap:
@@ -604,6 +639,22 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Választó ⚠-ból nyitva | A {makróhoz} ezek segítenek a legtöbbet. |
 | Választó, saját | + Saját alapanyag |
 | Nincs keresési találat | Nincs ilyen a listában. Felviszed sajátként? |
+| Kereső (helykitöltő és felolvasott név) | Név vagy vonalkód |
+| Vonalkód gomb (felolvasva) | Vonalkód beolvasása |
+| Vonalkód lap, címe | Vonalkód |
+| Vonalkód lap, a kép alatt | Tartsd a vonalkódot a keretbe. |
+| Vonalkód lap, gombjai | Beírom inkább · Újra |
+| Beolvasva, felkerült | Felkerült: {Alapanyag}. |
+| Beolvasva, már a tányéron | Már a tányéron van: {Alapanyag}. |
+| Beolvasva, tele a tányér | Megvan: {Alapanyag}. Egy tányéron legfeljebb 8 alapanyag lehet. |
+| Ismeretlen vonalkód | Ez a vonalkód még nincs a listában. Felviszed sajátként? A tápértéket a csomagolásról írd be. |
+| Beírt vonalkód, még nem teljes | Írd be a vonalkód összes számát. |
+| Vonalkód, rossz ellenőrző szám vagy hossz | Ez a vonalkód nem jó. Nézd meg még egyszer a számokat. |
+| Kimért áru kódja | Ez a bolt saját címkéje, nem a termék vonalkódja. Keresd név szerint. |
+| Nincs kamera-engedély | A kamera nincs engedélyezve. Engedélyezd a böngésző beállításaiban, vagy írd be a vonalkódot. |
+| A kamera nem indul | A kamera most nem indul el. Írd be a vonalkódot. |
+| Saját alapanyag, a vonalkód mezője | Vonalkód (nem kötelező) |
+| Saját alapanyag, foglalt vonalkód | Ez a vonalkód már ezé: {Alapanyag}. |
 | Saját alapanyag, a szénhidrát mező alatt | Ha a csomagoláson külön sorban van a rost, add hozzá a szénhidráthoz. |
 | Érvénytelen tápérték | 100 grammban ennyi nem fér el. Nézd meg a csomagolást. |
 | Tányérjaim, üres | Még nincs mentett tányérod. Számolj ki egyet, és mentsd el — legközelebb innen indulhatsz. |
@@ -625,7 +676,7 @@ Nem a mi dolgunk felülbírálni a dietetikust; a mi dolgunk észrevenni az elg�
 | Csere-kérdés lap neve (felolvasva) | Tányér lecserélése |
 | Saját alapanyag törlése, tányérban használt | {Alapanyag} — ezekben a tányérokban szerepel: {tányérok}. Törléskor kikerül belőlük. — Törlöm / Mégse |
 | Saját alapanyag törlése, tányérban nem használt | (kérdés nélkül) Törölve: {Alapanyag}. Visszavonás |
-| Saját alapanyag lap, címkék | Név · Kategória · 100 grammban, nyersen · Zsír · Szénhidrát · Fehérje · Mentés |
+| Saját alapanyag lap, címkék | Név · Kategória · 100 grammban, nyersen · Zsír · Szénhidrát · Fehérje · Vonalkód (nem kötelező) · Mentés |
 | Saját alapanyag, üres név | Írj be egy nevet. |
 | Saját alapanyag, foglalt név | Már van ilyen nevű alapanyag. |
 | Saját alapanyag, nincs kategória | Válassz kategóriát. |
