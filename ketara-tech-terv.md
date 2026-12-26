@@ -123,7 +123,7 @@ A felhasználó által kért hat mező mellé a PRD további mezőket követel m
 | `fat` | szám, g / 100 g, nyersen | igen | felhasználó |
 | `carbohydrate` | szám, g / 100 g, nyersen, **rosttal együtt** (5.1) | igen | felhasználó |
 | `category` | a hat kategória-azonosító egyike (5.4) | igen | PRD 4.2, 6.3: minden alapanyag pontosan egy kategóriába tartozik; a csere és az alapérték ebből jön |
-| `accusative` | string, a név tárgyesete, pl. „tojást" | igen | a mondatok („137 g tojást", Folyamatok 7.) helyes magyarsága; a prototípus is tárolja |
+| `accusative` | string, a név tárgyesete, pl. „tojást" | alap tételnél igen | a mondatok („137 g tojást", Folyamatok 7.) helyes magyarsága; a prototípus is tárolja |
 | `defaultGrams` | szám, opcionális | nem | PRD 6.3: egyedi (gondozói) alapérték-felülírás, pl. saláta 50 g |
 | `sample` | `true`, opcionális | kategóriánként pontosan egy | PRD 6.4: kategóriánként egy mintaalapanyag a rögzítés nélküli ⚠-tippekhez |
 | `brand` | string, opcionális, pl. „A márka" | nem | PRD 6.2: a név mellett látszik; a `name` + `brand` pár egyedi |
@@ -226,7 +226,7 @@ semmit telepítenie, a következő megnyitáskor már az új érték él. Kódot
 - vonalkód (E15): csak számjegy, 8 vagy 13 jegy, jó ellenőrző szám, nem 02 / 20–29 kezdetű 13
   jegyű (kimért áru), és egy kód csak egy sorban szerepel, a kivezetetteket is beleértve;
 - `label` forrásnál a `carbohydrate` = címke szénhidrátja + rostja (0,05 g tűréssel);
-- figyelmeztetés (nem hiba): kcal-eltérés 15% fölött (`label` sornál a rost 2 kcal/g-mal, ahogy
+- figyelmeztetés (nem hiba): kcal-eltérés 15% és 12 kcal fölött (`label` sornál a rost 2 kcal/g-mal, ahogy
   az EU-s címke számol); 100 alatti vagy 200 feletti tételszám.
 
 ## 6. A megoldó
