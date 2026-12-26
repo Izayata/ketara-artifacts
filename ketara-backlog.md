@@ -273,8 +273,8 @@ Forrás: PRD 4.2, 6.1, 6.3; Tech 5.*
     felülírás); a hiányzó `source.fdcId` mezők jelölése, hogy a végleges lista pótolja.
   - [x] T3.3.2 Rövid leírás a repóban (`data/README.md`): a mezők, a szabályok (id soha nem
     változik, törlés helyett `retired`, verzióemelés), hogyan futtasd a validálást.
-- [ ] **S3.4 — A végleges alapanyaglista 👤** (PRD 4.2) · *Kész, ha:* 40–60 tétel USDA FDC
-  forrással, plusz a csomagolt termékek címkéről (E15), a validálás figyelmeztetés nélkül zöld, a lista PR-ral a `main`-en.
+- [ ] **S3.4 — A végleges alapanyaglista 👤** (PRD 4.2) · *Kész, ha:* kb. 150 tétel (kb. 80 alap USDA FDC
+  forrással, kb. 70 csomagolt a címkéről, E15), a validálás figyelmeztetés nélkül zöld, a lista PR-ral a `main`-en.
   - [ ] T3.4.1 👤 A tételek kiválasztása: keto-súlypont, mind a hat kategória lefedve.
   - [ ] T3.4.2 👤 Tápértékek a USDA FoodData Centralból, nyers értékek, 100 g-ra; `fdcId` minden
     tételnél. A `carbohydrate` = „Carbohydrate, by difference” változatlanul (rosttal

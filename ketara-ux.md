@@ -303,7 +303,7 @@ alul.
   közben a lap mögött már számol. Ha a tányéron 8 alapanyag van, a többi tétel halvány, és
   egy sor mondja: „Egy tányéron legfeljebb 8 alapanyag lehet."
 - **A kereső nem kap automatikusan fókuszt.** A billentyűzet eltakarná a Legutóbb használt
-  sort és a kategóriákat, pedig a 40–60 tételes listában a felhasználó többnyire nem keres,
+  sort és a kategóriákat, pedig a kategóriákra bontott listában a felhasználó többnyire nem keres,
   hanem választ. Egy koppintás a keresőre elég.
 - Legutóbb használt: legfeljebb 8 chip, a mentések alapján (PRD 6.3).
 - Kategória koppintásra helyben kinyílik (nem új lap), így a vissza-lépés nem kell.

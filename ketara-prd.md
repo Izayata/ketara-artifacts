@@ -49,7 +49,7 @@ telefon, a saját dietetikusi papírjával.
    szénhidrát- és fehérjesáv (alsó és felső határ), a **napi étkezések száma**, valamint az
    étkezésenkénti zsír–fehérje arány. A keret ritkán változik. A Keret képernyő
    szerkeszthető, de a termék nem kínálja ismétlődő feladatként.
-2. **Alapanyaglista** — v1-ben kb. 40–60 kézzel gondozott alapanyag, 100 g-ra vetített
+2. **Alapanyaglista** — v1-ben kb. 150 kézzel gondozott, keto-súlypontú alapanyag (kb. 80 alap és kb. 70 csomagolt), 100 g-ra vetített
    tápértékkel, **nyers súlyra**. A tápértékek forrása az **USDA FoodData Central**
    (közkincs, nyers értékek); a neveket magyarra fordítjuk. A szénhidrát **rosttal együtt**
    értendő (az USDA „by difference” értéke), mert az orvos így számol. Összetétele **keto-súlypontú**: zsiradékok, húsok,
@@ -59,8 +59,8 @@ telefon, a saját dietetikusi papírjával.
    **Csomagolt termékek** is lehetnek benne (E15): minden vonalkódos termék **saját sort** kap, a
    saját címkéje értékeivel, ahogy a terméket árulják. A név közös lehet („Vaj"), a **márka**
    külön mező, és a név mellett látszik; a név és a márka együtt egyedi. Ugyanannak a terméknek a különböző kiszerelései egy sorban vannak, több
-   vonalkóddal. A vonalkód nélküli alapanyag (pl. tojás) név szerint kereshető. A 40–60 az USDA-forrású sorokra vonatkozik, a
-   címkés sorok ezen felül jönnek.
+   vonalkóddal. A vonalkód nélküli alapanyag (pl. tojás) név szerint kereshető. A címke szénhidrátjához a rostot hozzáadjuk;
+   ahol a címkén nincs rost, ott 0-nak számít, külön jelzés nélkül.
    Minden sor a hat **kategória** egyikébe tartozik (6.3), és opcionálisan egyedi
    (gondozói) alapérték-felülírást kaphat. Ezt a lista gondozója állítja be, a
    felhasználó nem.
@@ -766,6 +766,8 @@ tételhez, tartós tárolás kérése · a gondozott listát a projektgazda áll
 | 2026-12-12 | **A bevezető megmutatja, hol indítható újra (6.8):** új 7. lépés (a rövid túrán a 4.), amely kiemeli az „Étkezési cél" sávot; ugyanez a buborék kihagyáskor is, `Értem` gombbal | a felhasználó visszajelzése: nem derült ki, hol lehet újrajátszani; a záró szöveg a „Keret"-et nevezte meg, ami a fő képernyőn nem látszik |
 | 2026-12-26 | **Vonalkód a választóban (6.2):** beolvasás kamerával és keresés beírt számmal; a korábbi kizárás (5.) csak a külső adatbázisra marad | a felhasználó döntése |
 | 2026-12-26 | **Ismeretlen vonalkód → felvitel sajátként**, kitöltött kóddal | a felhasználó döntése: hálózat nélkül működik, és a következő beolvasás már megtalálja |
+| 2026-12-26 | **Kis keto-lista:** a 4656 tételes bolti gyűjtésből csak kb. 150 kerül be | a felhasználó döntése: böngészhető és kézzel ellenőrizhető marad; ami kimarad, sajátként vihető fel |
+| 2026-12-26 | **A címkén nem szereplő rost 0-nak számít**, jelzés nélkül | a felhasználó döntése; a kis lista ilyen tételei főleg húsok és tejtermékek, ahol a rost közel nulla |
 | 2026-12-26 | **A márka külön mező:** a név lehet azonos, a márka mellette látszik | a felhasználó kérése |
 | 2026-12-26 | **Minden vonalkódos termék saját sort kap** a listában, a címkéje értékeivel; a vonalkód nélküli alapanyag nem beolvasható | a felhasználó döntése: a beolvasás pontosan azt a terméket adja, amelyik a kézben van |
 

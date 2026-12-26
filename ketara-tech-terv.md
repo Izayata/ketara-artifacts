@@ -128,7 +128,7 @@ A felhasználó által kért hat mező mellé a PRD további mezőket követel m
 | `sample` | `true`, opcionális | kategóriánként pontosan egy | PRD 6.4: kategóriánként egy mintaalapanyag a rögzítés nélküli ⚠-tippekhez |
 | `brand` | string, opcionális, pl. „A márka" | nem | PRD 6.2: a név mellett látszik; a `name` + `brand` pár egyedi |
 | `barcodes` | string-lista, pl. `["5991234567890"]`, opcionális | nem | PRD 6.2: 8 vagy 13 számjegy, **szövegként** (a kezdő 0 számít); egy sornak több is lehet, ha ugyanannak a terméknek több kiszerelése van |
-| `source` | `{ "db": "usda-fdc", "fdcId": 171287 }` vagy `{ "db": "label", "carbohydrate": 1.5, "fibre": 0.5, "checked": "2026-12-26" }` | igen | PRD 4.2: minden szám visszakereshető. USDA: nyers értékek. `label`: a csomagolás szénhidrátja és rostja külön, ahogy oda van írva, és az ellenőrzés napja; ha a címkén nincs rost, `fibre: null` |
+| `source` | `{ "db": "usda-fdc", "fdcId": 171287 }` vagy `{ "db": "label", "carbohydrate": 1.5, "fibre": 0.5, "checked": "2026-12-26" }` | igen | PRD 4.2: minden szám visszakereshető. USDA: nyers értékek. `label`: a csomagolás szénhidrátja és rostja külön, ahogy oda van írva, és az ellenőrzés napja; ha a címkén nincs rost, `fibre: null`, és 0-val számolunk |
 | `retired` | `true`, opcionális | nem | 5.2: kivezetett tétel, a választóban nem jelenik meg |
 
 A szénhidrát **rosttal együtt** értendő, mert az orvos / dietetikus a rosttal együtti
@@ -227,7 +227,7 @@ semmit telepítenie, a következő megnyitáskor már az új érték él. Kódot
   jegyű (kimért áru), és egy kód csak egy sorban szerepel, a kivezetetteket is beleértve;
 - `label` forrásnál a `carbohydrate` = címke szénhidrátja + rostja (0,05 g tűréssel);
 - figyelmeztetés (nem hiba): kcal-eltérés 15% fölött (`label` sornál a rost 2 kcal/g-mal, ahogy
-  az EU-s címke számol); hiányzó rost a címkén; 40 alatti vagy 60 feletti USDA-s tételszám.
+  az EU-s címke számol); 100 alatti vagy 200 feletti tételszám.
 
 ## 6. A megoldó
 
